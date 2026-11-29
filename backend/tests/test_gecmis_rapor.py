@@ -86,3 +86,9 @@ def test_islenen_tehdit_gecmise_yazilir(monkeypatch):
     et._tehdit_isle("198.51.100.8", "x.exe", None, "Anomali", "", et.KAYNAK_ML)
     kayitlar = {o["ip"]: o["engellendi"] for o in et.olay_gecmisi.listele(1)}
     assert kayitlar == {"198.51.100.9": True, "198.51.100.8": False}
+
+
+def test_gecmis_yaniti_olay_gruplarini_da_icerir(istemci):
+    istemci.emit("gecmis_iste", {"gun": 1})
+    gruplar = _gecmis(istemci)["olay_gruplari"]
+    assert [(g["ip"], g["adet"]) for g in gruplar] == [("198.51.100.2", 1)]

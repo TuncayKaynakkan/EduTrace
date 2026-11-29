@@ -39,6 +39,7 @@ import firewall
 from ayarlar import GizliAyarlar
 from gizli import GizliHata, coz, sifrele
 from olay_gecmisi import OlayGecmisi
+from olay_gruplama import olaylari_grupla
 from pro_kancalari import ProKancalari
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
@@ -619,9 +620,15 @@ def gecmis_gunu(data: Any) -> int:
 @yetkili
 def gecmis_iste(data: Any = None) -> None:
     gun = gecmis_gunu(data)
+    olaylar = olay_gecmisi.listele(gun, limit=500)
     socketio.emit(
         "gecmis",
-        {"gun": gun, "pro": pro.aktif, "olaylar": olay_gecmisi.listele(gun, limit=500)},
+        {
+            "gun": gun,
+            "pro": pro.aktif,
+            "olaylar": olaylar,
+            "olay_gruplari": olaylari_grupla(olaylar),
+        },
         to=request.sid,
     )
 
