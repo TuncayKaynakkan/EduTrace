@@ -1,0 +1,33 @@
+name: PR açıklamasını temizle
+
+# Araçların PR açıklamasına eklediği "Generated with Claude Code" satırını ve
+# oturum bağlantısını siler. Kod çekilmez, yalnızca açıklama metni düzenlenir.
+on:
+  pull_request:
+    types: [opened, edited]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    # Fork PR'larında token salt okunurdur; orada düzenleme yapılamaz
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Satırları sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.body // ""' > eski.md
+          # Satır başında "Generated with ... Claude Code" (emoji olabilir) ve claude.ai/code oturum bağlantıları
+          grep -v -i -E '^[[:space:]]*(🤖[[:space:]]*)?Generated (with|by) .*Claude Code|^[[:space:]]*https://claude\.ai/code/session_' eski.md > yeni.md || true
+          # Sondaki boş satırları kırp
+          sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' yeni.md
+          if ! diff -q <(sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' eski.md) yeni.md > /dev/null; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F body=@yeni.md > /dev/null
+            echo "Açıklama temizlendi."
+          else
+            echo "Silinecek satır yok."
+          fi
