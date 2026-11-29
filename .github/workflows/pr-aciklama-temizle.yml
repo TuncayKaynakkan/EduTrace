@@ -21,12 +21,14 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.body // ""' > eski.md
-          # "Generated with/by ..." satırları (başında emoji olabilir) ve /code/session_ oturum bağlantıları
-          grep -v -i -E '^[[:space:]]*(🤖[[:space:]]*)?Generated (with|by) |^[[:space:]]*https?://[^[:space:]]*/code/session_' eski.md > yeni.md || true
-          # Sondaki boş satırları kırp
-          sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' yeni.md
-          if ! diff -q <(sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' eski.md) yeni.md > /dev/null; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F body=@yeni.md > /dev/null
+          # "Generated with/by ..." satırları (başında emoji, _ veya * olabilir) ve /code/session_ bağlantıları
+          grep -v -i -E '^[[:space:]_*]*(🤖[[:space:]]*)?Generated (with|by) |^[[:space:]]*https?://[^[:space:]]*/code/session_' eski.md > yeni.md || true
+          # Sonda kalan boş satırları ve tek başına "---" ayracını kırp
+          temiz() { perl -0777 -pe 's/(?:\n[ \t]*)*(?:\n---[ \t]*)?(?:\n[ \t]*)*\z/\n/' "$1"; }
+          temiz eski.md > eski_n.md
+          temiz yeni.md > yeni_n.md
+          if ! cmp -s eski_n.md yeni_n.md; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F body=@yeni_n.md > /dev/null
             echo "Açıklama temizlendi."
           else
             echo "Silinecek satır yok."
