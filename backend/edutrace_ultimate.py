@@ -38,8 +38,9 @@ from sklearn.ensemble import IsolationForest
 import firewall
 from ayarlar import GizliAyarlar
 from gizli import GizliHata, coz, sifrele
-from olay_gecmisi import OlayGecmisi
+from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
+from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
 from pro_kancalari import ProKancalari
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
@@ -310,6 +311,13 @@ Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata u
 2. [Olasi Hasar]: Eger engellenmeseydi sistemde ne gibi bir zafiyet veya hasar olusurdu?
 3. [Gelecek Onlemi]: Bu tur saldirilara karsi alinmasi gereken ag ve sistem guvenligi onlemleri nelerdir?
 """
+        yanit = self._gemini_dene(prompt)
+        if yanit is not None:
+          return yanit
+        return self._varsayilan_rapor(hedef_ip, saldiri_turu)
+
+    def _gemini_dene(self, prompt: str) -> str | None:
+        """Ask Gemini; None when it is unreachable so the caller can use its template."""
         for deneme in range(GEMINI_MAX_RETRIES):
           try:
             print(f"[*] Gemini API'ye istek gonderiliyor... (Deneme {deneme + 1}/{GEMINI_MAX_RETRIES})")
@@ -320,7 +328,7 @@ Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata u
             )
             response = future.result(timeout=GEMINI_TIMEOUT)
             print("[+] Gemini yanit verdi!")
-            return response.text
+            return response.text or None
 
           except FuturesTimeoutError:
             print("[!] Gemini timeout!")
@@ -334,8 +342,15 @@ Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata u
             else:
               print(f"[!] Gemini Hatasi: {type(exc).__name__}: {exc}")
               break
+        return None
 
-        return self._varsayilan_rapor(hedef_ip, saldiri_turu)
+    def olay_ozeti_uret(self, olay: dict[str, Any]) -> str:
+        """One-paragraph summary of an incident, from the local template without a key."""
+        if self.client:
+            yanit = self._gemini_dene(olay_ozeti_istemi(olay, CURRENT_LANG))
+            if yanit is not None:
+                return yanit
+        return varsayilan_olay_ozeti(olay, CURRENT_LANG)
 
     @staticmethod
     def _varsayilan_rapor(hedef_ip: str, saldiri_turu: str = "Supheli Ag Taramasi") -> str:
@@ -631,6 +646,29 @@ def gecmis_iste(data: Any = None) -> None:
         },
         to=request.sid,
     )
+
+
+@socketio.on("olay_ozeti_iste")
+@yetkili
+def olay_ozeti_iste(data: Any = None) -> None:
+    """Summarise one incident from the history; the answer arrives as ``olay_ozeti``."""
+    olay_id = str(data.get("id", "")) if isinstance(data, dict) else ""
+    sid = request.sid
+    gun = gecmis_gunu({"gun": SAKLAMA_GUN})
+    olay = next(
+        (o for o in olaylari_grupla(olay_gecmisi.listele(gun, limit=500)) if o["id"] == olay_id),
+        None,
+    )
+    if olay is None:
+        socketio.emit("olay_ozeti", {"id": olay_id, "ozet": None}, to=sid)
+        return
+
+    def calistir() -> None:
+        ozet = egitici_motor.olay_ozeti_uret(olay)
+        socketio.emit("olay_ozeti", {"id": olay_id, "ozet": ozet}, to=sid)
+
+    # Not the shared pool: calistir waits on a pool job of its own (the Gemini call)
+    socketio.start_background_task(calistir)
 
 
 @socketio.on("lisans_durumu")

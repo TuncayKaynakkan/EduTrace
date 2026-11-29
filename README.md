@@ -113,6 +113,7 @@ python -m pytest tests -v
 | `test_ipv6.py` | IPv6 tarama tespiti, QUIC yanıtları, NDP, yerel adresler, IPv6 firewall |
 | `test_gecmis_rapor.py` | Alarm geçmişi, saklama süresi, sürüme göre geçmiş penceresi |
 | `test_olay_gruplama.py` | Alarmların aynı IP ve zaman aralığına göre olaylara gruplanması |
+| `test_olay_ozeti.py` | Olay özeti: Gemini istemi, anahtarsız yerel özet, `olay_ozeti_iste` olayı |
 | `test_gizli.py` | DPAPI ile şifreli Gemini anahtarı, eski düz metin anahtarın taşınması |
 | `test_oto_mudahale.py` | Otomatik müdahale kancaları, korunan süreçler, beyaz liste, engelin geri alınması |
 | `test_ozel_kurallar.py` | Ayarlanabilir eşikler ve özel port kuralları |
