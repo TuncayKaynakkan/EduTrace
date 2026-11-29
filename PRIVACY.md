@@ -30,6 +30,8 @@ EduTrace 12 saatte bir, bilinen kötü amaçlı IP listelerini [Spamhaus](https:
 ### 2. Gemini AI eğitim raporu (isteğe bağlı, kendi API anahtarınızla)
 Panelden bir Gemini API anahtarı girerseniz, her alarmda şu bilgiler Google'a gönderilir: saldırı türü, saldırgan IP adresi, ilgili sürecin (programın) adı ve tehdit listesi eşleşmesi. Anahtar girmezseniz rapor bilgisayarınızda hazır şablondan üretilir ve hiçbir şey gönderilmez.
 
+Geçmiş penceresinde bir olayın "Özetle" düğmesine basarsanız, yalnızca o olay için Google'a şunlar gönderilir: IP adresi, saldırı türleri ve sayıları, başlangıç-bitiş saati ve olayın son alarmlarındaki işlem notları. Düğmeye basmadıkça bu özet için bir şey gönderilmez; anahtar yoksa özet yine bilgisayarınızda üretilir.
+
 **Önemli:** Google'ın [Gemini API ek koşullarına](https://ai.google.dev/gemini-api/terms) göre, ücretsiz kullanımda gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir ve insan değerlendiriciler tarafından okunabilir. Google ücretsiz katmana kişisel veri gönderilmemesini önerir. Bunu istemiyorsanız ya Gemini anahtarı eklemeyin ya da faturalandırması açık (ücretli) bir Google Cloud projesinin anahtarını kullanın.
 
 ### 3. Lisans doğrulama (yalnızca Pro lisansı girerseniz)
@@ -61,7 +63,7 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
 - Stored locally: alert history (30 days), blocked IPs, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
 - Leaves your computer only when:
   1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours. Your connections are never sent.
-  2. You add your own Gemini API key. Each alert then sends the attack type, attacker IP, process name and threat-list match to Google. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google products and may be read by human reviewers. Use a billing-enabled key or no key if that is not acceptable.
+  2. You add your own Gemini API key. Each alert then sends the attack type, attacker IP, process name and threat-list match to Google. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google products and may be read by human reviewers. Use a billing-enabled key or no key if that is not acceptable. The "Summarise" button on an incident in the history window sends, for that incident only, the IP address, attack types and counts, start and end time, and the action notes of its latest alerts. Nothing is sent for it until you press the button; without a key the summary is built on your computer.
   3. You activate Pro. The license key, activation id and computer name go to Polar, which re-checks the license every 12 hours. Polar is the merchant of record for purchases.
   4. You enable Pro alerts. The attack type, IP and action taken go to Telegram or your SMTP server.
 - Data controller: Tuncay Kaynakkan. Contact: kaynakkantun@gmail.com (please do not post personal data in public GitHub issues).
