@@ -319,15 +319,9 @@ class SocketService extends ChangeNotifier {
     });
 
     socket.on('gecmis', (data) {
-      if (data is! Map) {
-        return;
+      if (data is Map) {
+        applyHistory(data);
       }
-      _historyDays = (data['gun'] as num?)?.toInt() ?? 1;
-      final events = data['olaylar'];
-      _history = events is List
-          ? events.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList()
-          : [];
-      notifyListeners();
     });
 
     socket.on('engellenenler', (data) {
@@ -409,13 +403,34 @@ class SocketService extends ChangeNotifier {
   }
 
   List<Map<String, dynamic>> _history = [];
+  List<Map<String, dynamic>> _incidents = [];
+  bool _incidentsAvailable = false;
   int _historyDays = 1;
 
   /// Stored alerts from the engine's history database, newest first.
   List<Map<String, dynamic>> get history => List.unmodifiable(_history);
 
+  /// The same alerts grouped into incidents (one IP, quiet gap closes it), newest first.
+  List<Map<String, dynamic>> get incidents => List.unmodifiable(_incidents);
+
+  /// False with an older engine that sends no incident groups.
+  bool get incidentsAvailable => _incidentsAvailable;
+
   /// Window the engine actually returned (free is capped at 1 day).
   int get historyDays => _historyDays;
+
+  static List<Map<String, dynamic>> _maps(Object? raw) => raw is List
+      ? raw.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList()
+      : [];
+
+  /// Stores a `gecmis` message from the engine. Also used by tests.
+  void applyHistory(Map<dynamic, dynamic> data) {
+    _historyDays = (data['gun'] as num?)?.toInt() ?? 1;
+    _history = _maps(data['olaylar']);
+    _incidentsAvailable = data['olay_gruplari'] is List;
+    _incidents = _maps(data['olay_gruplari']);
+    notifyListeners();
+  }
 
   /// Asks the engine for the alerts of the last [days] days.
   void requestHistory(int days) {

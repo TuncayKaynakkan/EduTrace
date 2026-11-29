@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../services/language_service.dart';
 import '../services/socket_service.dart';
 import '../theme.dart';
+import 'incident_list.dart';
 
 /// Stored alert history. Free shows the last 24 hours; Pro shows 30 days and exports CSV/PDF.
 class HistoryDialog extends StatefulWidget {
@@ -24,6 +25,7 @@ class HistoryDialog extends StatefulWidget {
 class _HistoryDialogState extends State<HistoryDialog> {
   static const _windows = [1, 7, 30];
   int _days = 1;
+  bool _grouped = true;
 
   @override
   void initState() {
@@ -49,6 +51,9 @@ class _HistoryDialogState extends State<HistoryDialog> {
     final isPro = socket.engineIsPro;
     final en = lang.isEnglish;
     final events = socket.history;
+    final incidents = socket.incidents;
+    // An older engine sends no incident groups; then only the flat list exists
+    final grouped = _grouped && socket.incidentsAvailable;
 
     return Dialog(
       backgroundColor: AppColors.surface,
@@ -118,15 +123,39 @@ class _HistoryDialogState extends State<HistoryDialog> {
                   ),
                 ],
               ),
+              if (socket.incidentsAvailable) ...[
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<bool>(
+                    segments: [
+                      ButtonSegment(
+                        value: true,
+                        icon: const Icon(Icons.hub_outlined, size: 16),
+                        label: Text(en ? 'Incidents' : 'Olaylar'),
+                      ),
+                      ButtonSegment(
+                        value: false,
+                        icon: const Icon(Icons.list, size: 16),
+                        label: Text(en ? 'All alerts' : 'Tüm alarmlar'),
+                      ),
+                    ],
+                    selected: {_grouped},
+                    onSelectionChanged: (s) => setState(() => _grouped = s.first),
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               Expanded(
-                child: events.isEmpty
+                child: (grouped ? incidents : events).isEmpty
                     ? Center(
                         child: Text(
                           en ? 'No alerts in this period.' : 'Bu dönemde alarm yok.',
                           style: const TextStyle(color: AppColors.textSecondary),
                         ),
                       )
+                    : grouped
+                    ? IncidentList(incidents: incidents, english: en)
                     : ListView.separated(
                         itemCount: events.length,
                         separatorBuilder: (_, _) => const Divider(height: 1),
