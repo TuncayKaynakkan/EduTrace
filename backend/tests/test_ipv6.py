@@ -29,7 +29,11 @@ def motor(monkeypatch):
 
 
 def _yakala(monkeypatch, paketler):
-    monkeypatch.setattr(et, "sniff", lambda **_k: paketler)
+    def sniff(**k):
+        for paket in paketler:
+            k["prn"](paket)
+
+    monkeypatch.setattr(et, "sniff", sniff)
     return et.ag_ronto_cek(3)
 
 

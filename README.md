@@ -113,6 +113,8 @@ python -m pytest tests -v
 | `test_tehdit_karari.py` | Alarm kaynağına göre engelleme kararı |
 | `test_ipv6.py` | IPv6 tarama tespiti, QUIC yanıtları, NDP, yerel adresler, IPv6 firewall |
 | `test_gecmis_rapor.py` | Alarm geçmişi, saklama süresi, sürüme göre geçmiş penceresi |
+| `test_motor_guvenilirligi.py` | Sınırlı bellekle yakalama, motor sağlık sinyali, analiz hatasında döngünün ayakta kalması, ML eğitim havuzu, port çakışması |
+| `test_gunluk.py` | Motor günlüğü: zaman damgası ve boyuta göre dönen dosyalar |
 | `test_saldiri_bilgisi.py` | Saldırı türüne özel rapor metinleri, güncelleme paketinin şema doğrulaması ve güvenli indirme |
 | `test_olay_gruplama.py` | Alarmların aynı IP ve zaman aralığına göre olaylara gruplanması |
 | `test_olay_ozeti.py` | Olay özeti: Gemini istemi, anahtarsız yerel özet, `olay_ozeti_iste` olayı |
