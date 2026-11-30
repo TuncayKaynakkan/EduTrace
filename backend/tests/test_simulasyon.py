@@ -46,3 +46,17 @@ def test_ai_hata_verse_de_bildirim_gider(monkeypatch, sahte_pro):
     olaylar = _simule_et(monkeypatch, patla)
     assert "islem_sonucu" in olaylar  # fallback report
     assert len(eklenti.bildirilen) == 1
+
+
+def test_simulasyon_alarm_gecmisine_yazilir(monkeypatch):
+    _simule_et(monkeypatch, lambda *a, **k: "rapor")
+    kayitlar = et.olay_gecmisi.listele(1)
+    assert [(k["ip"], k["kaynak"]) for k in kayitlar] == [("203.0.113.42", "Simulasyon")]
+
+
+def test_ai_hata_verse_de_simulasyon_gecmise_yazilir(monkeypatch):
+    def patla(*a, **k):
+        raise RuntimeError("gemini yok")
+
+    _simule_et(monkeypatch, patla)
+    assert len(et.olay_gecmisi.listele(1)) == 1
