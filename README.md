@@ -80,6 +80,7 @@ EduTrace yönetici yetkisiyle çalışıp firewall kuralı ekleyebildiği için 
 
 - Kimlik doğrulamalı yerel API: Motor her açılışta rastgele bir token üretir ve `%PROGRAMDATA%\EduTrace\auth.token` dosyasına yazar. Dosyayı yalnızca çalıştıran kullanıcı, Administrators ve SYSTEM okuyabilir. Token'ı göndermeyen istemciler reddedilir; token oluşturulamazsa herkes reddedilir (fail closed).
 - Kanıtın gücüne göre müdahale: İmza kuralı (SYN flood, XMAS tarama vb.) ve hacim eşiği alarmları doğrudan müdahale kararına gider. Makine öğrenmesi anomalilerinde ise müdahale yalnızca IP bir tehdit listesinde yer alıyorsa yapılır; aksi halde kullanıcıya bildirilir ve izlenir.
+- Saldırı türüne özel rapor, güncellenebilir: Gemini bağlı değilken gösterilen rapor her saldırı türü için ayrı yazılmıştır. Yeni saldırı türlerinin metinleri `data/saldiri_bilgisi.json` dosyasıyla 12 saatte bir güncellenir; dosya yalnızca düz metindir, katı şemadan geçmeyen girdi yok sayılır, indirme başarısız olursa yerleşik metinler kullanılır. Haftalık bir iş akışı CISA KEV'deki yeni maddeleri issue olarak listeler; pakete girdi eklemek insan onayıyla yapılır.
 - Çevrimdışı tehdit istihbaratı: Spamhaus DROP (IPv4/IPv6) ve abuse.ch Feodo Tracker listeleri 12 saatte bir indirilir ve kontrol bilgisayarın içinde yapılır; bağlanılan IP adresleri hiçbir servise gönderilmez, API anahtarı gerekmez.
 - IPv4 ve IPv6 kapsamı: Trafik her iki protokolde de analiz edilir. Bilgisayarın tüm adresleri (geçici ve link-local IPv6 adresleri dahil) dakikada bir yenilenir; komşu keşfi (NDP) gibi ICMPv6 kontrol mesajları ping sayılmaz.
 - Durum takipli (stateful) analiz: Bilgisayarın başlattığı UDP/TCP akışlarının yanıtları (QUIC video, DNS, CDN) saldırı sayılmaz. Yanıt sayılmak için TCP paketinin ACK bayrağı taşıması gerekir; böylece tanıdık bir adresten gelen SYN/NULL/FIN/XMAS taramaları da yakalanır.
@@ -112,6 +113,7 @@ python -m pytest tests -v
 | `test_tehdit_karari.py` | Alarm kaynağına göre engelleme kararı |
 | `test_ipv6.py` | IPv6 tarama tespiti, QUIC yanıtları, NDP, yerel adresler, IPv6 firewall |
 | `test_gecmis_rapor.py` | Alarm geçmişi, saklama süresi, sürüme göre geçmiş penceresi |
+| `test_saldiri_bilgisi.py` | Saldırı türüne özel rapor metinleri, güncelleme paketinin şema doğrulaması ve güvenli indirme |
 | `test_olay_gruplama.py` | Alarmların aynı IP ve zaman aralığına göre olaylara gruplanması |
 | `test_olay_ozeti.py` | Olay özeti: Gemini istemi, anahtarsız yerel özet, `olay_ozeti_iste` olayı |
 | `test_gizli.py` | DPAPI ile şifreli Gemini anahtarı, eski düz metin anahtarın taşınması |
@@ -179,7 +181,7 @@ Bilinen sınırlar: Lisansı panel değil motor doğrular; Pro eklentisi derlenm
 
 🔏 Gizlilik
 
-Trafik analizi bilgisayarın içinde yapılır; EduTrace'te telemetri yoktur. Veri yalnızca tehdit listelerini indirirken, kendi Gemini anahtarınızı eklediyseniz, Pro lisansı doğrulanırken ve Pro bildirimlerini açtıysanız dışarı çıkar. Ayrıntılar ve KVKK aydınlatma metni: [PRIVACY.md](PRIVACY.md).
+Trafik analizi bilgisayarın içinde yapılır; EduTrace'te telemetri yoktur. Veri yalnızca tehdit listelerini ve saldırı açıklama paketini indirirken, kendi Gemini anahtarınızı eklediyseniz, Pro lisansı doğrulanırken ve Pro bildirimlerini açtıysanız dışarı çıkar. Ayrıntılar ve KVKK aydınlatma metni: [PRIVACY.md](PRIVACY.md).
 
 ---
 

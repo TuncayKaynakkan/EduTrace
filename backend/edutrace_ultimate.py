@@ -42,6 +42,7 @@ from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
 from pro_kancalari import ProKancalari
+from saldiri_bilgisi import SaldiriBilgisi
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
 
@@ -369,6 +370,9 @@ Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata u
     @staticmethod
     def _varsayilan_rapor(hedef_ip: str, saldiri_turu: str = "Supheli Ag Taramasi") -> str:
         """Return a fallback report when Gemini is unavailable."""
+        ozel = saldiri_bilgisi.rapor(hedef_ip, saldiri_turu, CURRENT_LANG)
+        if ozel is not None:
+          return ozel
         if CURRENT_LANG == "en":
           return (
             f"EduTrace Autonomous Incident Report:\n\n"
@@ -420,6 +424,7 @@ def tehdit_listesi_guncelleyici() -> None:
     """Keep the blocklists fresh; each list is only downloaded when older than 12 hours."""
     while True:
         tehdit_listeleri.guncelle()
+        saldiri_bilgisi.guncelle()
         time.sleep(LISTE_KONTROL_ARALIGI)
 
 
@@ -493,6 +498,8 @@ def gemini_anahtarini_hazirla() -> None:
 def ai_durumu() -> dict[str, Any]:
     return {"anahtar_var": egitici_motor.client is not None}
 tehdit_listeleri = TehditListeleri(_istihbarat_klasoru())
+# Per-attack texts for the report without Gemini; the pack is refreshed with the lists
+saldiri_bilgisi = SaldiriBilgisi(_istihbarat_klasoru())
 
 
 @socketio.on("karar_ver")
