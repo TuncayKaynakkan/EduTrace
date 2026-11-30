@@ -765,6 +765,12 @@ def simulasyon_baslat(data: dict[str, Any] | None = None) -> None:
                     "egitici_rapor": fallback_rapor,
                 },
             )
+        # Real alerts are stored; the simulation is too, so the history window shows it
+        # (the description already says it is a simulation).
+        try:
+            olay_gecmisi.kaydet(sim_ip, saldiri_turu, "Simulasyon", aciklama, islem_durumu, True)
+        except Exception as exc:
+            print(f"[!] Simulasyon gecmise yazilamadi: {exc}")
         # Let users check their alert channels end to end; marked so nobody
         # mistakes it for a real attack. Pro's per-IP limit still applies.
         try:
