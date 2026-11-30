@@ -5,6 +5,7 @@ import 'screens/dashboard_screen.dart';
 import 'services/language_service.dart';
 import 'services/license_service.dart';
 import 'services/socket_service.dart';
+import 'services/update_service.dart';
 import 'theme.dart';
 
 void main() {
@@ -14,6 +15,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => SocketService()),
         ChangeNotifierProvider(create: (_) => LicenseService()),
         ChangeNotifierProvider(create: (_) => LanguageService()),
+        ChangeNotifierProvider(create: (_) => UpdateService()..kontrolEt()),
       ],
       child: const EduTraceApp(),
     ),
