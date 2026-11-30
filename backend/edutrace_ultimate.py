@@ -38,6 +38,7 @@ from sklearn.ensemble import IsolationForest
 import firewall
 from ayarlar import GizliAyarlar
 from gizli import GizliHata, coz, sifrele
+from gunluk import DonenGunluk
 from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
@@ -78,7 +79,7 @@ if sys.stdout is None or sys.stderr is None:
     try:
         log_dir = os.path.join(os.getenv("PROGRAMDATA", "C:\\ProgramData"), "EduTrace")
         os.makedirs(log_dir, exist_ok=True)
-        log_file = open(os.path.join(log_dir, "engine.log"), "a", encoding="utf-8", buffering=1)
+        log_file = DonenGunluk(os.path.join(log_dir, "engine.log"))
         sys.stdout = log_file
         sys.stderr = log_file
     except Exception:
@@ -90,6 +91,16 @@ PROCESS_SCAN_INTERVAL = 8
 ML_RETRAIN_INTERVAL = 15
 MIN_TRAINING_SAMPLES = 30
 TRAFFIC_EMIT_COOLDOWN = 2.0
+# One capture window never keeps more than this many packets or source IPs in memory:
+# a flood (or forged sources) must not be able to exhaust the machine we protect.
+MAKS_PENCERE_PAKET = 150_000
+MAKS_PENCERE_IP = 5_000
+# Detection counts as stalled when no capture window finished for this long
+SAGLIK_ZAMAN_ASIMI = 30.0
+SAGLIK_YAYIN_ARALIGI = 5.0
+# A sample this broad is exactly what the ML alarm fires on; learning it as normal would
+# teach the model to accept a slow scanner
+EGITIM_MAX_PORT_SAYISI = 20
 MAX_TRAINING_SAMPLES = 1000
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_TIMEOUT = 25
@@ -184,6 +195,7 @@ def istemci_baglandi(auth: Any = None) -> None:
         raise ConnectionRefusedError("yetkisiz")
     _yetkili_istemciler.add(request.sid)
     socketio.emit("ai_durumu", ai_durumu(), to=request.sid)
+    socketio.emit("motor_sagligi", motor_sagligi(), to=request.sid)
 
 
 @socketio.on("disconnect")
@@ -207,6 +219,8 @@ _last_traffic_emit: dict[str, float] = {}
 _last_threat_time: dict[str, float] = {}
 _last_npcap_warn: float = 0.0
 THREAT_COOLDOWN = 45.0
+# Heartbeat of the detection loop; the panel shows protection as active only while it beats
+SAGLIK: dict[str, Any] = {"son_dongu": time.time(), "hata": "", "asiri_yuk": False, "npcap_yok": False}
 _isleniyor: set[str] = set()
 
 
@@ -493,6 +507,24 @@ def gemini_anahtarini_hazirla() -> None:
         return
     if anahtar:
         egitici_motor.guncelle_api_key(anahtar)
+
+
+def motor_sagligi() -> dict[str, Any]:
+    """Whether detection is really running, not just whether the engine process is up."""
+    gecen = time.time() - SAGLIK["son_dongu"]
+    return {
+        "calisiyor": gecen < SAGLIK_ZAMAN_ASIMI,
+        "hata": SAGLIK["hata"],
+        "asiri_yuk": SAGLIK["asiri_yuk"],
+        "npcap_yok": SAGLIK["npcap_yok"],
+    }
+
+
+def saglik_yayincisi() -> None:
+    """Publish the heartbeat so the panel can tell a stalled detection loop from a healthy one."""
+    while True:
+        socketio.emit("motor_sagligi", motor_sagligi())
+        time.sleep(SAGLIK_YAYIN_ARALIGI)
 
 
 def ai_durumu() -> dict[str, Any]:
@@ -841,16 +873,32 @@ def ip_adresleri(pkt: Any) -> tuple[str, str] | None:
 
 
 def ag_ronto_cek(sure: int) -> dict[str, dict[str, Any]]:
-    """Capture IPv4/IPv6 TCP, UDP and ICMP packets for ``sure`` seconds and aggregate per source IP."""
-    paketler = sniff(filter="ip or ip6", timeout=sure)
+    """Capture IPv4/IPv6 TCP, UDP and ICMP packets for ``sure`` seconds and aggregate per source IP.
+
+    Packets are counted as they arrive and not kept, so memory stays flat even under a flood.
+    Past ``MAKS_PENCERE_PAKET`` only the per-source packet count is still kept (the flood's
+    source must stay visible); past ``MAKS_PENCERE_IP`` new sources are ignored for the window.
+    """
     stats: dict[str, dict[str, Any]] = defaultdict(lambda: {"p": 0, "pt": set(), "udp_p": 0, "icmp_p": 0})
-    for pkt in paketler:
+    sayac = [0]
+    SAGLIK["asiri_yuk"] = False
+
+    def isle(pkt: Any) -> None:
+        sayac[0] += 1
+        asiri = sayac[0] > MAKS_PENCERE_PAKET
+        if asiri:
+            SAGLIK["asiri_yuk"] = True
         adresler = ip_adresleri(pkt)
         if adresler is None:
-            continue
+            return
         src_ip, dst_ip = adresler
-        bizden = src_ip in YEREL_ADRESLER
+        if src_ip not in stats and len(stats) >= MAKS_PENCERE_IP:
+            SAGLIK["asiri_yuk"] = True
+            return
         stats[src_ip]["p"] += 1
+        if asiri:
+            return
+        bizden = src_ip in YEREL_ADRESLER
 
         if TCP in pkt:
             sport, dport = pkt[TCP].sport, pkt[TCP].dport
@@ -875,6 +923,7 @@ def ag_ronto_cek(sure: int) -> dict[str, dict[str, Any]]:
             stats[src_ip]["icmp_p"] += 1
             imza_motoru.kayit_ekle(src_ip, 0, "ICMP", 0)
 
+    sniff(filter="ip or ip6", timeout=sure, prn=isle, store=False)
     return stats
 
 
@@ -1053,8 +1102,105 @@ def canli_gorev_yoneticisi() -> None:
         time.sleep(PROCESS_SCAN_INTERVAL)
 
 
+def _atlanir_mi(ip: str) -> bool:
+    """Sources the user trusts or that are already handled need no analysis."""
+    with _state_lock:
+        return ip in BEYAZ_LISTE or ip in YEREL_ADRESLER or ip in ENGELLENEN_IPLER or ip in _isleniyor
+
+
+def _egitime_uygun_mu(ip: str, port_sayisi: int) -> bool:
+    """Whether this window may be learned as normal traffic.
+
+    Anything broad enough to trigger the ML alarm, and any source that has alerted
+    recently, stays out of the training pool: otherwise a slow scanner would teach the
+    model that scanning is normal.
+    """
+    if port_sayisi > EGITIM_MAX_PORT_SAYISI:
+        return False
+    with _state_lock:
+        return ip not in _last_threat_time
+
+
+def _ml_tahminleri(anlik: dict[str, dict[str, Any]]) -> dict[str, int]:
+    """One model call for every source in the window (a DataFrame per source was slow on busy networks)."""
+    adaylar = [(ip, veri) for ip, veri in anlik.items() if not _atlanir_mi(ip)]
+    if not adaylar:
+        return {}
+    tablo = pd.DataFrame([{"p": veri["p"], "pt": len(veri["pt"])} for _, veri in adaylar])
+    sonuc = yapay_zeka.predict(tablo)
+    return {ip: int(tahmin) for (ip, _), tahmin in zip(adaylar, sonuc)}
+
+
+def _ip_isle(ip: str, veri: dict[str, Any], su_an: float, anomali: int) -> None:
+    """Decide what to do with one source in this window."""
+    if _atlanir_mi(ip):
+        return
+
+    port_sayisi = len(veri["pt"])
+
+    # 1. Kural Tabanlı Tehdit İmzası Kontrolü (SYN Flood, UDP Flood, ICMP, Brute Force, Stealth Scan)
+    imza_alarmi: ThreatAlert | None = imza_motoru.analiz_et(ip, veri)
+
+    kesin_tarama = veri["p"] > 1000 and port_sayisi > 50
+    ml_anomali = anomali == -1 and port_sayisi > 20
+
+    if imza_alarmi is not None:
+        imza_motoru.sifirla(ip)
+        if su_an - _last_threat_time.get(ip, 0) < THREAT_COOLDOWN:
+            return
+        _last_threat_time[ip] = su_an
+        with _state_lock:
+            _isleniyor.add(ip)
+        exe_adi, pid = surec_bilgisi_al(ip)
+        _background_executor.submit(
+            _tehdit_isle, ip, exe_adi, pid, imza_alarmi.attack_type, imza_alarmi.description,
+            KAYNAK_IMZA,
+        )
+    elif kesin_tarama or ml_anomali:
+        if su_an - _last_threat_time.get(ip, 0) < THREAT_COOLDOWN:
+            return
+        _last_threat_time[ip] = su_an
+        with _state_lock:
+            _isleniyor.add(ip)
+        saldiri_adi = "Agresif Port Taramasi (DDoS/Kesif)" if kesin_tarama else "Yapay Zeka Anomali Tespiti"
+        aciklama = f"{ip} adresinden {port_sayisi} farkli porta {veri['p']} adet supheli paket gonderildi."
+        exe_adi, pid = surec_bilgisi_al(ip)
+        kaynak = KAYNAK_ESIK if kesin_tarama else KAYNAK_ML
+        _background_executor.submit(_tehdit_isle, ip, exe_adi, pid, saldiri_adi, aciklama, kaynak)
+    else:
+        if _egitime_uygun_mu(ip, port_sayisi):
+            dinamik_egitim_havuzu.append({"p": veri["p"], "pt": port_sayisi})
+        emit_temiz_trafik(ip, veri["p"])
+
+
+def _pencereyi_isle(
+    anlik: dict[str, dict[str, Any]], su_an: float, model_hazir: bool, son_egitim: float, son_temizlik: float
+) -> tuple[bool, float, float]:
+    """Analyse one capture window; returns the updated (model_hazir, son_egitim, son_temizlik)."""
+    if su_an - son_temizlik > 60:
+        eski_kayitlari_temizle()
+        son_temizlik = su_an
+
+    tahminler = _ml_tahminleri(anlik) if model_hazir else {}
+    for ip, veri in anlik.items():
+        try:
+            _ip_isle(ip, veri, su_an, tahminler.get(ip, 1))
+        except Exception as exc:  # one odd source must not hide the others in this window
+            print(f"[!] {ip} analiz hatasi: {type(exc).__name__}: {exc}")
+
+    if su_an - son_egitim > ML_RETRAIN_INTERVAL and len(dinamik_egitim_havuzu) >= MIN_TRAINING_SAMPLES:
+        yapay_zeka.fit(pd.DataFrame(list(dinamik_egitim_havuzu)))
+        model_hazir = True
+        son_egitim = su_an
+    return model_hazir, son_egitim, son_temizlik
+
+
 def edutrace_sentinel_motoru() -> None:
-    """Main XDR loop: sniff traffic, detect anomalies, and enqueue threat handling."""
+    """Main XDR loop: sniff traffic, detect anomalies, and enqueue threat handling.
+
+    A failure while analysing a window is logged and shown through the heartbeat instead
+    of silently ending the thread, which used to leave the panel saying "protected".
+    """
     global _last_npcap_warn, YEREL_ADRESLER
     print(f"[*] FAZ 1: Baz trafik ogreniliyor (en az {MIN_TRAINING_SAMPLES} ornek)...")
     model_hazir = False
@@ -1065,14 +1211,19 @@ def edutrace_sentinel_motoru() -> None:
         su_an = time.time()
         # Temporary IPv6 addresses rotate; keep our own traffic recognisable
         if su_an - son_adres_yenileme > YEREL_ADRES_YENILEME:
-            YEREL_ADRESLER = yerel_adresleri_bul()
+            try:
+                YEREL_ADRESLER = yerel_adresleri_bul()
+            except Exception as exc:
+                print(f"[!] Yerel adresler yenilenemedi: {type(exc).__name__}: {exc}")
             son_adres_yenileme = su_an
         try:
             anlik = ag_ronto_cek(SNIFF_TIMEOUT)
         except Exception as exc:  # Npcap eksik / yetki yok vb.
             print(f"[!] Paket yakalama hatasi: {exc}. 5 sn sonra tekrar denenecek.")
             msg_str = str(exc).lower()
+            SAGLIK["hata"] = f"Paket yakalama: {type(exc).__name__}"
             if "winpcap" in msg_str or "npcap" in msg_str:
+                SAGLIK["npcap_yok"] = True
                 if su_an - _last_npcap_warn > 60.0:
                     _last_npcap_warn = su_an
                     socketio.emit(
@@ -1085,67 +1236,20 @@ def edutrace_sentinel_motoru() -> None:
             time.sleep(5)
             continue
 
-        if su_an - son_temizlik > 60:
-            eski_kayitlari_temizle()
-            son_temizlik = su_an
+        SAGLIK["son_dongu"] = time.time()
+        SAGLIK["npcap_yok"] = False
+        try:
+            model_hazir, son_egitim, son_temizlik = _pencereyi_isle(
+                anlik, su_an, model_hazir, son_egitim, son_temizlik
+            )
+            SAGLIK["hata"] = ""
+        except Exception as exc:
+            import traceback
 
-        for ip, veri in anlik.items():
-            with _state_lock:
-                if (
-                    ip in BEYAZ_LISTE
-                    or ip in YEREL_ADRESLER
-                    or ip in ENGELLENEN_IPLER
-                    or ip in _isleniyor
-                ):
-                    continue
-
-            port_sayisi = len(veri["pt"])
-            anomali = 1
-            if model_hazir:
-                anomali = yapay_zeka.predict(
-                    pd.DataFrame([{"p": veri["p"], "pt": port_sayisi}])
-                )[0]
-
-            # 1. Kural Tabanlı Tehdit İmzası Kontrolü (SYN Flood, UDP Flood, ICMP, Brute Force, Stealth Scan)
-            imza_alarmi: ThreatAlert | None = imza_motoru.analiz_et(ip, veri)
-
-            kesin_tarama = veri["p"] > 1000 and port_sayisi > 50
-            ml_anomali = anomali == -1 and port_sayisi > 20
-
-            if imza_alarmi is not None:
-                imza_motoru.sifirla(ip)
-                if su_an - _last_threat_time.get(ip, 0) < THREAT_COOLDOWN:
-                    continue
-                _last_threat_time[ip] = su_an
-                with _state_lock:
-                    _isleniyor.add(ip)
-                exe_adi, pid = surec_bilgisi_al(ip)
-                _background_executor.submit(
-                    _tehdit_isle, ip, exe_adi, pid, imza_alarmi.attack_type, imza_alarmi.description,
-                    KAYNAK_IMZA,
-                )
-            elif kesin_tarama or ml_anomali:
-                if su_an - _last_threat_time.get(ip, 0) < THREAT_COOLDOWN:
-                    continue
-                _last_threat_time[ip] = su_an
-                with _state_lock:
-                    _isleniyor.add(ip)
-                saldiri_adi = "Agresif Port Taramasi (DDoS/Kesif)" if kesin_tarama else "Yapay Zeka Anomali Tespiti"
-                aciklama = f"{ip} adresinden {port_sayisi} farkli porta {veri['p']} adet supheli paket gonderildi."
-                exe_adi, pid = surec_bilgisi_al(ip)
-                kaynak = KAYNAK_ESIK if kesin_tarama else KAYNAK_ML
-                _background_executor.submit(_tehdit_isle, ip, exe_adi, pid, saldiri_adi, aciklama, kaynak)
-            else:
-                dinamik_egitim_havuzu.append({"p": veri["p"], "pt": port_sayisi})
-                emit_temiz_trafik(ip, veri["p"])
-
-        if (
-            su_an - son_egitim > ML_RETRAIN_INTERVAL
-            and len(dinamik_egitim_havuzu) >= MIN_TRAINING_SAMPLES
-        ):
-            yapay_zeka.fit(pd.DataFrame(list(dinamik_egitim_havuzu)))
-            model_hazir = True
-            son_egitim = su_an
+            SAGLIK["hata"] = f"{type(exc).__name__}: {exc}"
+            print(f"[!] Pencere analizi basarisiz: {SAGLIK['hata']}")
+            traceback.print_exc()
+            time.sleep(1)
 
 
 def pro_eklentisini_yukle() -> ProKancalari:
@@ -1199,6 +1303,16 @@ def tek_ornek_kilidi_al(ad: str = TEK_ORNEK_ADI) -> bool:
     return True
 
 
+def port_musait_mi(host: str, port: int) -> bool:
+    """Whether the engine could listen on host:port right now."""
+    try:
+        with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind((host, port))
+        return True
+    except OSError:
+        return False
+
+
 if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
@@ -1207,6 +1321,14 @@ if __name__ == "__main__":
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
+    # Before the token is written: a second program on this port must not make us replace
+    # the token the panel is using
+    if not port_musait_mi(SERVER_HOST, SERVER_PORT):
+        print(
+            f"[!] {SERVER_HOST}:{SERVER_PORT} baska bir program tarafindan kullaniliyor; motor baslatilamadi. "
+            "Programi kapatin ya da .env dosyasinda SERVER_PORT degerini degistirin."
+        )
+        sys.exit(2)
     AUTH_TOKEN = yetki_tokeni_olustur()
     if not AUTH_TOKEN:
         # Typically an unelevated copy: exit and release the single-instance lock
@@ -1219,6 +1341,7 @@ if __name__ == "__main__":
     threading.Thread(target=edutrace_sentinel_motoru, daemon=True).start()
     threading.Thread(target=canli_gorev_yoneticisi, daemon=True).start()
     threading.Thread(target=tehdit_listesi_guncelleyici, daemon=True).start()
+    threading.Thread(target=saglik_yayincisi, daemon=True).start()
     pro.baslat()
     print(f"[*] Radyo Kulesi Yayin Yapiyor -> IP: {SERVER_HOST} Port: {SERVER_PORT}")
     socketio.run(
