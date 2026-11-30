@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 
 /// Version of this build. Keep in step with pubspec.yaml and installer/edutrace.iss
 /// (test/update_service_test.dart fails when they drift apart).
-const String appVersion = '1.2.0';
+const String appVersion = '1.3.0';
 
 /// A release newer than the running build.
 class UpdateInfo {

@@ -1,0 +1,68 @@
+# Builds the installer when a version tag is pushed and attaches it to a GitHub release
+# together with its SHA-256 (the README tells users to compare it). This builds the free
+# edition only: the Pro add-on lives in a private repo and is added on the maintainer's PC.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Etiket ile sürüm eşleşiyor mu
+        shell: pwsh
+        run: |
+          $iss = Select-String -Path installer\edutrace.iss -Pattern '#define AppVersion "([\d.]+)"'
+          $surum = $iss.Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$surum") {
+            throw "Etiket $env:GITHUB_REF_NAME ama installer/edutrace.iss sürümü $surum"
+          }
+          "SURUM=$surum" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Python kur
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+
+      - name: Flutter kur
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Inno Setup kur
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Kurulum paketini derle
+        shell: pwsh
+        run: ./installer/build.ps1
+
+      - name: SHA-256 hesapla
+        shell: pwsh
+        run: |
+          $exe = Get-Item "installer\Output\EduTrace-Setup-$env:SURUM.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          "$hash  $($exe.Name)" | Out-File -FilePath "$($exe.FullName).sha256" -Encoding ascii
+          "SHA256=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Sürümü yayınla
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notlar = "SHA-256: ``$env:SHA256```n`nİndirdikten sonra ``Get-FileHash .\EduTrace-Setup-$env:SURUM.exe -Algorithm SHA256`` çıktısını karşılaştırın. Kurulum imzasızdır; Windows SmartScreen uyarısı bu yüzden çıkabilir."
+          gh release create $env:GITHUB_REF_NAME --title "EduTrace $env:SURUM" --notes $notlar "installer\Output\EduTrace-Setup-$env:SURUM.exe" "installer\Output\EduTrace-Setup-$env:SURUM.exe.sha256"
