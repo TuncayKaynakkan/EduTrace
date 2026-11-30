@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/language_service.dart';
 import '../services/license_service.dart';
 import '../services/socket_service.dart';
+import '../services/update_service.dart';
 import '../theme.dart';
 import '../widgets/ai_settings_dialog.dart';
 import '../widgets/connection_status_badge.dart';
@@ -135,7 +138,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              _Header(isConnected: s.isConnected),
+              _Header(status: s.protectionStatus, detail: s.healthError),
+              const _UpdateBanner(),
               const SizedBox(height: 18),
               SizedBox(
                 height: 82,
@@ -208,10 +212,65 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.isConnected});
+class _UpdateBanner extends StatelessWidget {
+  const _UpdateBanner();
 
-  final bool isConnected;
+  void _open(String url) {
+    try {
+      if (Platform.isWindows) {
+        Process.run('cmd', ['/c', 'start', '', url]);
+      }
+    } catch (e) {
+      debugPrint('Browser open error: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final update = context.watch<UpdateService>();
+    final info = update.available;
+    if (!update.visible || info == null) {
+      return const SizedBox.shrink();
+    }
+    final lang = context.watch<LanguageService>();
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.system_update_alt, size: 18, color: AppColors.accent),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              lang.text('update_available').replaceAll('{v}', info.version),
+              style: const TextStyle(fontSize: 12.5),
+            ),
+          ),
+          TextButton(
+            onPressed: () => _open(info.url),
+            child: Text(lang.text('update_open')),
+          ),
+          IconButton(
+            tooltip: lang.text('update_dismiss'),
+            icon: const Icon(Icons.close, size: 18, color: AppColors.textSecondary),
+            onPressed: update.dismiss,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.status, required this.detail});
+
+  final ProtectionStatus status;
+  final String detail;
 
   @override
   Widget build(BuildContext context) {
@@ -252,7 +311,7 @@ class _Header extends StatelessWidget {
         const _ProSettingsButton(),
         const _ProBadgeButton(),
         const SizedBox(width: 12),
-        ConnectionStatusBadge(isConnected: isConnected),
+        ConnectionStatusBadge(status: status, detail: detail),
       ],
     );
   }

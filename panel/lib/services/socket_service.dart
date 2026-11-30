@@ -8,6 +8,12 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../models/active_app.dart';
 import '../models/threat_report.dart';
 import '../models/traffic_entry.dart';
+/// What the header badge says about protection.
+///
+/// "Connected" alone is not protection: the engine can be up while its detection loop
+/// stalled or the capture driver is missing.
+enum ProtectionStatus { connecting, active, degraded, overloaded, stalled, npcapMissing }
+
 /// Manages Socket.IO communication with the EduTrace Python backend.
 ///
 /// Only the engine on this machine (127.0.0.1) is used. The panel never scans
@@ -30,6 +36,12 @@ class SocketService extends ChangeNotifier {
   static const int _maxThreatHistory = 50;
 
   bool _isConnected = false;
+  // Engine heartbeat (event "motor_sagligi"); unknown for engines that do not send it
+  bool _healthKnown = false;
+  bool _detectionRunning = true;
+  bool _overloaded = false;
+  bool _npcapMissing = false;
+  String _healthError = '';
   final Map<String, TrafficEntry> _trafficByIp = {};
   final List<ActiveApp> _activeApps = [];
   final List<ThreatReport> _threatHistory = [];
@@ -38,6 +50,32 @@ class SocketService extends ChangeNotifier {
 
   /// Whether the dashboard is connected to the backend.
   bool get isConnected => _isConnected;
+
+  /// Last error the engine reported while analysing traffic, empty when healthy.
+  String get healthError => _healthError;
+
+  /// Whether detection is really working, derived from the engine heartbeat.
+  ProtectionStatus get protectionStatus {
+    if (!_isConnected) {
+      return ProtectionStatus.connecting;
+    }
+    if (!_healthKnown) {
+      return ProtectionStatus.active;
+    }
+    if (_npcapMissing) {
+      return ProtectionStatus.npcapMissing;
+    }
+    if (!_detectionRunning) {
+      return ProtectionStatus.stalled;
+    }
+    if (_healthError.isNotEmpty) {
+      return ProtectionStatus.degraded;
+    }
+    if (_overloaded) {
+      return ProtectionStatus.overloaded;
+    }
+    return ProtectionStatus.active;
+  }
 
   /// Unique remote hosts, most recently seen first.
   List<TrafficEntry> get trafficEntries {
@@ -242,6 +280,7 @@ class SocketService extends ChangeNotifier {
 
     socket.onDisconnect((_) {
       _isConnected = false;
+      _healthKnown = false;
       notifyListeners();
     });
 
@@ -309,6 +348,17 @@ class SocketService extends ChangeNotifier {
         _rules = Map<String, dynamic>.from(kurallar);
       }
       notifyListeners();
+    });
+
+    socket.on('motor_sagligi', (data) {
+      if (data is Map) {
+        _healthKnown = true;
+        _detectionRunning = data['calisiyor'] == true;
+        _overloaded = data['asiri_yuk'] == true;
+        _npcapMissing = data['npcap_yok'] == true;
+        _healthError = (data['hata'] ?? '').toString();
+        notifyListeners();
+      }
     });
 
     socket.on('ai_durumu', (data) {

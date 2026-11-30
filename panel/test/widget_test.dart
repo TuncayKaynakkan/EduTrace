@@ -3,6 +3,7 @@ import 'package:edutrace/main.dart';
 import 'package:edutrace/services/language_service.dart';
 import 'package:edutrace/services/license_service.dart';
 import 'package:edutrace/services/socket_service.dart';
+import 'package:edutrace/services/update_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -10,6 +11,12 @@ import 'package:provider/provider.dart';
 class _OfflineSocketService extends SocketService {
   @override
   Future<void> connect() async {}
+}
+
+/// An update service that never asks GitHub.
+class _OfflineUpdateService extends UpdateService {
+  @override
+  Future<void> kontrolEt() async {}
 }
 
 void main() {
@@ -27,6 +34,7 @@ void main() {
           ChangeNotifierProvider<SocketService>(create: (_) => _OfflineSocketService()),
           ChangeNotifierProvider<LicenseService>(create: (_) => LicenseService()),
           ChangeNotifierProvider<LanguageService>(create: (_) => lang = LanguageService()),
+          ChangeNotifierProvider<UpdateService>(create: (_) => _OfflineUpdateService()),
         ],
         child: const EduTraceApp(),
       ),
