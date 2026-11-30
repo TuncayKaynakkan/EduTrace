@@ -25,7 +25,7 @@ Gizli anahtarlar Windows DPAPI ile şifrelenir; bu dosyalar başka bir kullanıc
 ## Dışarı giden veriler
 
 ### 1. Tehdit listeleri (her zaman açık)
-EduTrace 12 saatte bir, bilinen kötü amaçlı IP listelerini [Spamhaus](https://www.spamhaus.org/) ve [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch/) sitelerinden **indirir**. IP kontrolü bilgisayarınızda yapılır; bağlandığınız adresler bu servislere gönderilmez. Her indirmede olduğu gibi, bu servisler sizin genel IP adresinizi görür.
+EduTrace 12 saatte bir, bilinen kötü amaçlı IP listelerini [Spamhaus](https://www.spamhaus.org/) ve [abuse.ch Feodo Tracker](https://feodotracker.abuse.ch/) sitelerinden **indirir**. IP kontrolü bilgisayarınızda yapılır; bağlandığınız adresler bu servislere gönderilmez. Aynı aralıkta, saldırı türlerinin açıklama metinlerini içeren küçük bir veri dosyası da bu deponun GitHub'daki `data/` klasöründen indirilir (Gemini bağlı değilken gösterilen rapor için). Dosya yalnızca metindir; sizden hiçbir bilgi göndermez. Her indirmede olduğu gibi, bu servisler sizin genel IP adresinizi görür.
 
 ### 2. Gemini AI eğitim raporu (isteğe bağlı, kendi API anahtarınızla)
 Panelden bir Gemini API anahtarı girerseniz, her alarmda şu bilgiler Google'a gönderilir: saldırı türü, saldırgan IP adresi, ilgili sürecin (programın) adı ve tehdit listesi eşleşmesi. Anahtar girmezseniz rapor bilgisayarınızda hazır şablondan üretilir ve hiçbir şey gönderilmez.
@@ -62,7 +62,7 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
 - EduTrace analyses your network traffic **on your computer**. Packets, traffic records and alert history are never sent to the developer. There is no telemetry, analytics or advertising.
 - Stored locally: alert history (30 days), blocked IPs, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
 - Leaves your computer only when:
-  1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours. Your connections are never sent.
+  1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours, together with a small text-only file of attack descriptions from this repository's `data/` folder on GitHub. Your connections are never sent.
   2. You add your own Gemini API key. Each alert then sends the attack type, attacker IP, process name and threat-list match to Google. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google products and may be read by human reviewers. Use a billing-enabled key or no key if that is not acceptable. The "Summarise" button on an incident in the history window sends, for that incident only, the IP address, attack types and counts, start and end time, and the action notes of its latest alerts. Nothing is sent for it until you press the button; without a key the summary is built on your computer.
   3. You activate Pro. The license key, activation id and computer name go to Polar, which re-checks the license every 12 hours. Polar is the merchant of record for purchases.
   4. You enable Pro alerts. The attack type, IP and action taken go to Telegram or your SMTP server.

@@ -1,0 +1,42 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-01",
+  "girdiler": [
+    {
+      "id": "botnet-c2",
+      "eslesme": [
+        "botnet",
+        "feodo",
+        "c2 sunucu",
+        "command and control"
+      ],
+      "tr": {
+        "analiz": "Bu IP, bilinen bir botnet komuta-kontrol (C2) sunucusu olarak listelerde yer alıyor. Bilgisayarınızda bir zararlı yazılım varsa uzaktan komut almak için bu adrese bağlanıyor olabilir.",
+        "hasar": "Zararlı yazılım yüklenebilir, veri çalınabilir, bilgisayar bir botnet'in parçası olarak başkalarına saldırmak için kullanılabilir.",
+        "onlem": "Bu adrese bağlanan programı (alarmda görünen süreç) bulun, kapatın ve tam bir virüs taraması yapın; parolalarınızı değiştirin ve IP'yi engelleyin."
+      },
+      "en": {
+        "analiz": "This IP is listed as a known botnet command-and-control (C2) server. If malware is running on your computer, it may be connecting here to receive commands.",
+        "hasar": "More malware can be installed, data can be stolen and your machine can be used as part of a botnet to attack others.",
+        "onlem": "Find the program behind the connection (the process shown in the alert), close it and run a full malware scan; change your passwords and block the IP."
+      }
+    },
+    {
+      "id": "ozel-kural",
+      "eslesme": [
+        "ozel kural",
+        "custom rule"
+      ],
+      "tr": {
+        "analiz": "Bu alarm, sizin tanımladığınız özel bir kuralın eşiğinin aşılmasıyla oluştu. Kuralın ne kadar ciddi olduğunu sizin belirlediğiniz eşik ve port seçimi belirler.",
+        "hasar": "Alarmın etkisi kuralın izlediği porta ve trafiğe bağlıdır; kaynak IP'nin ne yaptığına bakarak karar verin.",
+        "onlem": "Kaynak IP'yi tanımıyorsanız engelleyin. Alarm sık yanlış çıkıyorsa kuralın eşiğini yükseltin veya kuralı daraltın."
+      },
+      "en": {
+        "analiz": "This alert fired because a custom rule you defined crossed its threshold. How serious it is depends on the threshold and ports you chose.",
+        "hasar": "The impact depends on the port and traffic the rule watches; judge it by what the source IP is actually doing.",
+        "onlem": "Block the source IP if you do not recognise it. If the rule raises too many false alarms, raise its threshold or narrow it."
+      }
+    }
+  ]
+}
