@@ -1,6 +1,6 @@
 ; EduTrace installer (Inno Setup 6)
 #define AppName "EduTrace"
-#define AppVersion "1.2.0"
+#define AppVersion "1.3.0"
 #define AppPublisher "EduTrace"
 
 [Setup]
@@ -66,6 +66,8 @@ Filename: "{app}\app\EduTrace.exe"; Description: "EduTrace panelini ac"; Flags: 
 [UninstallRun]
 Filename: "schtasks"; Parameters: "/Delete /TN ""EduTraceEngine"" /F"; Flags: runhidden; RunOnceId: "DeleteEngineTask"
 Filename: "taskkill"; Parameters: "/F /IM EduTraceEngine.exe"; Flags: runhidden; RunOnceId: "KillEngine"
+; Block rules ("EduTrace Block <ip> (in/out)") outlive the program and would keep those IPs blocked with no way to undo it
+Filename: "powershell"; Parameters: "-NoProfile -NonInteractive -Command ""Get-NetFirewallRule -DisplayName EduTrace Block* -ErrorAction SilentlyContinue | Remove-NetFirewallRule"""; Flags: runhidden; RunOnceId: "RemoveFirewallRules"
 
 [Code]
 function IsNpcapInstalled(): Boolean;
