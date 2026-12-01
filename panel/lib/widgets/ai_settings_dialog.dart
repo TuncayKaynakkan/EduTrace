@@ -1,9 +1,9 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/language_service.dart';
+import '../services/url_launcher.dart';
 import '../services/socket_service.dart';
 import '../theme.dart';
 
@@ -45,9 +45,7 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
 
   void _openAiStudio() {
     try {
-      if (Platform.isWindows) {
-        Process.run('cmd', ['/c', 'start', 'https://aistudio.google.com/app/apikey']);
-      }
+      UrlLauncher.open('https://aistudio.google.com/app/apikey');
     } catch (e) {
       debugPrint('[AiSettingsDialog] Error opening browser: $e');
     }

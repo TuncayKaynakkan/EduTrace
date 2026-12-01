@@ -1,9 +1,9 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/language_service.dart';
+import '../services/url_launcher.dart';
 import '../services/license_service.dart';
 import '../theme.dart';
 
@@ -51,13 +51,7 @@ class _LicenseDialogState extends State<LicenseDialog> {
   void _openStore() => _openUrl(LicenseDialog.storeCheckoutUrl);
 
   void _openUrl(String url) {
-    try {
-      if (Platform.isWindows) {
-        Process.run('cmd', ['/c', 'start', url]);
-      }
-    } catch (e) {
-      debugPrint('Browser open error: $e');
-    }
+    UrlLauncher.open(url);
   }
 
   Future<void> _handleActivate() async {

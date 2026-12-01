@@ -195,7 +195,7 @@ class SocketService extends ChangeNotifier {
           await Process.run('powershell', [
             '-NoProfile',
             '-Command',
-            "Start-Process -FilePath '${installedExe.path}' -WorkingDirectory '${installedExe.parent.path}' -Verb RunAs",
+            "Start-Process -FilePath '${installedExe.path.replaceAll("'", "''")}' -WorkingDirectory '${installedExe.parent.path.replaceAll("'", "''")}' -Verb RunAs",
           ]);
         }
         return;

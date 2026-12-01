@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'url_launcher.dart';
+
 /// Version of this build. Keep in step with pubspec.yaml and installer/edutrace.iss
 /// (test/update_service_test.dart fails when they drift apart).
 const String appVersion = '1.3.0';
@@ -78,7 +80,7 @@ class UpdateService extends ChangeNotifier {
       }
       final tag = data['tag_name'];
       final url = data['html_url'];
-      if (tag is! String || url is! String || !url.startsWith(releaseUrlPrefix)) {
+      if (tag is! String || url is! String || !url.startsWith(releaseUrlPrefix) || !UrlLauncher.isSafe(url)) {
         return null;
       }
       if (!isNewer(tag, current)) {
