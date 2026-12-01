@@ -21,7 +21,7 @@ geçmek için eski etkinleştirmeyi Polar müşteri portalından kaldırırsın�
 ## 3. Ödeme ve iade
 Ödemeyi Polar işler; kart bilgileri geliştiriciye ulaşmaz. Satın alma tarihinden itibaren **14 gün içinde, gerekçe göstermeden** iade isteyebilirsiniz;
 iade onaylanınca lisans iptal edilir ve Pro özellikleri bir sonraki doğrulamada kapanır. İade
-talebi için kaynakkantun@gmail.com adresine yazın veya Polar müşteri portalını kullanın.
+talebi için devbytk420@gmail.com adresine yazın veya Polar müşteri portalını kullanın.
 Yasal tüketici haklarınız (ayıplı mal/hizmet dahil) bu süreden bağımsız olarak saklıdır.
 
 ## 4. Çevrimiçi lisans denetimi
