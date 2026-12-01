@@ -30,11 +30,38 @@ class FirewallResult:
     message: str
 
 
+def _coz_ip(ip: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    """Parse an IP into its one canonical form, or ``None`` when it is not an IP.
+
+    An IPv4-mapped IPv6 address (``::ffff:1.1.1.1``) is the same host as the IPv4
+    address, and one address has many IPv6 spellings. Every protected-address check
+    must see one form, or a different spelling slips past it.
+    """
+    if not isinstance(ip, str):
+        return None
+    try:
+        obj = ipaddress.ip_address(ip.strip())
+    except ValueError:
+        return None
+    if isinstance(obj, ipaddress.IPv6Address):
+        if obj.ipv4_mapped is not None:
+            return obj.ipv4_mapped
+        if obj.scope_id:
+            # A zone (fe80::1%eth0) names a local interface and is never a public address
+            return ipaddress.IPv6Address(obj.packed)
+    return obj
+
+
+def kanonik_ip(ip: str) -> str:
+    """Canonical text of an IP address, or ``""`` when ``ip`` is not an IP address."""
+    obj = _coz_ip(ip)
+    return str(obj) if obj is not None else ""
+
+
 def _gecerli_acik_ip(ip: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
     """Return the parsed IP if it is a blockable public address, else ``None``."""
-    try:
-        obj = ipaddress.ip_address(ip)
-    except ValueError:
+    obj = _coz_ip(ip)
+    if obj is None:
         return None
     if (
         obj.is_private
@@ -126,9 +153,8 @@ def engel_kurallari() -> list[str]:
 
 def ip_engeli_kaldir(ip: str) -> FirewallResult:
     """Remove the EduTrace block rules for an IP address."""
-    try:
-        adres = str(ipaddress.ip_address(ip))
-    except ValueError:
+    adres = kanonik_ip(ip)
+    if not adres:
         return FirewallResult(False, f"Gecersiz IP: {ip}")
     if not desteklenir_mi():
         return FirewallResult(False, "Yalnizca Windows'ta desteklenir.")
