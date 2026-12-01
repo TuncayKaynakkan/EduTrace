@@ -1,9 +1,9 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/language_service.dart';
+import '../services/url_launcher.dart';
 import '../services/license_service.dart';
 import '../services/socket_service.dart';
 import '../services/update_service.dart';
@@ -216,13 +216,7 @@ class _UpdateBanner extends StatelessWidget {
   const _UpdateBanner();
 
   void _open(String url) {
-    try {
-      if (Platform.isWindows) {
-        Process.run('cmd', ['/c', 'start', '', url]);
-      }
-    } catch (e) {
-      debugPrint('Browser open error: $e');
-    }
+    UrlLauncher.open(url);
   }
 
   @override
