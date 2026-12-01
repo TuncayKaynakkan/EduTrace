@@ -51,7 +51,7 @@ Google, Polar ve Telegram'ın sunucuları Türkiye dışında olabilir. Bu servi
 
 Veri sorumlusu EduTrace geliştiricisi Tuncay Kaynakkan'dır. Bilgisayarınızda tutulan verileri ilgili dosyaları silerek istediğiniz zaman silebilirsiniz. EduTrace'i kaldırmak programı siler ama `%PROGRAMDATA%\EduTrace` ve `%APPDATA%\EduTrace` klasörlerini (geçmiş, ayarlar, lisans) bırakır. Tüm veriyi silmek için kaldırdıktan sonra bu iki klasörü de silin; ilki yönetici izni ister.
 
-KVKK'nın 11. maddesi kapsamındaki haklarınız (verinizin işlenip işlenmediğini öğrenme, düzeltme, silme, itiraz vb.) ve gizlilikle ilgili sorularınız için **kaynakkantun@gmail.com** adresine e-posta gönderebilirsiniz. Kişisel veri içeren talepleri herkese açık olan GitHub Issues yerine e-postayla iletin. Satın alma verileriniz için Polar'a da başvurabilirsiniz.
+KVKK'nın 11. maddesi kapsamındaki haklarınız (verinizin işlenip işlenmediğini öğrenme, düzeltme, silme, itiraz vb.) ve gizlilikle ilgili sorularınız için **devbytk420@gmail.com** adresine e-posta gönderebilirsiniz. Kişisel veri içeren talepleri herkese açık olan GitHub Issues yerine e-postayla iletin. Satın alma verileriniz için Polar'a da başvurabilirsiniz.
 
 Bu metin değişirse güncel hali bu sayfada yayınlanır.
 
@@ -66,4 +66,4 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
   2. You add your own Gemini API key. Each alert then sends the attack type, attacker IP, process name and threat-list match to Google. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google products and may be read by human reviewers. Use a billing-enabled key or no key if that is not acceptable. The "Summarise" button on an incident in the history window sends, for that incident only, the IP address, attack types and counts, start and end time, and the action notes of its latest alerts. Nothing is sent for it until you press the button; without a key the summary is built on your computer.
   3. You activate Pro. The license key, activation id and computer name go to Polar, which re-checks the license every 12 hours. Polar is the merchant of record for purchases.
   4. You enable Pro alerts. The attack type, IP and action taken go to Telegram or your SMTP server.
-- Data controller: Tuncay Kaynakkan. Contact: kaynakkantun@gmail.com (please do not post personal data in public GitHub issues).
+- Data controller: Tuncay Kaynakkan. Contact: devbytk420@gmail.com (please do not post personal data in public GitHub issues).
