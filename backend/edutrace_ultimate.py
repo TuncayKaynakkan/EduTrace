@@ -598,9 +598,11 @@ def surec_sonlandir(data: Any) -> None:
 @yetkili
 def ip_manuel_engelle(data: Any) -> None:
     """Blocks an IP address on Windows Firewall on user request."""
-    ip = data.get("ip", "") if isinstance(data, dict) else ""
-    if not isinstance(ip, str) or not ip or ip in BEYAZ_LISTE or ip in YEREL_ADRESLER or ip in KORUNAN_DNS:
-        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"{ip} guvenli listede veya gecersiz!"})
+    ham = data.get("ip", "") if isinstance(data, dict) else ""
+    # One canonical spelling, so ::ffff:8.8.8.8 cannot slip past the protected lists
+    ip = firewall.kanonik_ip(ham) if isinstance(ham, str) else ""
+    if not ip or ip in BEYAZ_LISTE or ip in YEREL_ADRESLER or ip in KORUNAN_DNS:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"{str(ham)[:64]} guvenli listede veya gecersiz!"})
         return
 
     fw = firewall.ip_engelle(ip)
@@ -959,6 +961,7 @@ def korunan_ip_mi(ip: str) -> bool:
     EduTrace block a resolver or a server we are talking to. A well-known DNS
     server, or any host we hold an established connection with, is skipped.
     """
+    ip = firewall.kanonik_ip(ip) or ip
     if ip in KORUNAN_DNS:
         return True
     return any(
