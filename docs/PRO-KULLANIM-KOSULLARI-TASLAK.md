@@ -1,9 +1,9 @@
 # EduTrace Pro Kullanım Koşulları (TASLAK)
 
-> **Bu bir taslaktır, hukuki metin değildir.** Boşluklar dolduruldu (1 cihaz, 14 gün iade, Türk
-> hukuku, 30 gün duyuru). Yayımlamadan önce bir avukata okutun; özellikle tüketici hakları (cayma,
-> iade), vergi ve KVKK bölümleri ülkeye ve satış kanalına (Polar) göre değişir. Polar'da
-> lisansın etkinleştirme limitini 1 yapın ve iade süresi satış sayfasındakiyle aynı olsun.
+> **Bu bir taslaktır, hukuki metin değildir.** Boşluklar dolduruldu (cihaz sayısı satış sayfasına bağlı, 14 gün
+> iade, Türk hukuku, 30 gün duyuru). Yayımlamadan önce bir avukata okutun; özellikle tüketici hakları (cayma,
+> iade), vergi ve KVKK bölümleri ülkeye ve satış kanalına (Polar) göre değişir. İade süresi
+> Polar satış sayfasındakiyle aynı olsun.
 
 **Sürüm:** taslak-1 · **Geliştirici:** Tuncay Kaynakkan
 
@@ -14,9 +14,9 @@ için geçerlidir (ek tespit/raporlama özellikleri). Pro eklentisinin kaynak ko
 ## 2. Lisans
 Satın alma, Pro eklentisini kişisel veya kendi kurumunuzun ağlarında kullanma hakkı verir.
 Lisans anahtarını üçüncü kişilerle paylaşamaz, yeniden satamaz, eklentiyi tersine mühendislikle
-çözemez veya lisans denetimini aşamazsınız. Bir lisans anahtarı aynı anda **1 bilgisayarda**
-etkinleştirilebilir. Başka bir bilgisayara geçmek için eski etkinleştirmeyi Polar müşteri
-portalından kaldırırsınız.
+çözemez veya lisans denetimini aşamazsınız. Bir lisans anahtarının aynı anda kaç bilgisayarda
+etkinleştirilebileceği satın alma sayfasında belirtilir. Sınıra ulaştıysanız başka bir bilgisayara
+geçmek için eski etkinleştirmeyi Polar müşteri portalından kaldırırsınız.
 
 ## 3. Ödeme ve iade
 Ödemeyi Polar işler; kart bilgileri geliştiriciye ulaşmaz. Satın alma tarihinden itibaren **14 gün içinde, gerekçe göstermeden** iade isteyebilirsiniz;
