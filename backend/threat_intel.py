@@ -115,13 +115,19 @@ class TehditListeleri:
             if not self._eski_mi(dosya):
                 continue
             try:
-                yanit = requests.get(url, timeout=INDIRME_ZAMAN_ASIMI, headers={"User-Agent": KULLANICI_AJANI})
-                yanit.raise_for_status()
-                if len(yanit.content) > MAKS_LISTE_BAYT:
-                    raise OSError(f"liste cok buyuk ({len(yanit.content)} bayt)")
+                icerik = bytearray()
+                # Stream with a cap: a hostile or broken answer must not fill memory first
+                with requests.get(
+                    url, timeout=INDIRME_ZAMAN_ASIMI, headers={"User-Agent": KULLANICI_AJANI}, stream=True
+                ) as yanit:
+                    yanit.raise_for_status()
+                    for parca in yanit.iter_content(65536):
+                        icerik += parca
+                        if len(icerik) > MAKS_LISTE_BAYT:
+                            raise OSError(f"liste cok buyuk (>{MAKS_LISTE_BAYT} bayt)")
                 gecici = self._yol(dosya) + ".tmp"
                 with open(gecici, "wb") as f:
-                    f.write(yanit.content)
+                    f.write(bytes(icerik))
                 os.replace(gecici, self._yol(dosya))
             except (requests.RequestException, OSError) as exc:
                 print(f"[!] Tehdit listesi indirilemedi ({dosya}): {exc}")
