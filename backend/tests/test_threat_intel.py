@@ -74,6 +74,9 @@ def _yanit(icerik: bytes):
     yanit = MagicMock()
     yanit.content = icerik
     yanit.raise_for_status = lambda: None
+    yanit.iter_content = lambda n: (icerik[i:i + n] for i in range(0, len(icerik), n))
+    yanit.__enter__ = lambda self: self
+    yanit.__exit__ = lambda self, *a: False
     return yanit
 
 
@@ -111,4 +114,14 @@ def test_indirme_hatasinda_eski_kopya_korunur(listeler, tmp_path, monkeypatch):
     monkeypatch.setattr(ti.requests, "get", hata)
     listeler.guncelle()
 
+    assert listeler.kontrol_et("203.0.113.77") == [ti.Eslesme("Spamhaus DROP", "SBL111111")]
+
+
+def test_cok_buyuk_liste_reddedilir_eski_kopya_kalir(listeler, tmp_path, monkeypatch):
+    eski = time.time() - ti.YENILEME_SN - 60
+    for dosya in ti.KAYNAKLAR:
+        os.utime(tmp_path / dosya, (eski, eski))
+    monkeypatch.setattr(ti, "MAKS_LISTE_BAYT", 100)
+    monkeypatch.setattr(ti.requests, "get", lambda *a, **k: _yanit(b"x" * 500))
+    listeler.guncelle()
     assert listeler.kontrol_et("203.0.113.77") == [ti.Eslesme("Spamhaus DROP", "SBL111111")]

@@ -56,6 +56,12 @@ Filename: "icacls"; Parameters: """{commonappdata}\EduTrace"" /inheritance:r /gr
 Filename: "icacls"; Parameters: """{commonappdata}\EduTrace\*"" /reset /T /C"; Flags: runhidden
 ; .env: Administrators and SYSTEM full control, Users read-only (S-1-5-32-545 = Users).
 Filename: "icacls"; Parameters: """{commonappdata}\EduTrace\.env"" /inheritance:r /grant:r *S-1-5-32-544:F *S-1-5-18:F *S-1-5-32-545:R"; Flags: runhidden
+; The engine exe runs elevated at every logon (scheduled task), so nobody but Administrators
+; and SYSTEM may be able to replace it. Without this, installing to a folder a standard
+; user can write to (D:\EduTrace, say) would hand that user an elevation of privilege.
+Filename: "icacls"; Parameters: """{app}"" /setowner *S-1-5-32-544 /T /C"; Flags: runhidden
+Filename: "icacls"; Parameters: """{app}"" /inheritance:r /grant:r *S-1-5-18:(OI)(CI)F *S-1-5-32-544:(OI)(CI)F *S-1-5-32-545:(OI)(CI)RX"; Flags: runhidden
+Filename: "icacls"; Parameters: """{app}\*"" /reset /T /C"; Flags: runhidden
 ; /TR needs the path quoted for schtasks itself ("\"...\""); the previous ""..."" form
 ; split at the space in "Program Files", so the task was never created.
 Filename: "schtasks"; Parameters: "/Create /TN ""EduTraceEngine"" /TR ""\""{app}\engine\EduTraceEngine.exe\"""" /SC ONLOGON /RL HIGHEST /F"; Flags: runhidden
@@ -67,7 +73,7 @@ Filename: "{app}\app\EduTrace.exe"; Description: "EduTrace panelini ac"; Flags: 
 Filename: "schtasks"; Parameters: "/Delete /TN ""EduTraceEngine"" /F"; Flags: runhidden; RunOnceId: "DeleteEngineTask"
 Filename: "taskkill"; Parameters: "/F /IM EduTraceEngine.exe"; Flags: runhidden; RunOnceId: "KillEngine"
 ; Block rules ("EduTrace Block <ip> (in/out)") outlive the program and would keep those IPs blocked with no way to undo it
-Filename: "powershell"; Parameters: "-NoProfile -NonInteractive -Command ""Get-NetFirewallRule -DisplayName EduTrace Block* -ErrorAction SilentlyContinue | Remove-NetFirewallRule"""; Flags: runhidden; RunOnceId: "RemoveFirewallRules"
+Filename: "powershell"; Parameters: "-NoProfile -NonInteractive -Command ""Get-NetFirewallRule -DisplayName 'EduTrace Block*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule"""; Flags: runhidden; RunOnceId: "RemoveFirewallRules"
 
 [Code]
 function IsNpcapInstalled(): Boolean;
