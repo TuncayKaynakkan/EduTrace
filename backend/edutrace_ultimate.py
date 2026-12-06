@@ -1327,6 +1327,13 @@ if __name__ == "__main__":
             from google.genai import _api_client  # noqa: F401  (the 1.3.1/1.3.2 crash site)
             for _ad in ("ClientConnectorError", "ClientOSError", "ServerDisconnectedError"):
                 getattr(aiohttp, _ad)
+            import click
+            import tempfile
+            from gunluk import DonenGunluk
+            _gl = os.path.join(tempfile.gettempdir(), "edutrace-selftest.log")
+            _g = DonenGunluk(_gl)
+            click.echo(" * selftest", file=_g)  # same path as Flask's start banner
+            click.echo(b" * selftest", file=_g)
             _metin = "OK"
         except BaseException as _hata:  # noqa: BLE001
             import traceback
@@ -1338,7 +1345,7 @@ if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.3 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.3.4 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
