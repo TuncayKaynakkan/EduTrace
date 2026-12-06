@@ -40,7 +40,15 @@ class DonenGunluk:
         os.replace(self.yol, f"{self.yol}.1")
         self._ac()
 
-    def write(self, metin: str) -> int:
+    # click.echo (Flask's start banner) checks these on the stream it is given.
+    encoding = "utf-8"
+    errors = "replace"
+
+    def write(self, metin: str | bytes) -> int:
+        # click.echo hands bytes to a stream without a ``buffer`` attribute; that crashed the
+        # engine at start (1.3.3 install) because ``endswith("\n")`` rejects bytes.
+        if isinstance(metin, (bytes, bytearray)):
+            metin = bytes(metin).decode("utf-8", "replace")
         if not metin:
             return 0
         with self._kilit:
