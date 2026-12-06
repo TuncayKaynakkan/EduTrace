@@ -1456,7 +1456,7 @@ if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.5 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.4.0 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
