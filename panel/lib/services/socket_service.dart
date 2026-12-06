@@ -395,6 +395,38 @@ class SocketService extends ChangeNotifier {
       _lastNotification = Map<String, dynamic>.from(data);
       notifyListeners();
     });
+
+    socket.on('beyaz_liste', (data) {
+      if (data is List) {
+        applyWhitelist(data);
+      }
+    });
+
+    socket.on('bildirim_ayari', (data) {
+      if (data is Map) {
+        applyToastSetting(data);
+      }
+    });
+
+    socket.on('bildirim_denendi', (data) {
+      final shown = data is Map && data['gosterildi'] == true;
+      final en = _lastLangCode == 'en';
+      _lastNotification = {
+        'durum': shown ? 'basarili' : 'hata',
+        'mesaj': shown
+            ? (en ? 'Test notification sent.' : 'Test bildirimi gönderildi.')
+            : (en
+                ? 'The notification could not be shown. Check Windows notification settings.'
+                : 'Bildirim gösterilemedi. Windows bildirim ayarlarını kontrol edin.'),
+      };
+      notifyListeners();
+    });
+
+    socket.on('haftalik_ozet', (data) {
+      if (data is Map) {
+        applyWeeklySummary(data);
+      }
+    });
   }
 
   Map<String, dynamic>? _lastNotification;
@@ -549,6 +581,91 @@ class SocketService extends ChangeNotifier {
   void unblockIp(String ip) {
     if (_socket != null && _isConnected) {
       _socket!.emit('engeli_kaldir', {'ip': ip});
+    }
+  }
+
+  List<Map<String, dynamic>> _whitelist = [];
+  bool _toastEnabled = true;
+  bool _toastSupported = true;
+  Map<String, dynamic>? _weeklySummary;
+
+  /// Addresses whose alerts the engine ignores: `girdi` (IP or CIDR), `zaman`, `not`.
+  List<Map<String, dynamic>> get whitelist => List.unmodifiable(_whitelist);
+
+  /// Whether the engine shows a Windows notification when it stops an attack.
+  bool get toastEnabled => _toastEnabled;
+
+  /// False when the engine runs where Windows notifications do not exist.
+  bool get toastSupported => _toastSupported;
+
+  /// The last 7 days as the engine counted them, or null until it answers.
+  Map<String, dynamic>? get weeklySummary => _weeklySummary;
+
+  /// Stores a `beyaz_liste` message from the engine. Also used by tests.
+  void applyWhitelist(List<dynamic> data) {
+    _whitelist = _maps(data);
+    notifyListeners();
+  }
+
+  /// Stores a `bildirim_ayari` message from the engine. Also used by tests.
+  void applyToastSetting(Map<dynamic, dynamic> data) {
+    _toastEnabled = data['acik'] != false;
+    _toastSupported = data['destekleniyor'] != false;
+    notifyListeners();
+  }
+
+  /// Stores a `haftalik_ozet` message from the engine. Also used by tests.
+  void applyWeeklySummary(Map<dynamic, dynamic> data) {
+    _weeklySummary = Map<String, dynamic>.from(data);
+    notifyListeners();
+  }
+
+  /// Asks the engine for the whitelist.
+  void requestWhitelist() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('beyaz_liste_iste', {});
+    }
+  }
+
+  /// Whitelists an IP or CIDR; the engine validates it and answers with the new list.
+  void addToWhitelist(String ip, {String note = ''}) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('beyaz_liste_ekle', {'ip': ip, 'not': note});
+    }
+  }
+
+  /// Takes [entry] off the whitelist, so its alerts show again.
+  void removeFromWhitelist(String entry) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('beyaz_liste_cikar', {'ip': entry});
+    }
+  }
+
+  /// Asks the engine whether Windows notifications are on.
+  void requestToastSetting() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('bildirim_ayari_iste', {});
+    }
+  }
+
+  /// Turns the Windows notification for stopped attacks on or off.
+  void setToastEnabled(bool enabled) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('bildirim_ayari_kaydet', {'acik': enabled});
+    }
+  }
+
+  /// Shows a test Windows notification. Not the Pro Telegram / e-mail test.
+  void sendToastTest() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('bildirim_dene', {});
+    }
+  }
+
+  /// Asks the engine for the summary of the last 7 days.
+  void requestWeeklySummary() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('haftalik_ozet_iste', {});
     }
   }
 

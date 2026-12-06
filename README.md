@@ -25,10 +25,13 @@ Proje; modern ve sezgisel bir mobil/masaüstü kullanıcı arayüzü ile güçl�
 | Canlı trafik analizi, imza kuralları, ML anomali tespiti | ✓ | ✓ |
 | Çevrimdışı tehdit listeleri, AI eğitim raporu | ✓ | ✓ |
 | Manuel IP engelleme ve engeli geri alma | ✓ | ✓ |
+| Beyaz liste (tanıdığınız IP ve ağlardan gelen alarmlar yok sayılır) | ✓ | ✓ |
+| Windows bildirimi (saldırı engellenince) | ✓ | ✓ |
+| Haftalık özet (alarm sayısı, en çok gelen adresler ve saldırı türleri) | ✓ | ✓ |
 | Alarm geçmişi | Son 24 saat | 30 gün |
 | CSV / PDF rapor | | ✓ |
 | Telegram ve e-posta alarm bildirimi | | ✓ |
-| Otomatik firewall engelleme ve süreç sonlandırma, beyaz liste | | ✓ |
+| Otomatik firewall engelleme ve süreç sonlandırma | | ✓ |
 | Özel kural editörü (eşikler ve port kuralları) | | ✓ |
 
 EduTrace open-core olarak geliştirilir: motor ve panel bu depoda MIT lisansıyla açıktır, Pro özellikleri ise kurulum dosyasına eklenen kapalı kaynak bir eklentidir. Motor eklentiyi `pro_kancalari.py` arayüzü üzerinden çağırır; eklenti yoksa ücretsiz sürüm olarak çalışır.
@@ -118,9 +121,13 @@ python -m pytest tests -v
 | `test_saldiri_bilgisi.py` | Saldırı türüne özel rapor metinleri, güncelleme paketinin şema doğrulaması ve güvenli indirme |
 | `test_normal_trafik.py` | Gündelik trafiğin (uzun HTTPS oturumu, kısa bağlantılar) alarm üretmediği |
 | `test_olay_gruplama.py` | Alarmların aynı IP ve zaman aralığına göre olaylara gruplanması |
+| `test_beyaz_liste.py` | Beyaz liste: IP ve CIDR eşleşmesi, IPv6, çok geniş ağların reddi, kalıcılık |
+| `test_bildirim.py` | Windows bildirimi: metin kaçırma, açma/kapama, bekleme süreleri |
+| `test_haftalik_ozet.py` | Haftalık özet: sayılar, önceki haftayla karşılaştırma, simülasyonun sayılmaması |
+| `test_motor_ozellikleri.py` | Beyaz listenin alarm akışına, bildirimin ve özetin motora bağlanması |
 | `test_olay_ozeti.py` | Olay özeti: Gemini istemi, anahtarsız yerel özet, `olay_ozeti_iste` olayı |
 | `test_gizli.py` | DPAPI ile şifreli Gemini anahtarı, eski düz metin anahtarın taşınması |
-| `test_oto_mudahale.py` | Otomatik müdahale kancaları, korunan süreçler, beyaz liste, engelin geri alınması |
+| `test_oto_mudahale.py` | Otomatik müdahale kancaları, korunan süreçler, Pro beyaz listesi, engelin geri alınması |
 | `test_ozel_kurallar.py` | Ayarlanabilir eşikler ve özel port kuralları |
 | `test_pro_kancalari.py` | Pro eklentisi yokken veya bozukken ücretsiz sürüme dönüş |
 | `test_simulasyon.py` | Tehdit simülasyonunun Pro bildirim kancasına da gitmesi |

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../services/socket_service.dart';
 import '../theme.dart';
 
 /// Alerts grouped into incidents: one row per incident, expandable to its timeline.
@@ -55,6 +57,41 @@ class _IncidentTile extends StatelessWidget {
   final Map<String, dynamic> incident;
   final bool english;
 
+  /// Whitelisting hides every later alert from the address, so it is asked first.
+  Future<void> _confirmWhitelist(BuildContext context, String ip) async {
+    if (ip.isEmpty) {
+      return;
+    }
+    final socket = context.read<SocketService>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Text(english ? 'Add to whitelist?' : 'Beyaz listeye eklensin mi?'),
+        content: Text(
+          english
+              ? 'Alerts from $ip will no longer be shown or blocked. Only add an address you recognise. '
+                  'You can remove it again under Notifications & whitelist.'
+              : '$ip adresinden gelen alarmlar artık gösterilmeyecek ve engellenmeyecek. Yalnızca tanıdığınız '
+                  'bir adresi ekleyin. Bildirim ve beyaz liste bölümünden tekrar çıkarabilirsiniz.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(english ? 'Cancel' : 'Vazgeç'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(english ? 'Add' : 'Ekle'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      socket.addToWhitelist(ip);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final blocked = incident['engellendi'] == true;
@@ -80,6 +117,17 @@ class _IncidentTile extends StatelessWidget {
         style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
       ),
       children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 40),
+            child: TextButton.icon(
+              onPressed: () => _confirmWhitelist(context, incident['ip']?.toString() ?? ''),
+              icon: const Icon(Icons.verified_user_outlined, size: 16),
+              label: Text(english ? 'I know this address' : 'Bu adresi tanıyorum'),
+            ),
+          ),
+        ),
         for (final a in alerts)
           ListTile(
             dense: true,
