@@ -65,4 +65,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notlar = "SHA-256: ``$env:SHA256```n`nİndirdikten sonra ``Get-FileHash .\EduTrace-Setup-$env:SURUM.exe -Algorithm SHA256`` çıktısını karşılaştırın. Kurulum imzasızdır; Windows SmartScreen uyarısı bu yüzden çıkabilir."
-          gh release create $env:GITHUB_REF_NAME --title "EduTrace $env:SURUM" --notes $notlar "installer\Output\EduTrace-Setup-$env:SURUM.exe" "installer\Output\EduTrace-Setup-$env:SURUM.exe.sha256"
+          $dosyalar = @("installer\Output\EduTrace-Setup-$env:SURUM.exe", "installer\Output\EduTrace-Setup-$env:SURUM.exe.sha256")
+          # A release made by hand in the web UI already exists for this tag: attach the files to it
+          # instead of failing with "a release with the same tag name already exists".
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:GITHUB_REF_NAME $dosyalar --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'gh release upload basarisiz' }
+            gh release edit $env:GITHUB_REF_NAME --notes $notlar
+            if ($LASTEXITCODE -ne 0) { throw 'gh release edit basarisiz' }
+          } else {
+            gh release create $env:GITHUB_REF_NAME --title "EduTrace $env:SURUM" --notes $notlar $dosyalar
+            if ($LASTEXITCODE -ne 0) { throw 'gh release create basarisiz' }
+          }
