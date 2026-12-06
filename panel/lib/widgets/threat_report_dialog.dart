@@ -5,6 +5,7 @@ import '../models/threat_report.dart';
 import '../services/language_service.dart';
 import '../services/license_service.dart';
 import '../theme.dart';
+import 'basit_markdown.dart';
 import 'license_dialog.dart';
 
 /// Shows the educational report generated after a threat is blocked.
@@ -136,12 +137,14 @@ class ThreatReportDialog extends StatelessWidget {
               const SizedBox(height: 10),
               Flexible(
                 child: SingleChildScrollView(
-                  child: SelectableText(
-                    report.educationalReport ?? '',
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      height: 1.6,
-                      fontSize: 13.5,
+                  child: SelectableText.rich(
+                    basitMarkdown(
+                      report.educationalReport ?? '',
+                      const TextStyle(
+                        color: AppColors.textSecondary,
+                        height: 1.6,
+                        fontSize: 13.5,
+                      ),
                     ),
                   ),
                 ),
