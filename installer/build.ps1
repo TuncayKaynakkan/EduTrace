@@ -38,9 +38,16 @@ python -m PyInstaller --noconfirm --clean --onedir --noconsole --noupx --name Ed
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
 
 # Start the packaged engine once: a missing or broken bundled package (like aiohttp under
-# google-genai in 1.3.1) must stop the release here, not on the user's PC.
-$smoke = Start-Process -FilePath "$root\installer\build\EduTraceEngine\EduTraceEngine.exe" -ArgumentList '--selftest' -Wait -PassThru
-if ($smoke.ExitCode -ne 0) { throw "Packaged engine self-test failed (exit $($smoke.ExitCode))" }
+# google-genai in 1.3.1/1.3.2) must stop the release here, not on the user's PC. The engine is a
+# GUI exe: PowerShell does not wait for it and its exit code means nothing, so it writes the result
+# to a file. A crash before the self-test leaves no file, which also fails the build.
+$selftestOut = Join-Path $root 'installer\build\selftest.txt'
+Remove-Item $selftestOut -ErrorAction SilentlyContinue
+$smoke = Start-Process -FilePath "$root\installer\build\EduTraceEngine\EduTraceEngine.exe" `
+  -ArgumentList '--selftest', "`"$selftestOut`"" -Wait -PassThru -WorkingDirectory $env:SystemRoot
+if (-not (Test-Path $selftestOut)) { throw "Packaged engine self-test left no result (it crashed on start, exit $($smoke.ExitCode))" }
+$selftestText = (Get-Content $selftestOut -Raw).Trim()
+if ($selftestText -ne 'OK') { throw "Packaged engine self-test failed: $selftestText" }
 
 Write-Host '== 2/3 Flutter (Windows release) ==' -ForegroundColor Cyan
 Set-Location "$root\panel"

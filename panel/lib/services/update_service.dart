@@ -8,7 +8,7 @@ import 'url_launcher.dart';
 
 /// Version of this build. Keep in step with pubspec.yaml and installer/edutrace.iss
 /// (test/update_service_test.dart fails when they drift apart).
-const String appVersion = '1.3.2';
+const String appVersion = '1.3.3';
 
 /// A release newer than the running build.
 class UpdateInfo {

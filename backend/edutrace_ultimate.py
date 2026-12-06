@@ -1317,14 +1317,28 @@ def port_musait_mi(host: str, port: int) -> bool:
 
 
 if __name__ == "__main__":
-    # Build smoke test: reaching this line means every import above worked in the packaged exe
+    # Build smoke test: `EduTraceEngine.exe --selftest <result-file>`. The exe is a GUI app, so
+    # its exit code and stdout are unreliable for callers; the result goes into a file and the
+    # build fails when that file is missing (an import crash before this point) or not "OK".
     if "--selftest" in sys.argv:
-        print("EduTrace selftest OK")
-        sys.exit(0)
+        _sonuc = sys.argv[sys.argv.index("--selftest") + 1:][:1]
+        try:
+            import aiohttp
+            from google.genai import _api_client  # noqa: F401  (the 1.3.1/1.3.2 crash site)
+            for _ad in ("ClientConnectorError", "ClientOSError", "ServerDisconnectedError"):
+                getattr(aiohttp, _ad)
+            _metin = "OK"
+        except BaseException as _hata:  # noqa: BLE001
+            import traceback
+            _metin = "FAIL\n" + traceback.format_exc()
+        if _sonuc:
+            with open(_sonuc[0], "w", encoding="utf-8") as _f:
+                _f.write(_metin)
+        sys.exit(0 if _metin == "OK" else 1)
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.2 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.3.3 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
