@@ -41,7 +41,7 @@ EduTrace open-core olarak geliştirilir: motor ve panel bu depoda MIT lisansıyl
 2. Dosyanın yayınlanan sürümle aynı olduğunu doğrulayın. PowerShell'de indirdiğiniz klasörde:
 
    ```powershell
-   Get-FileHash .\EduTrace-Setup-1.3.2.exe -Algorithm SHA256
+   Get-FileHash .\EduTrace-Setup-1.3.3.exe -Algorithm SHA256
    ```
 
    Çıkan değer, sürüm notlarındaki SHA-256 ile birebir aynı olmalıdır. Farklıysa dosyayı çalıştırmayın.
