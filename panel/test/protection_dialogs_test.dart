@@ -13,7 +13,12 @@ class _OfflineSocketService extends SocketService {
   Future<void> connect() async {}
 }
 
-Future<_OfflineSocketService> _open(WidgetTester tester, void Function(BuildContext) show) async {
+/// [settle] is false for a dialog that starts on a spinner, which never lets pumpAndSettle finish.
+Future<_OfflineSocketService> _open(
+  WidgetTester tester,
+  void Function(BuildContext) show, {
+  bool settle = true,
+}) async {
   final socket = _OfflineSocketService();
   await tester.pumpWidget(
     MultiProvider(
@@ -33,7 +38,12 @@ Future<_OfflineSocketService> _open(WidgetTester tester, void Function(BuildCont
     ),
   );
   await tester.tap(find.text('open'));
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
   return socket;
 }
 
@@ -67,7 +77,7 @@ void main() {
   });
 
   testWidgets('The weekly summary shows the counts and the top source', (tester) async {
-    final socket = await _open(tester, WeeklySummaryDialog.show);
+    final socket = await _open(tester, WeeklySummaryDialog.show, settle: false);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
     socket.applyWeeklySummary({
@@ -95,7 +105,7 @@ void main() {
   });
 
   testWidgets('An empty week and malformed data do not throw', (tester) async {
-    final socket = await _open(tester, WeeklySummaryDialog.show);
+    final socket = await _open(tester, WeeklySummaryDialog.show, settle: false);
     socket.applyWeeklySummary({'toplam': 0, 'gunluk': 'x', 'turler': null});
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
