@@ -30,12 +30,17 @@ if (Test-Path (Join-Path $proDir 'edutrace_pro\__init__.py')) {
 # antivirus false positive; the size saving is not worth it.
 python -m PyInstaller --noconfirm --clean --onedir --noconsole --noupx --name EduTraceEngine `
   --collect-submodules engineio --collect-submodules socketio `
-  --collect-all scapy --hidden-import sklearn.ensemble --hidden-import google.genai `
+  --collect-all scapy --collect-all aiohttp --collect-all google.genai --hidden-import sklearn.ensemble `
   @proArgs `
   --distpath "$root\installer\build" --workpath "$root\installer\build\work" `
   --icon "$root\panel\windows\runner\resources\app_icon.ico" `
   --specpath "$root\installer\build" edutrace_ultimate.py
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
+
+# Start the packaged engine once: a missing or broken bundled package (like aiohttp under
+# google-genai in 1.3.1) must stop the release here, not on the user's PC.
+$smoke = Start-Process -FilePath "$root\installer\build\EduTraceEngine\EduTraceEngine.exe" -ArgumentList '--selftest' -Wait -PassThru
+if ($smoke.ExitCode -ne 0) { throw "Packaged engine self-test failed (exit $($smoke.ExitCode))" }
 
 Write-Host '== 2/3 Flutter (Windows release) ==' -ForegroundColor Cyan
 Set-Location "$root\panel"
