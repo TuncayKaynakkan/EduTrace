@@ -1317,10 +1317,14 @@ def port_musait_mi(host: str, port: int) -> bool:
 
 
 if __name__ == "__main__":
+    # Build smoke test: reaching this line means every import above worked in the packaged exe
+    if "--selftest" in sys.argv:
+        print("EduTrace selftest OK")
+        sys.exit(0)
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.1 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.3.2 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
