@@ -16,6 +16,11 @@ def _gecici_veri(monkeypatch, tmp_path):
     monkeypatch.setattr(et, "olay_gecmisi", OlayGecmisi(":memory:"))
     monkeypatch.setattr(et, "engel_kayitlari", et.GizliAyarlar(str(tmp_path / "engellenenler.json")))
     monkeypatch.setattr(et, "gizli_ayarlar", et.GizliAyarlar(str(tmp_path / "gizli.json")))
+    uygulama_ayarlari = et.GizliAyarlar(str(tmp_path / "ayarlar.json"))
+    monkeypatch.setattr(et, "uygulama_ayarlari", uygulama_ayarlari)
+    monkeypatch.setattr(et, "beyaz_liste", et.BeyazListe(uygulama_ayarlari))
+    # Never raise a real toast from a test
+    monkeypatch.setattr(et, "bildirimci", et.BildirimGonderici(uygulama_ayarlari, calistir=lambda betik: True, windows_mu=False))
     # Never read this machine's real connections: they would protect or expose test IPs
     monkeypatch.setattr(et, "_baglantilar", lambda: [])
     monkeypatch.setenv("APPDATA", str(tmp_path / "appdata"))

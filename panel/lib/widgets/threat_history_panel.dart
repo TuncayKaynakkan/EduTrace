@@ -8,7 +8,9 @@ import '../services/socket_service.dart';
 import '../theme.dart';
 import 'common.dart';
 import 'history_dialog.dart';
+import 'protection_settings_dialog.dart';
 import 'threat_report_dialog.dart';
+import 'weekly_summary_dialog.dart';
 
 /// Shows threats handled during this session with attack type badges; tapping opens the AI lesson.
 class ThreatHistoryPanel extends StatelessWidget {
@@ -38,6 +40,22 @@ class ThreatHistoryPanel extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
             onPressed: () => HistoryDialog.show(context),
+          ),
+          const SizedBox(width: 8),
+          IconButton(
+            tooltip: lang.isEnglish ? 'Weekly summary' : 'Haftalık özet',
+            icon: const Icon(Icons.insights_outlined, size: 16, color: AppColors.textSecondary),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: () => WeeklySummaryDialog.show(context),
+          ),
+          const SizedBox(width: 8),
+          IconButton(
+            tooltip: lang.isEnglish ? 'Notifications & whitelist' : 'Bildirim ve beyaz liste',
+            icon: const Icon(Icons.verified_user_outlined, size: 16, color: AppColors.textSecondary),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: () => ProtectionSettingsDialog.show(context),
           ),
           const SizedBox(width: 8),
           IconButton(

@@ -1,6 +1,6 @@
 # EduTrace Gizlilik ve Aydınlatma Metni
 
-Son güncelleme: 3 Kasım 2026 · Sürüm 1.3.5 · [English summary below](#english-summary)
+Son güncelleme: 6 Aralık 2026 · Sürüm 1.4.0 · [English summary below](#english-summary)
 
 Bu metin, EduTrace'in hangi verileri işlediğini, nerede sakladığını ve hangi durumlarda bilgisayarınızdan dışarı gönderdiğini anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında IP adresleri ve e-posta adresleri kişisel veri sayılabilir.
 
@@ -16,6 +16,7 @@ Bu metin, EduTrace'in hangi verileri işlediğini, nerede sakladığını ve han
 |---|---|---|
 | Alarm geçmişi: saldırgan IP, saldırı türü, alınan önlem | `%PROGRAMDATA%\EduTrace\olaylar.db` | 30 gün, sonra otomatik silinir |
 | EduTrace'in engellediği IP'ler | `%PROGRAMDATA%\EduTrace\engellenenler.json` | Engel kaldırılana kadar |
+| Beyaz liste (güvendiğiniz IP ve ağlar) ve Windows bildirimi ayarı | `%PROGRAMDATA%\EduTrace\ayarlar.json` | Siz kaldırana kadar |
 | Motor günlüğü (IP adresleri içerebilir) | `%PROGRAMDATA%\EduTrace\engine.log` | Siz silene kadar |
 | Gemini API anahtarı, Telegram token'ı, SMTP şifresi | `%PROGRAMDATA%\EduTrace\gizli.json`, `pro_ayarlar.json` | Siz silene kadar |
 | Lisans bilgisi: anahtar, müşteri adı, e-posta | `%APPDATA%\EduTrace\license.json` | Lisansı kaldırana kadar |
@@ -60,7 +61,7 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
 ## English summary
 
 - EduTrace analyses your network traffic **on your computer**. Packets, traffic records and alert history are never sent to the developer. There is no telemetry, analytics or advertising.
-- Stored locally: alert history (30 days), blocked IPs, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
+- Stored locally: alert history (30 days), blocked IPs, your whitelist and notification setting, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
 - Leaves your computer only when:
   1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours, together with a small text-only file of attack descriptions from this repository's `data/` folder on GitHub. Your connections are never sent.
   2. You add your own Gemini API key. Each alert then sends the attack type, attacker IP, process name and threat-list match to Google. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google products and may be read by human reviewers. Use a billing-enabled key or no key if that is not acceptable. The "Summarise" button on an incident in the history window sends, for that incident only, the IP address, attack types and counts, start and end time, and the action notes of its latest alerts. Nothing is sent for it until you press the button; without a key the summary is built on your computer.

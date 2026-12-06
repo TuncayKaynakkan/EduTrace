@@ -37,8 +37,11 @@ from sklearn.ensemble import IsolationForest
 
 import firewall
 from ayarlar import GizliAyarlar
+from beyaz_liste import BeyazListe, BeyazListeHatasi
+from bildirim import BildirimGonderici
 from gizli import GizliHata, coz, sifrele
 from gunluk import DonenGunluk
+from haftalik_ozet import ozet_olustur, ozet_metni
 from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
@@ -626,6 +629,10 @@ olay_gecmisi = OlayGecmisi(os.path.join(_veri_klasoru(), "olaylar.db"))
 # Firewall rules outlive the engine, so the list of what EduTrace blocked does too
 engel_kayitlari = GizliAyarlar(os.path.join(_veri_klasoru(), "engellenenler.json"))
 ENGELLENEN_IPLER.update(engel_kayitlari.hepsi())
+# User settings that are not secrets of an add-on: the whitelist and the toast switch
+uygulama_ayarlari = GizliAyarlar(os.path.join(_veri_klasoru(), "ayarlar.json"))
+beyaz_liste = BeyazListe(uygulama_ayarlari)
+bildirimci = BildirimGonderici(uygulama_ayarlari)
 
 
 def engeli_kaydet(ip: str, neden: str) -> None:
@@ -676,6 +683,98 @@ def engeli_kaldir(data: Any) -> None:
         _last_threat_time.pop(ip, None)
     socketio.emit("islem_bildirimi", {"durum": "basarili" if fw.ok else "hata", "mesaj": fw.message})
     engellenenleri_gonder()
+
+
+@socketio.on("beyaz_liste_iste")
+@yetkili
+def beyaz_liste_iste(_data: Any = None) -> None:
+    socketio.emit("beyaz_liste", beyaz_liste.listele(), to=request.sid)
+
+
+@socketio.on("beyaz_liste_ekle")
+@yetkili
+def beyaz_liste_ekle(data: Any) -> None:
+    """Add an IP or CIDR whose alerts are ignored from now on."""
+    data = data if isinstance(data, dict) else {}
+    try:
+        kayit = beyaz_liste.ekle(str(data.get("ip", "")), str(data.get("not", "")))
+    except BeyazListeHatasi as exc:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": str(exc)})
+        return
+    except OSError as exc:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"Beyaz liste kaydedilemedi: {exc}"})
+        return
+    socketio.emit(
+        "islem_bildirimi",
+        {"durum": "basarili", "mesaj": f"{kayit['girdi']} beyaz listeye eklendi; bu adresten alarm gelmeyecek."},
+    )
+    socketio.emit("beyaz_liste", beyaz_liste.listele())
+
+
+@socketio.on("beyaz_liste_cikar")
+@yetkili
+def beyaz_liste_cikar(data: Any) -> None:
+    girdi = str(data.get("ip", "")) if isinstance(data, dict) else ""
+    try:
+        cikti = beyaz_liste.cikar(girdi)
+    except OSError as exc:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"Beyaz liste kaydedilemedi: {exc}"})
+        return
+    if cikti:
+        socketio.emit("islem_bildirimi", {"durum": "basarili", "mesaj": f"{girdi[:64]} beyaz listeden cikarildi."})
+    else:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"{girdi[:64]} beyaz listede yok."})
+    socketio.emit("beyaz_liste", beyaz_liste.listele())
+
+
+def bildirim_ayari_gonder(hedef: str | None = None) -> None:
+    yuk = {"acik": bildirimci.acik, "destekleniyor": sys.platform == "win32"}
+    if hedef:
+        socketio.emit("bildirim_ayari", yuk, to=hedef)
+    else:
+        socketio.emit("bildirim_ayari", yuk)
+
+
+@socketio.on("bildirim_ayari_iste")
+@yetkili
+def bildirim_ayari_iste(_data: Any = None) -> None:
+    bildirim_ayari_gonder(request.sid)
+
+
+@socketio.on("bildirim_ayari_kaydet")
+@yetkili
+def bildirim_ayari_kaydet(data: Any) -> None:
+    acik = data.get("acik") if isinstance(data, dict) else None
+    if not isinstance(acik, bool):
+        return
+    try:
+        bildirimci.ayarla(acik)
+    except OSError as exc:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"Ayar kaydedilemedi: {exc}"})
+    bildirim_ayari_gonder()
+
+
+@socketio.on("bildirim_dene")
+@yetkili
+def bildirim_dene(_data: Any = None) -> None:
+    """Show a test toast so the user can see the notifications work."""
+    sid = request.sid
+
+    def calistir() -> None:
+        gosterildi = bildirimci.deneme(CURRENT_LANG)
+        socketio.emit("bildirim_denendi", {"gosterildi": gosterildi}, to=sid)
+
+    _background_executor.submit(calistir)
+
+
+@socketio.on("haftalik_ozet_iste")
+@yetkili
+def haftalik_ozet_iste(_data: Any = None) -> None:
+    """Summary of the last 7 days. Counts only, so it is free; the alert list stays limited."""
+    olaylar = olay_gecmisi.listele(14, limit=50000)
+    ozet = ozet_olustur(olaylar)
+    ozet["metin"] = ozet_metni(ozet, CURRENT_LANG)
+    socketio.emit("haftalik_ozet", ozet, to=request.sid)
 
 
 def gecmis_gunu(data: Any) -> int:
@@ -813,6 +912,11 @@ def simulasyon_baslat(data: dict[str, Any] | None = None) -> None:
             olay_gecmisi.kaydet(sim_ip, saldiri_turu, "Simulasyon", aciklama, islem_durumu, True)
         except Exception as exc:
             print(f"[!] Simulasyon gecmise yazilamadi: {exc}")
+        # Already on the simulation's own thread, so the toast may block here
+        try:
+            bildirimci.saldiri(sim_ip, saldiri_turu, False, CURRENT_LANG)
+        except Exception as exc:
+            print(f"[!] Simulasyon bildirimi gosterilemedi: {exc}")
         # Let users check their alert channels end to end; marked so nobody
         # mistakes it for a real attack. Pro's per-IP limit still applies.
         try:
@@ -993,7 +1097,7 @@ def _tehdit_isle(
 ) -> None:
     """Run threat intelligence, blocking, and educational reporting in background."""
     try:
-        if pro.beyaz_listede(ip):
+        if beyaz_liste.icerir(ip) or pro.beyaz_listede(ip):
             print(f"[~] {ip} kullanicinin beyaz listesinde; alarm yok sayildi.")
             return
         print(f"\n[!!!] TEHDIT YAKALANDI: {ip} -> {saldiri_turu} (kaynak: {kaynak})")
@@ -1048,11 +1152,13 @@ def _tehdit_isle(
         else:
             islem_durumu = f"Dis kaynakli saldiri tespit edildi ({ip}). Tehdit: {saldiri_turu}."
 
+        guvenlik_duvari_engelledi = False
         if pro.oto_firewall():
             fw = firewall.ip_engelle(ip)
             print(f"[*] Guvenlik duvari: {fw.message}")
             islem_durumu += f" {fw.message}"
             if fw.ok:
+                guvenlik_duvari_engelledi = True
                 engeli_kaydet(ip, saldiri_turu)
 
         print("[*] Egitici Asistan (Gemini) rapor hazirliyor...")
@@ -1071,6 +1177,10 @@ def _tehdit_isle(
         )
         olay_gecmisi.kaydet(ip, saldiri_turu, kaynak, aciklama, islem_durumu, True)
         _background_executor.submit(pro.alarm_sonrasi, ip, saldiri_turu, islem_durumu, aciklama)
+        # "Blocked" only when the firewall rule really went in; otherwise the user still has to act
+        _background_executor.submit(
+            bildirimci.saldiri, ip, saldiri_turu, guvenlik_duvari_engelledi, CURRENT_LANG
+        )
     except Exception as exc:
         print(f"[!] Tehdit isleme hatasi ({ip}): {type(exc).__name__}: {exc}")
     finally:
@@ -1346,7 +1456,7 @@ if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.5 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.4.0 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
