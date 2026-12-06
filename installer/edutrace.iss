@@ -1,6 +1,6 @@
 ; EduTrace installer (Inno Setup 6)
 #define AppName "EduTrace"
-#define AppVersion "1.3.4"
+#define AppVersion "1.3.5"
 #define AppPublisher "EduTrace"
 
 [Setup]

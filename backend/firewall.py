@@ -83,6 +83,7 @@ def _netsh(args: list[str]) -> subprocess.CompletedProcess[str]:
         timeout=_TIMEOUT,
         check=False,
         shell=False,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
 
 
@@ -139,6 +140,7 @@ def engel_kurallari() -> list[str]:
             timeout=_LISTE_TIMEOUT,
             check=False,
             shell=False,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except (OSError, subprocess.TimeoutExpired):
         return []

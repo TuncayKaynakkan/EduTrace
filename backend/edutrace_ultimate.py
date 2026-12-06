@@ -175,6 +175,7 @@ def yetki_tokeni_olustur() -> str:
                 ["icacls", yol, "/inheritance:r", "/grant:r",
                  f"{kullanici}:F", "*S-1-5-32-544:F", "*S-1-5-18:F"],
                 capture_output=True, timeout=10, check=False, shell=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             if sonuc.returncode != 0:
                 raise OSError(f"icacls basarisiz: {sonuc.stdout or sonuc.stderr}")
@@ -1345,7 +1346,7 @@ if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.3.4 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.3.5 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)

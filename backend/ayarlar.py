@@ -27,6 +27,7 @@ def gizli_dosya_yaz(yol: str, icerik: str) -> None:
         sonuc = subprocess.run(
             ["icacls", gecici, "/inheritance:r", "/grant:r", "*S-1-5-32-544:F", "*S-1-5-18:F"],
             capture_output=True, timeout=10, check=False, shell=False,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         if sonuc.returncode != 0:
             os.remove(gecici)
