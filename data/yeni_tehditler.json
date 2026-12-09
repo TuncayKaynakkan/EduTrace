@@ -1,23 +1,42 @@
 {
   "surum": 1,
   "guncelleme": "2026-12-09",
-  "kayitlar": [],
-  "izleme_listesi": [
+  "kayitlar": [
     {
       "id": "CVE-2026-145693",
       "tarih_eklendi": "2026-12-09",
-      "urun": "Microsoft Exchange Server Subscription Edition (şirket içi kurulum)",
-      "ozet": "Şirket içi Exchange SE sürümünü etkilediği bildirilen, CISA KEV'e eklendiği ve aktif sömürüldüğü öne sürülen kritik bir açık. Kalıcı yama henüz yok, yalnızca Microsoft'un geçici acil önlemi var.",
-      "agdan_gorunen_iz": "HTTPS (443) üzerinden Outlook Web Access / Exchange web servisleri",
+      "urun": "Microsoft Exchange Server Subscription Edition (şirket içi kurulum; 2016/2019 desteksiz ve kalıcı savunmasız)",
+      "ozet": "Şirket içi Exchange'in web posta arayüzünde (OWA), hazırlanmış bir e-postanın açılmasıyla tarayıcıda yetkisiz kod çalışmasına yol açan açık; aktif sömürülüyor ve kalıcı yama henüz yok, yalnızca Microsoft'un geçici acil önlemi var.",
+      "agdan_gorunen_iz": "HTTPS üzerinden Outlook Web Access (OWA) web arayüzü; port kaynaklarda belirtilmiyor",
       "siddet": "KRITIK",
       "aktif_somuru": true,
       "sifirinci_gun": true,
-      "onlem": "Exchange Acil Önlem Servisi'nin önlemi uyguladığını doğrulayın; OWA'yı internete açmayın veya VPN arkasına alın; Microsoft yaması çıkınca hemen kurun.",
+      "onlem": "Exchange Acil Önlem Servisi'nin önlemi uyguladığını doğrulayın (izole sunucuda EOMT aracı); OWA'yı internete açmayın veya VPN arkasına alın; Microsoft yaması çıkınca hemen kurun.",
       "kaynaklar": [
-        "https://www.neoteo.com/en/exchange-server-cve-2026-145693-cisa-adds-it-to-kev-sets-dec-10-deadline-for-federal-agencies"
+        "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+        "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/",
+        "https://www.neoteo.com/en/exchange-server-cve-2026-145693-cisa-adds-it-to-kev-sets-dec-10-deadline-for-federal-agencies",
+        "https://www.dailyciso.com/kev/2026-12"
+      ],
+      "dogrulama": "dogrulandi"
+    }
+  ],
+  "izleme_listesi": [
+    {
+      "id": "CVE-2026-142748",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Microsoft IIS / ASP.NET (.NET Framework; Windows 10/11 ve Windows Server)",
+      "ozet": "IIS ve ASP.NET'te kimlik doğrulamasız, ağdan uzaktan kod çalıştırmaya izin verdiği bildirilen CVSS 9.8'lik açık. Aralık Yama Salısı'nda düzeltildi; sahada sömürü raporlanmadı.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web sunucusu istekleri (URL yolu işleme); port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Aralık 2026 .NET Framework/Windows güvenlik güncellemesini kurup yeniden başlatın; üçüncü taraf ASP.NET uygulamalarını güncelleyin.",
+      "kaynaklar": [
+        "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748"
       ],
       "dogrulama": "dogrulanmadi",
-      "not": "Tek haber kaynağı; CISA KEV sayfası ve ikinci bağımsız kaynakla doğrulanamadı."
+      "not": "Yalnızca araştırma firması sayfasına dayanıyor; MSRC/CISA veya ikinci bağımsız kaynakla doğrulanamadı."
     }
   ]
 }
