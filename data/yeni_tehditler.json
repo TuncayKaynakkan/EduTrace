@@ -19,6 +19,23 @@
         "https://www.dailyciso.com/kev/2026-12"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-139281",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Linux çekirdeği Netfilter conntrack (IPv6 parça birleştirme); Linux tabanlı güvenlik duvarı/yönlendiriciler",
+      "ozet": "Parçalanmış IPv6 paketleriyle durum takipli (stateful) güvenlik duvarı kuralları atlatılabiliyor; kimlik doğrulama gerekmiyor. Sahada sömürü doğrulanmadı, çekirdek yamaları yayımlandı, bazı dağıtımlar hâlâ etkilenmiş durumda.",
+      "agdan_gorunen_iz": "Parçalanmış IPv6 trafiği (IPv6 fragment başlığı); belirli bir port yok",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Çekirdeği düzeltilmiş sürüme (ör. 6.12.119, 6.6.163, 6.1.193) veya dağıtımın yamasına güncelleyin; yama yoksa IPv6'ya ihtiyaç duymayan sistemlerde IPv6'yı kapatın; kurallarınızın IPv6 için de tanımlı olduğunu doğrulayın.",
+      "kaynaklar": [
+        "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+        "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+        "https://www.csoonline.com/article/4256844/linuxs-nearly-21-year-old-netfilter-bug-lets-ipv6-traffic-sneak-past-firewalls.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -37,6 +54,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca araştırma firması sayfasına dayanıyor; MSRC/CISA veya ikinci bağımsız kaynakla doğrulanamadı."
+    },
+    {
+      "id": "CVE-2026-141380",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "netkit telnetd (Debian, Ubuntu, Kali, Gentoo paketleri)",
+      "ozet": "Telnet seçenek müzakeresinde kimlik doğrulama öncesi ortam değişkeni enjeksiyonu; uzaktan kod çalıştırmaya yol açabileceği iddia ediliyor (raportör CVSS 9.8 diyor). Resmî düzeltme/bülten yok, sömürü raporu yok.",
+      "agdan_gorunen_iz": "Telnet, TCP 23",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Telnet servisini kapatıp SSH kullanın; TCP 23'ü güvenlik duvarında kısıtlayın; dağıtım bültenini izleyin.",
+      "kaynaklar": [
+        "https://www.openwall.com/lists/oss-security/2026/12/02/4"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
     }
   ]
 }
