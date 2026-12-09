@@ -1,0 +1,23 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-09",
+  "kayitlar": [],
+  "izleme_listesi": [
+    {
+      "id": "CVE-2026-145693",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Microsoft Exchange Server Subscription Edition (şirket içi kurulum)",
+      "ozet": "Şirket içi Exchange SE sürümünü etkilediği bildirilen, CISA KEV'e eklendiği ve aktif sömürüldüğü öne sürülen kritik bir açık. Kalıcı yama henüz yok, yalnızca Microsoft'un geçici acil önlemi var.",
+      "agdan_gorunen_iz": "HTTPS (443) üzerinden Outlook Web Access / Exchange web servisleri",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": true,
+      "onlem": "Exchange Acil Önlem Servisi'nin önlemi uyguladığını doğrulayın; OWA'yı internete açmayın veya VPN arkasına alın; Microsoft yaması çıkınca hemen kurun.",
+      "kaynaklar": [
+        "https://www.neoteo.com/en/exchange-server-cve-2026-145693-cisa-adds-it-to-kev-sets-dec-10-deadline-for-federal-agencies"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Tek haber kaynağı; CISA KEV sayfası ve ikinci bağımsız kaynakla doğrulanamadı."
+    }
+  ]
+}
