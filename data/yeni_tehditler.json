@@ -85,6 +85,38 @@
         "https://www.rescana.com/post/cisco-secure-email-gateway-cve-2026-131530-flaw-exploited-for-root-access-update-anti-spam-engine-now"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-125690",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "TeamViewer Remote, Tensor ve ONE istemcileri (güncellenmemiş sürümler)",
+      "ozet": "Zincirleme açık, ağ üzerinden kimlik bilgisi ve etkileşim gerektirmeden uzaktan kod çalıştırmaya izin veriyor (CVSS 10.0). TeamViewer şimdilik sömürü belirtisi görmediğini söylüyor; araştırmacılar hızlı sömürü olabileceği uyarısı yapıyor.",
+      "agdan_gorunen_iz": "TeamViewer bağlantı trafiği, TCP 5938",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "TeamViewer'ı hemen en son sürüme güncelleyin; kullanmıyorsanız kaldırın/durdurun ve TCP 5938'i güvenlik duvarında engelleyin.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+        "https://bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-137330",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "vBulletin 6.2.2, 6.2.3, 6.2.4 (Patch Level 1 öncesi)",
+      "ozet": "BBCode ek ayarlarındaki PHP nesne enjeksiyonu, kimlik doğrulamasız komut çalıştırmaya izin veriyor (CVSS 9.8). Herkese açık kanıt kodu var; doğrulanmış saldırı raporu henüz yok.",
+      "agdan_gorunen_iz": "vBulletin forum sitesine HTTP/HTTPS istekleri (TCP 80/443)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Dalınıza uygun Patch Level 1 güncellemesini kurun; yama yoksa forumu geçici kapatın veya WAF kuralı uygulayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+        "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
