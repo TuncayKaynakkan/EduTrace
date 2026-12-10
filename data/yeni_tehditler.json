@@ -1,0 +1,140 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-10",
+  "kayitlar": [
+    {
+      "id": "CVE-2026-145693",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Microsoft Exchange Server Subscription Edition (şirket içi kurulum; 2016/2019 desteksiz ve kalıcı savunmasız)",
+      "ozet": "Şirket içi Exchange'in web posta arayüzünde (OWA), hazırlanmış bir e-postanın açılmasıyla tarayıcıda yetkisiz kod çalışmasına yol açan açık; aktif sömürülüyor ve kalıcı yama henüz yok, yalnızca Microsoft'un geçici acil önlemi var.",
+      "agdan_gorunen_iz": "HTTPS üzerinden Outlook Web Access (OWA) web arayüzü; port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": true,
+      "onlem": "Exchange Acil Önlem Servisi'nin önlemi uyguladığını doğrulayın (izole sunucuda EOMT aracı); OWA'yı internete açmayın veya VPN arkasına alın; Microsoft yaması çıkınca hemen kurun.",
+      "kaynaklar": [
+        "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+        "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/",
+        "https://www.neoteo.com/en/exchange-server-cve-2026-145693-cisa-adds-it-to-kev-sets-dec-10-deadline-for-federal-agencies",
+        "https://www.dailyciso.com/kev/2026-12"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-139281",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Linux çekirdeği Netfilter conntrack (IPv6 parça birleştirme); Linux tabanlı güvenlik duvarı/yönlendiriciler",
+      "ozet": "Parçalanmış IPv6 paketleriyle durum takipli (stateful) güvenlik duvarı kuralları atlatılabiliyor; kimlik doğrulama gerekmiyor. Sahada sömürü doğrulanmadı, çekirdek yamaları yayımlandı, bazı dağıtımlar hâlâ etkilenmiş durumda.",
+      "agdan_gorunen_iz": "Parçalanmış IPv6 trafiği (IPv6 fragment başlığı); belirli bir port yok",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Çekirdeği düzeltilmiş sürüme (ör. 6.12.119, 6.6.163, 6.1.193) veya dağıtımın yamasına güncelleyin; yama yoksa IPv6'ya ihtiyaç duymayan sistemlerde IPv6'yı kapatın; kurallarınızın IPv6 için de tanımlı olduğunu doğrulayın.",
+      "kaynaklar": [
+        "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+        "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+        "https://www.csoonline.com/article/4256844/linuxs-nearly-21-year-old-netfilter-bug-lets-ipv6-traffic-sneak-past-firewalls.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-142748",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "Microsoft IIS / ASP.NET (.NET Framework; Windows 10/11 ve Windows Server)",
+      "ozet": "IIS/ASP.NET çalışma zamanında kimlik doğrulamasız uzaktan kod çalıştırma (CVSS 9.8). Aktif sömürü İngiltere NCSC ve CISA KEV tarafından doğrulandı; kamuya açık kanıt kodu dolaşımda, yüzlerce IIS sunucusu hedeflendi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web sunucusu istekleri (URL yolu işleme); port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "8 Aralık 2026 .NET Framework/Windows güvenlik güncellemesini kurup sunucuyu yeniden başlatın; 2012/2012 R2 için düzeltme yok, internete açık IIS'i kısıtlayın; üçüncü taraf ASP.NET uygulamalarını güncelleyin.",
+      "kaynaklar": [
+        "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748",
+        "https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now",
+        "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-145717",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "F5 BIG-IP Access Policy Manager (APM, VDI profili); 21.1.0, 17.5.0-17.5.1, 17.1.0-17.1.3",
+      "ozet": "VDI profili yapılandırılmış APM'de kimlik doğrulamasız uzaktan kod çalıştırma (CVSS 9.8). F5 sömürüyü kendisi doğruladı ve CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "BIG-IP APM sanal sunucusuna (genelde HTTPS) gelen istekler; port ve istek türü açıklanmadı",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "F5 K000163963'teki mühendislik hotfix'ini kurun; APM/VDI arayüzünü internetten kısıtlayın; sistemde adli inceleme yapın.",
+      "kaynaklar": [
+        "https://my.f5.com/manage/s/article/K000163963",
+        "https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-131530",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "Cisco Secure Email Gateway (AsyncOS) Anti-Spam motoru, 3.13.3-118'den eski",
+      "ozet": "Özel hazırlanmış e-posta ile kimlik doğrulamasız kod enjeksiyonu; Cisco aktif sömürüyü doğruladı, CISA KEV'e eklendi. Kurumsal ürün, ev kullanıcısını az ilgilendirir.",
+      "agdan_gorunen_iz": "Gelen SMTP trafiği (25/tcp) alan e-posta geçidi; port kaynaklarda açıkça yazmıyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Anti-Spam motorunu 3.13.3-118 veya üstüne güncelleyin (yeniden başlatma gerekmez); geçici çözüm yok.",
+      "kaynaklar": [
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+        "https://www.rescana.com/post/cisco-secure-email-gateway-cve-2026-131530-flaw-exploited-for-root-access-update-anti-spam-engine-now"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-125690",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "TeamViewer Remote, Tensor ve ONE istemcileri (güncellenmemiş sürümler)",
+      "ozet": "Zincirleme açık, ağ üzerinden kimlik bilgisi ve etkileşim gerektirmeden uzaktan kod çalıştırmaya izin veriyor (CVSS 10.0). TeamViewer şimdilik sömürü belirtisi görmediğini söylüyor; araştırmacılar hızlı sömürü olabileceği uyarısı yapıyor.",
+      "agdan_gorunen_iz": "TeamViewer bağlantı trafiği, TCP 5938",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "TeamViewer'ı hemen en son sürüme güncelleyin; kullanmıyorsanız kaldırın/durdurun ve TCP 5938'i güvenlik duvarında engelleyin.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+        "https://bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-137330",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "vBulletin 6.2.2, 6.2.3, 6.2.4 (Patch Level 1 öncesi)",
+      "ozet": "BBCode ek ayarlarındaki PHP nesne enjeksiyonu, kimlik doğrulamasız komut çalıştırmaya izin veriyor (CVSS 9.8). Herkese açık kanıt kodu var; doğrulanmış saldırı raporu henüz yok.",
+      "agdan_gorunen_iz": "vBulletin forum sitesine HTTP/HTTPS istekleri (TCP 80/443)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Dalınıza uygun Patch Level 1 güncellemesini kurun; yama yoksa forumu geçici kapatın veya WAF kuralı uygulayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+        "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
+      ],
+      "dogrulama": "dogrulandi"
+    }
+  ],
+  "izleme_listesi": [
+    {
+      "id": "CVE-2026-141380",
+      "tarih_eklendi": "2026-12-09",
+      "urun": "netkit telnetd (Debian, Ubuntu, Kali, Gentoo paketleri)",
+      "ozet": "Telnet seçenek müzakeresinde kimlik doğrulama öncesi ortam değişkeni enjeksiyonu; uzaktan kod çalıştırmaya yol açabileceği iddia ediliyor (raportör CVSS 9.8 diyor). Resmî düzeltme/bülten yok, sömürü raporu yok.",
+      "agdan_gorunen_iz": "Telnet, TCP 23",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Telnet servisini kapatıp SSH kullanın; TCP 23'ü güvenlik duvarında kısıtlayın; dağıtım bültenini izleyin.",
+      "kaynaklar": [
+        "https://www.openwall.com/lists/oss-security/2026/12/02/4"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
+    }
+  ]
+}
