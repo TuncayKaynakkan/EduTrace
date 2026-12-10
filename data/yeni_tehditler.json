@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-09",
+  "guncelleme": "2026-12-10",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -36,25 +36,58 @@
         "https://www.csoonline.com/article/4256844/linuxs-nearly-21-year-old-netfilter-bug-lets-ipv6-traffic-sneak-past-firewalls.html"
       ],
       "dogrulama": "dogrulandi"
-    }
-  ],
-  "izleme_listesi": [
+    },
     {
       "id": "CVE-2026-142748",
       "tarih_eklendi": "2026-12-09",
       "urun": "Microsoft IIS / ASP.NET (.NET Framework; Windows 10/11 ve Windows Server)",
-      "ozet": "IIS ve ASP.NET'te kimlik doğrulamasız, ağdan uzaktan kod çalıştırmaya izin verdiği bildirilen CVSS 9.8'lik açık. Aralık Yama Salısı'nda düzeltildi; sahada sömürü raporlanmadı.",
+      "ozet": "IIS/ASP.NET çalışma zamanında kimlik doğrulamasız uzaktan kod çalıştırma (CVSS 9.8). Aktif sömürü İngiltere NCSC ve CISA KEV tarafından doğrulandı; kamuya açık kanıt kodu dolaşımda, yüzlerce IIS sunucusu hedeflendi.",
       "agdan_gorunen_iz": "HTTP/HTTPS web sunucusu istekleri (URL yolu işleme); port belirtilmiyor",
       "siddet": "KRITIK",
-      "aktif_somuru": false,
+      "aktif_somuru": true,
       "sifirinci_gun": false,
-      "onlem": "Aralık 2026 .NET Framework/Windows güvenlik güncellemesini kurup yeniden başlatın; üçüncü taraf ASP.NET uygulamalarını güncelleyin.",
+      "onlem": "8 Aralık 2026 .NET Framework/Windows güvenlik güncellemesini kurup sunucuyu yeniden başlatın; 2012/2012 R2 için düzeltme yok, internete açık IIS'i kısıtlayın; üçüncü taraf ASP.NET uygulamalarını güncelleyin.",
       "kaynaklar": [
-        "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748"
+        "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748",
+        "https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now",
+        "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/"
       ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Yalnızca araştırma firması sayfasına dayanıyor; MSRC/CISA veya ikinci bağımsız kaynakla doğrulanamadı."
+      "dogrulama": "dogrulandi"
     },
+    {
+      "id": "CVE-2026-145717",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "F5 BIG-IP Access Policy Manager (APM, VDI profili); 21.1.0, 17.5.0-17.5.1, 17.1.0-17.1.3",
+      "ozet": "VDI profili yapılandırılmış APM'de kimlik doğrulamasız uzaktan kod çalıştırma (CVSS 9.8). F5 sömürüyü kendisi doğruladı ve CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "BIG-IP APM sanal sunucusuna (genelde HTTPS) gelen istekler; port ve istek türü açıklanmadı",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "F5 K000163963'teki mühendislik hotfix'ini kurun; APM/VDI arayüzünü internetten kısıtlayın; sistemde adli inceleme yapın.",
+      "kaynaklar": [
+        "https://my.f5.com/manage/s/article/K000163963",
+        "https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-131530",
+      "tarih_eklendi": "2026-12-10",
+      "urun": "Cisco Secure Email Gateway (AsyncOS) Anti-Spam motoru, 3.13.3-118'den eski",
+      "ozet": "Özel hazırlanmış e-posta ile kimlik doğrulamasız kod enjeksiyonu; Cisco aktif sömürüyü doğruladı, CISA KEV'e eklendi. Kurumsal ürün, ev kullanıcısını az ilgilendirir.",
+      "agdan_gorunen_iz": "Gelen SMTP trafiği (25/tcp) alan e-posta geçidi; port kaynaklarda açıkça yazmıyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Anti-Spam motorunu 3.13.3-118 veya üstüne güncelleyin (yeniden başlatma gerekmez); geçici çözüm yok.",
+      "kaynaklar": [
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+        "https://www.rescana.com/post/cisco-secure-email-gateway-cve-2026-131530-flaw-exploited-for-root-access-update-anti-spam-engine-now"
+      ],
+      "dogrulama": "dogrulandi"
+    }
+  ],
+  "izleme_listesi": [
     {
       "id": "CVE-2026-141380",
       "tarih_eklendi": "2026-12-09",
