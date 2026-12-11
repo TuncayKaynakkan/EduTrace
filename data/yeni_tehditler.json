@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-10",
+  "guncelleme": "2026-12-11",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -117,6 +117,23 @@
         "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-87887",
+      "tarih_eklendi": "2026-12-11",
+      "urun": "Acronis Backup eklentisi (cPanel & WHM 1.9.3/1.9.4 ve Plesk); web barındırma sunucuları",
+      "ozet": "Eklentideki yetkilendirme hatası, kimlik doğrulamasız uzak saldırganın hassas bilgilere erişmesine izin veriyor; sınırlı ve hedefli sömürü var, CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "cPanel 1.9.3 için 1.9.3.1031'e, Plesk için 1.8.12-659'a güncelleyin; 1.9.4'te düzeltme yoksa 1.9.3'e dönün; koruma planlarında beklenmedik değişiklik/komut olup olmadığına bakın.",
+      "kaynaklar": [
+        "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/",
+        "https://bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks",
+        "https://www.esecurityplanet.com/news/news-acronis-backup-flaw-exploited/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -135,6 +152,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
+    },
+    {
+      "id": "CVE-2026-105519",
+      "tarih_eklendi": "2026-12-11",
+      "urun": "Microsoft IIS (Windows 10/11, Windows Server 2016-2025)",
+      "ozet": "IIS'te kimlik doğrulamasız erişim kısıtı atlatma açığı; Microsoft 10 Aralık'ta acil (out-of-band) güncelleme yayımladı. Sömürü iddiaları kaynaklar arasında çelişkili.",
+      "agdan_gorunen_iz": "IIS web sunucusu (HTTP/HTTPS); port belirtilmiyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "10 Aralık acil Windows güncellemesini ve 8 Aralık .NET Framework güncellemesini kurun; internete açık IIS'e öncelik verin.",
+      "kaynaklar": [
+        "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Bir kaynak sömürü yok diyor, diğerleri Microsoft'un aktif sömürüyü kabul ettiğini ve KEV'e eklendiğini söylüyor; resmî Microsoft/CISA sayfasıyla teyit edilemedi."
     }
   ]
 }
