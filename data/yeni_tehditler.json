@@ -168,6 +168,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Bir kaynak sömürü yok diyor, diğerleri Microsoft'un aktif sömürüyü kabul ettiğini ve KEV'e eklendiğini söylüyor; resmî Microsoft/CISA sayfasıyla teyit edilemedi."
+    },
+    {
+      "id": "CVE-2026-147577",
+      "tarih_eklendi": "2026-12-11",
+      "urun": "Fortinet FortiManager / FortiAnalyzer (ve bulut sürümleri) 8.0.1-8.0.2 ve 7.6.8",
+      "ozet": "Yönetim arayüzünde kimlik doğrulamasız uzaktan kod çalıştırmaya yol açtığı ve aktif sömürüldüğü bildirilen kritik açık (CVSS 9.6 bildirildi). Bilgi yalnızca bir haber derleyicisinden geliyor; resmî CISA/Fortinet bülteniyle doğrulanamadı.",
+      "agdan_gorunen_iz": "Yönetim arayüzü, HTTP/HTTPS (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Yönetim arayüzünü internete açmayın, yalnızca yönetici IP'lerine izin verin; Fortinet bülteninden düzeltilmiş sürümü (8.0.3 / 7.6.9 ve üstü) doğrulayıp kurun.",
+      "kaynaklar": [
+        "https://news.lavx.hu/article/critical-fortinet-flaw-under-active-exploitation-cisa-orders-federal-agencies-to-patch-by-friday"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Derleyici sayfası The Hacker News 10 Aralık haberine ve CISA KEV eklemesine atıf yapıyor; orijinal sayfalara bu çalıştırmada erişilemedi, resmî doğrulama bekleniyor."
     }
   ]
 }
