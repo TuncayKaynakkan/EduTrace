@@ -134,6 +134,24 @@
         "https://www.esecurityplanet.com/news/news-acronis-backup-flaw-exploited/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-105519",
+      "tarih_eklendi": "2026-12-11",
+      "urun": "Microsoft IIS (Windows 10/11, Windows Server 2016-2025)",
+      "ozet": "IIS'te ASP.NET Forms kimlik doğrulaması ve yapılandırma tabanlı erişim kuralları kullanan uygulamalarda, kimlik doğrulamasız erişim kısıtı atlatılabiliyor; Microsoft aktif sömürüyü doğruladı ve 10 Aralık'ta acil güncelleme yayımladı.",
+      "agdan_gorunen_iz": "IIS web sunucusu (HTTP/HTTPS); port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "10 Aralık acil Windows güncellemesini (ör. Server 2022 için KB5143584, Server 2025 için KB5143580) ve 8 Aralık .NET Framework güncellemesini kurun; internete açık IIS ve Forms girişli uygulamalara öncelik verin.",
+      "kaynaklar": [
+        "https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/",
+        "https://cybersecuritynews.com/microsoft-out-of-band-iis-security-update",
+        "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "İki bağımsız haber/analiz kaynağı Microsoft'un aktif sömürüyü doğruladığını bildiriyor (biri CISA KEV eklemesini 10 Aralık olarak anıyor); yama öncesi sömürüldüğü için 'zero-day' diye anılıyor, ancak şu an yama mevcut. CVSS 8.1 bildirildi, Microsoft 'Critical' derecelendirdi; sömürü kodu kamuya açık değil."
     }
   ],
   "izleme_listesi": [
@@ -152,22 +170,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
-    },
-    {
-      "id": "CVE-2026-105519",
-      "tarih_eklendi": "2026-12-11",
-      "urun": "Microsoft IIS (Windows 10/11, Windows Server 2016-2025)",
-      "ozet": "IIS'te kimlik doğrulamasız erişim kısıtı atlatma açığı; Microsoft 10 Aralık'ta acil (out-of-band) güncelleme yayımladı. Sömürü iddiaları kaynaklar arasında çelişkili.",
-      "agdan_gorunen_iz": "IIS web sunucusu (HTTP/HTTPS); port belirtilmiyor",
-      "siddet": "YUKSEK",
-      "aktif_somuru": false,
-      "sifirinci_gun": false,
-      "onlem": "10 Aralık acil Windows güncellemesini ve 8 Aralık .NET Framework güncellemesini kurun; internete açık IIS'e öncelik verin.",
-      "kaynaklar": [
-        "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Bir kaynak sömürü yok diyor, diğerleri Microsoft'un aktif sömürüyü kabul ettiğini ve KEV'e eklendiğini söylüyor; resmî Microsoft/CISA sayfasıyla teyit edilemedi."
     },
     {
       "id": "CVE-2026-147577",
