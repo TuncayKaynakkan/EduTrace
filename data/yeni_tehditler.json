@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-11",
+  "guncelleme": "2026-12-12",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -134,6 +134,58 @@
         "https://www.esecurityplanet.com/news/news-acronis-backup-flaw-exploited/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-119618",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "Apache HTTP Server 2.4.55 - 2.4.70 (yalnızca mod_http2 açıkken)",
+      "ozet": "mod_http2'deki eşzamanlama hatası uzaktan kod çalıştırmaya yol açabiliyor; Singapur CSA aktif sömürü bildirdi ve herkese açık PoC bulunuyor.",
+      "agdan_gorunen_iz": "HTTPS/HTTP/2 (443/tcp, h2 açık web sunucuları)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Apache'yi 2.4.71 veya üstüne güncelleyin; güncelleyene dek HTTP/2'yi (mod_http2) kapatın.",
+      "kaynaklar": [
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-164/",
+        "https://www.f5.com/labs/articles/cve-2026-119618",
+        "https://www.bleepingcomputer.com/news/security/apache-http-server-patches-critical-http-2-remote-code-execution-flaw/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "CSA 17 Kasım'da duyurdu, 11 Aralık'ta güncelledi; ilk BleepingComputer haberi (12 Kasım) sömürü bilmiyordu."
+    },
+    {
+      "id": "CVE-2026-19868",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "SonicWall SonicOS SSL-VPN (Gen7 7.3.3-7015 ve öncesi, Gen8 8.2.2-8015 ve öncesi; SAML ile yapılandırılmış)",
+      "ozet": "SSL-VPN'de ikinci bir giriş yöntemi SAML ve onun MFA adımını atlatabiliyor; CISA KEV'e eklendi, sömürü doğrulandı.",
+      "agdan_gorunen_iz": "SSL-VPN (port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Gen7 7.3.4-7013 veya Gen8 8.2.3-8015'e yükseltin; çözüm yolu yok. VPN günlüklerinde olağan dışı girişlere bakın.",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/sonicwall-warns-of-new-ssl-vpn-mfa-bypass-flaw-exploited-in-attacks",
+        "https://www.helpnetsecurity.com/2026/11/09/exploited-sonicwall-ssl-vpn-flaw-lets-attackers-bypass-saml-enforced-mfa-cve-2026-19868/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "CVSS 7.1 (BleepingComputer); KEV son tarihi 20 Kasım."
+    },
+    {
+      "id": "CVE-2026-123890",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "VMware vCenter Server (VMware Directory Service), SDDC Manager; Broadcom VMSA-2026-0009",
+      "ozet": "vCenter dizin servisindeki kimlik doğrulama atlatma açığı Eylül'den beri sıfırıncı gün olarak kullanılmış; Mandiant/GTIG şüpheli Çin bağlantılı bir grubu işaret ediyor.",
+      "agdan_gorunen_iz": "vCenter yönetim ağı erişimi (dizin servisi; port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "VMSA-2026-0009 yamasını uygulayın; vCenter'ı internete ve kullanıcı ağına açmayın, yalnızca yönetim IP'lerine izin verin (resmî çözüm yolu yok).",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september",
+        "https://www.rapid7.com/blog/post/etr-cve-2026-123890-critical-authentication-bypass-vmware-vcenter"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Broadcom sömürüyü kendisi doğrulamadı; sömürü bilgisi Mandiant/GTIG raporuna dayanıyor. Yama artık mevcut."
     }
   ],
   "izleme_listesi": [
@@ -184,6 +236,23 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Derleyici sayfası The Hacker News 10 Aralık haberine ve CISA KEV eklemesine atıf yapıyor; orijinal sayfalara bu çalıştırmada erişilemedi, resmî doğrulama bekleniyor."
+    },
+    {
+      "id": "CVE-2026-140097",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "Vite geliştirme sunucusu (4.0.0 - 6.4.5, 7.0.0 - 7.3.7, 8.x düzeltilmemiş) ve vite-plus < 1.5.1",
+      "ozet": "Ağa açık Vite dev sunucusunda kimlik doğrulamasız saldırgan dosya okuyup kod çalıştırabilir. Sömürü iddiası yalnızca ikincil bir siteden (CISA KEV 11 Aralık); resmî sayfa erişilemedi, Wiz ise KEV'de görmedi.",
+      "agdan_gorunen_iz": "5173/tcp (Vite varsayılan portu; yalnızca --host/0.0.0.0 ile açıldıysa)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Vite'ı 6.4.6, 7.3.8, 8.1.7, 8.2.5 veya 8.3.7'ye (vite-plus 1.5.1) güncelleyin; dev sunucusunu ağa açmayın, 5173'ü dışarıya kapatın.",
+      "kaynaklar": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-140097",
+        "https://www.wiz.io/vulnerability-database/cve/cve-2026-140097"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Aktif sömürü CISA KEV ile doğrulanırsa kayıtlara taşınacak."
     }
   ]
 }
