@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-11",
+  "guncelleme": "2026-12-12",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -132,6 +132,22 @@
         "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/",
         "https://bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks",
         "https://www.esecurityplanet.com/news/news-acronis-backup-flaw-exploited/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-132566",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "Microsoft Windows Kerberos (Aralık 2026 güvenlik güncellemesi öncesi Windows/Windows Server, özellikle etki alanı denetleyicileri)",
+      "ozet": "Kerberos servisindeki bellek dışı yazma hatası, kimlik doğrulamasız bir saldırganın ağdan uzaktan kod çalıştırmasına yol açabiliyor (CVSS 9.8). Henüz aktif sömürü bildirilmedi, ancak ağdan erişilebilir ve kimlik gerektirmiyor.",
+      "agdan_gorunen_iz": "TCP/UDP 88 (Kerberos KDC)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Aralık 2026 Windows güncellemesini özellikle etki alanı denetleyicilerine hemen uygulayın; 88 numaralı portu internete açmayın.",
+      "kaynaklar": [
+        "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-december-2026/",
+        "https://blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review"
       ],
       "dogrulama": "dogrulandi"
     }
