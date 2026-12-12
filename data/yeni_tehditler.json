@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-11",
+  "guncelleme": "2026-12-12",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -134,6 +134,40 @@
         "https://www.esecurityplanet.com/news/news-acronis-backup-flaw-exploited/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-105519",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "Microsoft IIS (Windows 10/11, Windows Server; klasik ASP.NET + Forms kimlik doğrulama yapılandırmaları)",
+      "ozet": "IIS'te yol eşdeğerliği çözümleme hatası; kimlik doğrulamasız uzaktan istismar edilebiliyor ve Microsoft aktif sömürüyü kabul etti. Acil (out-of-band) güncelleme yayımlandı; NemesIIS düzeltmesini de içeriyor.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web sunucusu istekleri (IIS); port belirtilmiyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Acil Windows güncellemesini kurup sunucuyu yeniden başlatın (yeniden başlatmadan korunmazsınız); internete açık IIS'i önceliklendirin; ASP.NET machine key'lerini çalınmış varsayıp değerlendirin.",
+      "kaynaklar": [
+        "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+        "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/",
+        "https://www.itnews.com.au/news/microsoft-rushes-out-second-iis-fix-for-another-exploited-bug-631049"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-147577",
+      "tarih_eklendi": "2026-12-12",
+      "urun": "Fortinet FortiManager / FortiAnalyzer 7.6.8, 8.0.1, 8.0.2",
+      "ozet": "Yönetim arayüzünde kimlik doğrulama atlatma; hazırlanmış HTTP/HTTPS isteğiyle yetkisiz komut çalıştırılabiliyor. Fortinet sahada sömürü gördüğünü bildirdi, CISA KEV'e eklendi; düzeltme sürümleri çıktı.",
+      "agdan_gorunen_iz": "HTTPS/HTTP yönetim arayüzü; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "7.6.9 veya 8.0.3 ve üstüne yükseltin; yönetim arayüzünü güvenilir IP'lerle sınırlayın (local-in politikası/trusted host) veya HTTP/HTTPS yönetimini kapatın; /tmp/a_auth_keys.bak izini kontrol edin.",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks",
+        "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/amp/",
+        "https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -152,38 +186,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
-    },
-    {
-      "id": "CVE-2026-105519",
-      "tarih_eklendi": "2026-12-11",
-      "urun": "Microsoft IIS (Windows 10/11, Windows Server 2016-2025)",
-      "ozet": "IIS'te kimlik doğrulamasız erişim kısıtı atlatma açığı; Microsoft 10 Aralık'ta acil (out-of-band) güncelleme yayımladı. Sömürü iddiaları kaynaklar arasında çelişkili.",
-      "agdan_gorunen_iz": "IIS web sunucusu (HTTP/HTTPS); port belirtilmiyor",
-      "siddet": "YUKSEK",
-      "aktif_somuru": false,
-      "sifirinci_gun": false,
-      "onlem": "10 Aralık acil Windows güncellemesini ve 8 Aralık .NET Framework güncellemesini kurun; internete açık IIS'e öncelik verin.",
-      "kaynaklar": [
-        "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Bir kaynak sömürü yok diyor, diğerleri Microsoft'un aktif sömürüyü kabul ettiğini ve KEV'e eklendiğini söylüyor; resmî Microsoft/CISA sayfasıyla teyit edilemedi."
-    },
-    {
-      "id": "CVE-2026-147577",
-      "tarih_eklendi": "2026-12-11",
-      "urun": "Fortinet FortiManager / FortiAnalyzer (ve bulut sürümleri) 8.0.1-8.0.2 ve 7.6.8",
-      "ozet": "Yönetim arayüzünde kimlik doğrulamasız uzaktan kod çalıştırmaya yol açtığı ve aktif sömürüldüğü bildirilen kritik açık (CVSS 9.6 bildirildi). Bilgi yalnızca bir haber derleyicisinden geliyor; resmî CISA/Fortinet bülteniyle doğrulanamadı.",
-      "agdan_gorunen_iz": "Yönetim arayüzü, HTTP/HTTPS (port belirtilmiyor)",
-      "siddet": "KRITIK",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Yönetim arayüzünü internete açmayın, yalnızca yönetici IP'lerine izin verin; Fortinet bülteninden düzeltilmiş sürümü (8.0.3 / 7.6.9 ve üstü) doğrulayıp kurun.",
-      "kaynaklar": [
-        "https://news.lavx.hu/article/critical-fortinet-flaw-under-active-exploitation-cisa-orders-federal-agencies-to-patch-by-friday"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Derleyici sayfası The Hacker News 10 Aralık haberine ve CISA KEV eklemesine atıf yapıyor; orijinal sayfalara bu çalıştırmada erişilemedi, resmî doğrulama bekleniyor."
     }
   ]
 }
