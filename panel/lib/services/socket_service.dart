@@ -427,6 +427,26 @@ class SocketService extends ChangeNotifier {
         applyWeeklySummary(data);
       }
     });
+
+    socket.on('dosya_izleme', (data) {
+      if (data is Map) {
+        applyFileWatch(data);
+      }
+    });
+
+    socket.on('dosya_uyarisi', (data) {
+      if (data is! Map) {
+        return;
+      }
+      final en = _lastLangCode == 'en';
+      final name = data['ad']?.toString() ?? '';
+      _lastNotification = {
+        'durum': 'hata',
+        'mesaj': en ? 'Suspicious file: $name' : 'Şüpheli dosya: $name',
+      };
+      requestFileWatch();
+      notifyListeners();
+    });
   }
 
   Map<String, dynamic>? _lastNotification;
@@ -588,6 +608,7 @@ class SocketService extends ChangeNotifier {
   bool _toastEnabled = true;
   bool _toastSupported = true;
   Map<String, dynamic>? _weeklySummary;
+  Map<String, dynamic> _fileWatch = {};
 
   /// Addresses whose alerts the engine ignores: `girdi` (IP or CIDR), `zaman`, `not`.
   List<Map<String, dynamic>> get whitelist => List.unmodifiable(_whitelist);
@@ -638,6 +659,61 @@ class SocketService extends ChangeNotifier {
   void removeFromWhitelist(String entry) {
     if (_socket != null && _isConnected) {
       _socket!.emit('beyaz_liste_cikar', {'ip': entry});
+    }
+  }
+
+  /// Whether the user switched the file watcher on (it is off until they do).
+  bool get fileWatchEnabled => _fileWatch['acik'] == true;
+
+  /// False when the engine runs where the file watcher cannot (not Windows).
+  bool get fileWatchSupported => _fileWatch['destekleniyor'] != false;
+
+  /// Files the watcher has looked at since it started.
+  int get fileWatchScanned => _count(_fileWatch['taranan']);
+
+  /// Known-bad hashes the watcher compares against.
+  int get fileWatchHashes => _count(_fileWatch['hash_sayisi']);
+
+  /// A count from the engine; anything that is not a number counts as 0 instead of throwing.
+  static int _count(Object? raw) => raw is num ? raw.toInt() : 0;
+
+  /// Files whose hash is on the known-bad list: `ad`, `yol`, `sha256`, `tespit`, `kaynak`, `zaman`.
+  List<Map<String, dynamic>> get fileAlerts => _maps(_fileWatch['uyarilar']);
+
+  /// Files the user moved to quarantine: `kimlik`, `ad`, `yol`, `sha256`, `tespit`, `zaman`.
+  List<Map<String, dynamic>> get quarantined => _maps(_fileWatch['karantina']);
+
+  /// Stores a `dosya_izleme` message from the engine. Also used by tests.
+  void applyFileWatch(Map<dynamic, dynamic> data) {
+    _fileWatch = Map<String, dynamic>.from(data);
+    notifyListeners();
+  }
+
+  /// Asks the engine for the file watcher state.
+  void requestFileWatch() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('dosya_izleme_iste', {});
+    }
+  }
+
+  /// Switches the file watcher on or off; the user must have read what it does first.
+  void setFileWatchEnabled(bool enabled) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('dosya_izleme_kaydet', {'acik': enabled});
+    }
+  }
+
+  /// Asks the engine to move a flagged file to quarantine (it checks the hash again first).
+  void quarantineFile(String path, String sha256) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('dosya_karantina_al', {'yol': path, 'sha256': sha256});
+    }
+  }
+
+  /// Puts a quarantined file back where it was.
+  void restoreQuarantined(String id) {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('dosya_karantina_geri_al', {'kimlik': id});
     }
   }
 

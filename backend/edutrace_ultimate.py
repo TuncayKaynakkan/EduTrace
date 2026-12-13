@@ -43,6 +43,7 @@ from dosya_izleme import DosyaIzleyici, WatchdogKaynagi, ZararliHashler, watchdo
 from gizli import GizliHata, coz, sifrele
 from gunluk import DonenGunluk
 from haftalik_ozet import ozet_olustur, ozet_metni
+from karantina import Karantina, KarantinaHatasi
 from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
@@ -655,6 +656,13 @@ dosya_izleyici = DosyaIzleyici(
 )
 
 
+# Files the user chose to move out of the way; the engine never quarantines on its own
+karantina_deposu = Karantina(
+    os.path.join(_veri_klasoru(), "karantina"),
+    GizliAyarlar(os.path.join(_veri_klasoru(), "karantina.json")),
+)
+
+
 def dosya_izleme_destekleniyor() -> bool:
     return sys.platform == "win32" and watchdog_var_mi()
 
@@ -676,6 +684,7 @@ def dosya_izleme_durumu() -> dict[str, Any]:
         "taranan": dosya_izleyici.taranan,
         "hash_sayisi": len(dosya_hashleri),
         "uyarilar": [u.sozluk() for u in list(dosya_izleyici.uyarilar)],
+        "karantina": karantina_deposu.listele(),
     }
 
 
@@ -702,6 +711,45 @@ def dosya_izleme_kaydet(data: Any) -> None:
     except OSError as exc:
         socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"Ayar kaydedilemedi: {exc}"})
     socketio.emit("dosya_izleme", dosya_izleme_durumu())
+
+
+@socketio.on("dosya_karantina_al")
+@yetkili
+def dosya_karantina_al(data: Any) -> None:
+    """Move a flagged file to quarantine, but only one the watcher actually reported."""
+    if not isinstance(data, dict):
+        return
+    sha, yol = str(data.get("sha256", "")).lower(), str(data.get("yol", ""))
+    uyari = next((u for u in list(dosya_izleyici.uyarilar) if u.sha256 == sha and u.yol == yol), None)
+    if uyari is None:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": "Bu dosya için açık bir uyarı yok."})
+        return
+
+    def calistir() -> None:
+        try:
+            karantina_deposu.al(uyari.yol, uyari.sha256, uyari.tespit)
+            socketio.emit("islem_bildirimi", {"durum": "basarili", "mesaj": f"{uyari.ad} karantinaya alındı."})
+        except KarantinaHatasi as exc:
+            socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": str(exc)})
+        socketio.emit("dosya_izleme", dosya_izleme_durumu())
+
+    _background_executor.submit(calistir)
+
+
+@socketio.on("dosya_karantina_geri_al")
+@yetkili
+def dosya_karantina_geri_al(data: Any) -> None:
+    kimlik = str(data.get("kimlik", "")) if isinstance(data, dict) else ""
+
+    def calistir() -> None:
+        try:
+            yol = karantina_deposu.geri_al(kimlik)
+            socketio.emit("islem_bildirimi", {"durum": "basarili", "mesaj": f"{os.path.basename(yol)} geri alındı."})
+        except KarantinaHatasi as exc:
+            socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": str(exc)})
+        socketio.emit("dosya_izleme", dosya_izleme_durumu())
+
+    _background_executor.submit(calistir)
 
 
 def engeli_kaydet(ip: str, neden: str) -> None:

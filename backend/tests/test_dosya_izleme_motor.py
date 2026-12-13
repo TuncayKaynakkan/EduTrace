@@ -112,3 +112,51 @@ def test_dosya_bildirimi_sinirlanir_ve_kapaliyken_gosterilmez(tmp_path):
     g.ayarla(False)
     t[0] += 400
     assert g.dosya("b.exe", "x") is False and len(gosterilen) == 2
+
+
+# --- quarantine over the socket ---------------------------------------------------------
+
+@pytest.fixture
+def karantina_ortami(monkeypatch, tmp_path):
+    from hashlib import sha256
+    from karantina import Karantina
+
+    icerik = b"sahte zararli"
+    f = tmp_path / "a.exe"
+    f.write_bytes(icerik)
+    hash_hex = sha256(icerik).hexdigest()
+    monkeypatch.setattr(et, "karantina_deposu", Karantina(str(tmp_path / "kar"), GizliAyarlar(str(tmp_path / "k.json"))))
+    # Run the background work inline so the test can look at the result
+    monkeypatch.setattr(et._background_executor, "submit", lambda fn, *a, **k: fn(*a, **k))
+    et.dosya_izleyici.uyarilar.clear()
+    et.dosya_izleyici.uyarilar.append(di.DosyaUyarisi(str(f), "a.exe", hash_hex, "Test", "disk", 1.0))
+    yield f, hash_hex
+    et.dosya_izleyici.uyarilar.clear()
+
+
+def test_uyarisi_olan_dosya_karantinaya_alinir_ve_geri_alinir(istemci, karantina_ortami):
+    f, h = karantina_ortami
+    istemci.emit("dosya_karantina_al", {"yol": str(f), "sha256": h})
+    d = _alinan(istemci, "dosya_izleme")[-1]
+    assert not f.exists() and len(d["karantina"]) == 1
+    istemci.emit("dosya_karantina_geri_al", {"kimlik": d["karantina"][0]["kimlik"]})
+    d = _alinan(istemci, "dosya_izleme")[-1]
+    assert f.exists() and d["karantina"] == []
+
+
+def test_uyarisiz_dosya_karantinaya_alinmaz(istemci, karantina_ortami, tmp_path):
+    f, h = karantina_ortami
+    baska = tmp_path / "baska.exe"
+    baska.write_bytes(b"x")
+    istemci.emit("dosya_karantina_al", {"yol": str(baska), "sha256": h})
+    istemci.emit("dosya_karantina_al", {"yol": str(f), "sha256": "0" * 64})
+    assert baska.exists() and f.exists()
+    assert all(b["durum"] == "hata" for b in _alinan(istemci, "islem_bildirimi"))
+
+
+def test_yetkisiz_istemci_karantinaya_alamaz(karantina_ortami):
+    f, h = karantina_ortami
+    c = et.socketio.test_client(et.app)
+    if c.is_connected():
+        c.emit("dosya_karantina_al", {"yol": str(f), "sha256": h})
+    assert f.exists()
