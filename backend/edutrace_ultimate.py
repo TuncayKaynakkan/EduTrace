@@ -39,6 +39,7 @@ import firewall
 from ayarlar import GizliAyarlar
 from beyaz_liste import BeyazListe, BeyazListeHatasi
 from bildirim import BildirimGonderici
+from dosya_izleme import DosyaIzleyici, WatchdogKaynagi, ZararliHashler, watchdog_var_mi
 from gizli import GizliHata, coz, sifrele
 from gunluk import DonenGunluk
 from haftalik_ozet import ozet_olustur, ozet_metni
@@ -633,6 +634,74 @@ ENGELLENEN_IPLER.update(engel_kayitlari.hepsi())
 uygulama_ayarlari = GizliAyarlar(os.path.join(_veri_klasoru(), "ayarlar.json"))
 beyaz_liste = BeyazListe(uygulama_ayarlari)
 bildirimci = BildirimGonderici(uygulama_ayarlari)
+
+# File watcher (off until the user switches it on): checks new files against a local list of
+# known-bad SHA-256 hashes. Only hashes are used and nothing leaves the machine.
+DOSYA_IZLEME_ANAHTARI = "dosya_izleme_acik"
+ZARARLI_HASH_DOSYASI = "zararli_sha256.txt"
+dosya_hashleri = ZararliHashler()
+
+
+def dosya_uyarisi_isle(uyari: Any) -> None:
+    socketio.emit("dosya_uyarisi", uyari.sozluk())
+    try:
+        bildirimci.dosya(uyari.ad, uyari.tespit, CURRENT_LANG)
+    except Exception as exc:  # noqa: BLE001  a missing toast must not hide the alert
+        print(f"[!] Dosya bildirimi gosterilemedi: {type(exc).__name__}: {exc}")
+
+
+dosya_izleyici = DosyaIzleyici(
+    dosya_hashleri, dosya_uyarisi_isle, haric_yollar=[_veri_klasoru(), _istihbarat_klasoru()],
+)
+
+
+def dosya_izleme_destekleniyor() -> bool:
+    return sys.platform == "win32" and watchdog_var_mi()
+
+
+def dosya_izleme_baslat() -> bool:
+    """Load the hash list and start watching; False when this machine cannot do it."""
+    if not dosya_izleme_destekleniyor():
+        return False
+    dosya_hashleri.yukle([os.path.join(_istihbarat_klasoru(), ZARARLI_HASH_DOSYASI)])
+    dosya_izleyici.baslat(WatchdogKaynagi())
+    return True
+
+
+def dosya_izleme_durumu() -> dict[str, Any]:
+    return {
+        "acik": bool(uygulama_ayarlari.al(DOSYA_IZLEME_ANAHTARI, False)),
+        "calisiyor": dosya_izleyici.calisiyor,
+        "destekleniyor": dosya_izleme_destekleniyor(),
+        "taranan": dosya_izleyici.taranan,
+        "hash_sayisi": len(dosya_hashleri),
+        "uyarilar": [u.sozluk() for u in list(dosya_izleyici.uyarilar)],
+    }
+
+
+@socketio.on("dosya_izleme_iste")
+@yetkili
+def dosya_izleme_iste(_data: Any = None) -> None:
+    socketio.emit("dosya_izleme", dosya_izleme_durumu(), to=request.sid)
+
+
+@socketio.on("dosya_izleme_kaydet")
+@yetkili
+def dosya_izleme_kaydet(data: Any) -> None:
+    acik = data.get("acik") if isinstance(data, dict) else None
+    if not isinstance(acik, bool):
+        return
+    if acik and not dosya_izleyici.calisiyor and not dosya_izleme_baslat():
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": "Dosya izleme bu bilgisayarda desteklenmiyor."})
+        socketio.emit("dosya_izleme", dosya_izleme_durumu())
+        return
+    if not acik:
+        dosya_izleyici.durdur()
+    try:
+        uygulama_ayarlari.guncelle({DOSYA_IZLEME_ANAHTARI: acik})
+    except OSError as exc:
+        socketio.emit("islem_bildirimi", {"durum": "hata", "mesaj": f"Ayar kaydedilemedi: {exc}"})
+    socketio.emit("dosya_izleme", dosya_izleme_durumu())
 
 
 def engeli_kaydet(ip: str, neden: str) -> None:
@@ -1439,6 +1508,7 @@ if __name__ == "__main__":
             for _ad in ("ClientConnectorError", "ClientOSError", "ServerDisconnectedError"):
                 getattr(aiohttp, _ad)
             import click
+            import watchdog.observers.read_directory_changes  # noqa: F401  (file watcher, Windows backend)
             import tempfile
             from gunluk import DonenGunluk
             _gl = os.path.join(tempfile.gettempdir(), "edutrace-selftest.log")
@@ -1481,6 +1551,8 @@ if __name__ == "__main__":
     threading.Thread(target=canli_gorev_yoneticisi, daemon=True).start()
     threading.Thread(target=tehdit_listesi_guncelleyici, daemon=True).start()
     threading.Thread(target=saglik_yayincisi, daemon=True).start()
+    if uygulama_ayarlari.al(DOSYA_IZLEME_ANAHTARI, False):
+        dosya_izleme_baslat()
     pro.baslat()
     print(f"[*] Radyo Kulesi Yayin Yapiyor -> IP: {SERVER_HOST} Port: {SERVER_PORT}")
     socketio.run(

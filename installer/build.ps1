@@ -30,7 +30,7 @@ if (Test-Path (Join-Path $proDir 'edutrace_pro\__init__.py')) {
 # antivirus false positive; the size saving is not worth it.
 python -m PyInstaller --noconfirm --clean --onedir --noconsole --noupx --name EduTraceEngine `
   --collect-submodules engineio --collect-submodules socketio `
-  --collect-all scapy --collect-all aiohttp --collect-all google.genai --hidden-import sklearn.ensemble `
+  --collect-all scapy --collect-all aiohttp --collect-all google.genai --hidden-import sklearn.ensemble --collect-submodules watchdog `
   @proArgs `
   --distpath "$root\installer\build" --workpath "$root\installer\build\work" `
   --icon "$root\panel\windows\runner\resources\app_icon.ico" `
