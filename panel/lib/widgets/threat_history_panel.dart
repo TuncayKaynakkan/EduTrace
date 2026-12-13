@@ -7,6 +7,7 @@ import '../services/license_service.dart';
 import '../services/socket_service.dart';
 import '../theme.dart';
 import 'common.dart';
+import 'file_watch_dialog.dart';
 import 'history_dialog.dart';
 import 'protection_settings_dialog.dart';
 import 'threat_report_dialog.dart';
@@ -48,6 +49,14 @@ class ThreatHistoryPanel extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
             onPressed: () => WeeklySummaryDialog.show(context),
+          ),
+          const SizedBox(width: 8),
+          IconButton(
+            tooltip: lang.isEnglish ? 'File watch' : 'Dosya izleme',
+            icon: const Icon(Icons.find_in_page_outlined, size: 16, color: AppColors.textSecondary),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: () => FileWatchDialog.show(context),
           ),
           const SizedBox(width: 8),
           IconButton(
