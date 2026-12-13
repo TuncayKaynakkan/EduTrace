@@ -134,15 +134,35 @@ class _Active extends StatelessWidget {
   final SocketService socket;
   final bool en;
 
+  static const _small = TextStyle(fontSize: 11, color: AppColors.textSecondary);
+
+  Widget _title(String text) => Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 4),
+        child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
+      );
+
+  Widget _empty(String text) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Center(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final alerts = socket.fileAlerts;
     final quarantined = socket.quarantined;
     final quarantinedHashes = {for (final q in quarantined) q['sha256']?.toString()};
     final open = alerts.where((a) => !quarantinedHashes.contains(a['sha256']?.toString())).toList();
+    final detections = socket.defenderDetections;
+    final matches = socket.processMatches;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    // One scrolling list: three nested lists would squeeze each other on a small window
+    return ListView(
       children: [
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -157,84 +177,81 @@ class _Active extends StatelessWidget {
           onChanged: socket.setFileWatchEnabled,
         ),
         const Divider(height: 20),
-        Text(
-          en ? 'Warnings' : 'Uyarılar',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Expanded(
-          flex: 3,
-          child: open.isEmpty
-              ? Center(
-                  child: Text(
-                    en ? 'No suspicious files found.' : 'Şüpheli dosya bulunmadı.',
-                    style: const TextStyle(color: AppColors.textSecondary),
-                  ),
-                )
-              : ListView.separated(
-                  itemCount: open.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (_, i) {
-                    final a = open[i];
-                    final removable = a['kaynak'] == 'surucu';
-                    return ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.warning_amber_rounded, color: AppColors.danger),
-                      title: Text(a['ad']?.toString() ?? ''),
-                      subtitle: Text(
-                        '${a['tespit'] ?? ''}${removable ? (en ? ' · removable drive' : ' · çıkarılabilir sürücü') : ''}\n'
-                        '${a['yol'] ?? ''}',
-                        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
-                      ),
-                      isThreeLine: true,
-                      trailing: OutlinedButton(
-                        onPressed: () => socket.quarantineFile(
-                          a['yol']?.toString() ?? '',
-                          a['sha256']?.toString() ?? '',
-                        ),
-                        child: Text(en ? 'Quarantine' : 'Karantinaya al'),
-                      ),
-                    );
-                  },
-                ),
-        ),
+        _title(en ? 'Warnings' : 'Uyarılar'),
+        if (open.isEmpty) _empty(en ? 'No suspicious files found.' : 'Şüpheli dosya bulunmadı.'),
+        for (final a in open)
+          ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.warning_amber_rounded, color: AppColors.danger),
+            title: Text(a['ad']?.toString() ?? ''),
+            subtitle: Text(
+              '${a['tespit'] ?? ''}${a['kaynak'] == 'surucu' ? (en ? ' · removable drive' : ' · çıkarılabilir sürücü') : ''}\n'
+              '${a['yol'] ?? ''}',
+              style: _small,
+            ),
+            isThreeLine: true,
+            trailing: OutlinedButton(
+              onPressed: () => socket.quarantineFile(
+                a['yol']?.toString() ?? '',
+                a['sha256']?.toString() ?? '',
+              ),
+              child: Text(en ? 'Quarantine' : 'Karantinaya al'),
+            ),
+          ),
         const Divider(height: 20),
-        Text(
-          en ? 'Quarantine' : 'Karantina',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Expanded(
-          flex: 2,
-          child: quarantined.isEmpty
-              ? Center(
-                  child: Text(
-                    en ? 'Quarantine is empty.' : 'Karantina boş.',
-                    style: const TextStyle(color: AppColors.textSecondary),
-                  ),
-                )
-              : ListView.separated(
-                  itemCount: quarantined.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (_, i) {
-                    final q = quarantined[i];
-                    return ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(q['ad']?.toString() ?? ''),
-                      subtitle: Text(
-                        q['yol']?.toString() ?? '',
-                        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
-                      ),
-                      trailing: TextButton(
-                        onPressed: () => socket.restoreQuarantined(q['kimlik']?.toString() ?? ''),
-                        child: Text(en ? 'Restore' : 'Geri al'),
-                      ),
-                    );
-                  },
-                ),
-        ),
+        _title(en ? 'Quarantine' : 'Karantina'),
+        if (quarantined.isEmpty) _empty(en ? 'Quarantine is empty.' : 'Karantina boş.'),
+        for (final q in quarantined)
+          ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(q['ad']?.toString() ?? ''),
+            subtitle: Text(q['yol']?.toString() ?? '', style: _small),
+            trailing: TextButton(
+              onPressed: () => socket.restoreQuarantined(q['kimlik']?.toString() ?? ''),
+              child: Text(en ? 'Restore' : 'Geri al'),
+            ),
+          ),
+        const Divider(height: 20),
+        _title(en ? 'Defender and running programs' : 'Defender ve çalışan programlar'),
+        if (!socket.fileWatchAdvanced)
+          _empty(
+            en
+                ? 'Defender results and matching running programs are part of EduTrace Pro.'
+                : 'Defender sonuçları ve çalışan programlarla eşleştirme EduTrace Pro ile gelir.',
+          )
+        else if (detections.isEmpty && matches.isEmpty)
+          _empty(en ? 'Nothing found.' : 'Bir şey bulunmadı.'),
+        if (socket.fileWatchAdvanced)
+          for (final m in matches)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.lan_outlined, color: AppColors.danger),
+              title: Text(
+                en
+                    ? '${m['ad']} is running and talking to the internet'
+                    : '${m['ad']} çalışıyor ve internetle konuşuyor',
+              ),
+              subtitle: Text(
+                '${m['uzak_adresler'] is List ? (m['uzak_adresler'] as List).join(', ') : ''}\n${m['yol'] ?? ''}',
+                style: _small,
+              ),
+              isThreeLine: true,
+            ),
+        if (socket.fileWatchAdvanced)
+          for (final d in detections)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.shield_outlined, color: AppColors.warning),
+              title: Text(d['tehdit']?.toString() ?? ''),
+              subtitle: Text(
+                '${d['yol'] ?? ''}${d['islem_yapildi'] == true ? (en ? ' · Defender acted' : ' · Defender işlem yaptı') : ''}',
+                style: _small,
+              ),
+            ),
       ],
     );
   }

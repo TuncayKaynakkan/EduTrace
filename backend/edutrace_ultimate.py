@@ -39,6 +39,7 @@ import firewall
 from ayarlar import GizliAyarlar
 from beyaz_liste import BeyazListe, BeyazListeHatasi
 from bildirim import BildirimGonderici
+from defender_sonuclari import son_tespitler as defender_son_tespitler
 from dosya_izleme import DosyaIzleyici, WatchdogKaynagi, ZararliHashler, watchdog_var_mi
 from gizli import GizliHata, coz, sifrele
 from gunluk import DonenGunluk
@@ -49,6 +50,7 @@ from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
 from pro_kancalari import ProKancalari
 from saldiri_bilgisi import SaldiriBilgisi
+from surec_eslestirme import SurecEslestirici
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
 
@@ -663,6 +665,14 @@ karantina_deposu = Karantina(
 )
 
 
+# Pro extras for the file watcher: what Defender already found, and which running program is a
+# flagged file. Both are read-only; the free engine never runs them (see ProKancalari).
+GELISMIS_ARALIK_SN = 30
+surec_eslestirici = SurecEslestirici()
+defender_tespitleri: deque = deque(maxlen=50)
+surec_eslesmeleri: list[Any] = []
+
+
 def dosya_izleme_destekleniyor() -> bool:
     return sys.platform == "win32" and watchdog_var_mi()
 
@@ -677,6 +687,7 @@ def dosya_izleme_baslat() -> bool:
 
 
 def dosya_izleme_durumu() -> dict[str, Any]:
+    gelismis = bool(pro.dosya_gelismis())
     return {
         "acik": bool(uygulama_ayarlari.al(DOSYA_IZLEME_ANAHTARI, False)),
         "calisiyor": dosya_izleyici.calisiyor,
@@ -685,7 +696,41 @@ def dosya_izleme_durumu() -> dict[str, Any]:
         "hash_sayisi": len(dosya_hashleri),
         "uyarilar": [u.sozluk() for u in list(dosya_izleyici.uyarilar)],
         "karantina": karantina_deposu.listele(),
+        "gelismis": gelismis,
+        "defender": [t.sozluk() for t in list(defender_tespitleri)] if gelismis else [],
+        "surecler": [e.sozluk() for e in list(surec_eslesmeleri)] if gelismis else [],
     }
+
+
+def dosya_gelismis_tur() -> bool:
+    """One Pro pass: new Defender detections and processes matching flagged files; True if anything changed."""
+    global surec_eslesmeleri
+    if not (pro.dosya_gelismis() and dosya_izleyici.calisiyor):
+        return False
+    degisti = False
+    gorulen = {t.kayit_no for t in defender_tespitleri}
+    for t in reversed(defender_son_tespitler()):
+        if t.kayit_no not in gorulen:
+            defender_tespitleri.append(t)
+            degisti = True
+    uyarilar = list(dosya_izleyici.uyarilar)
+    yollar = [u.yol for u in uyarilar] + [t.yol for t in defender_tespitleri if t.yol]
+    yeni = surec_eslestirici.tara(yollar, [u.sha256 for u in uyarilar])
+    if {(e.pid, e.yol, e.uzak_adresler) for e in yeni} != {(e.pid, e.yol, e.uzak_adresler) for e in surec_eslesmeleri}:
+        degisti = True
+    surec_eslesmeleri = yeni
+    if degisti:
+        socketio.emit("dosya_izleme", dosya_izleme_durumu())
+    return degisti
+
+
+def dosya_gelismis_dongusu() -> None:
+    while True:
+        try:
+            dosya_gelismis_tur()
+        except Exception as exc:  # noqa: BLE001  an extra must never take the engine down
+            print(f"[!] Gelismis dosya kontrolu basarisiz: {type(exc).__name__}: {exc}")
+        time.sleep(GELISMIS_ARALIK_SN)
 
 
 @socketio.on("dosya_izleme_iste")
@@ -1599,6 +1644,7 @@ if __name__ == "__main__":
     threading.Thread(target=canli_gorev_yoneticisi, daemon=True).start()
     threading.Thread(target=tehdit_listesi_guncelleyici, daemon=True).start()
     threading.Thread(target=saglik_yayincisi, daemon=True).start()
+    threading.Thread(target=dosya_gelismis_dongusu, daemon=True).start()
     if uygulama_ayarlari.al(DOSYA_IZLEME_ANAHTARI, False):
         dosya_izleme_baslat()
     pro.baslat()

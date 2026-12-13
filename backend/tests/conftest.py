@@ -52,6 +52,9 @@ def sahte_pro(monkeypatch):
             def oto_sonlandir(self):
                 return kancalar.get("sonlandir", False)
 
+            def dosya_gelismis(self):
+                return kancalar.get("gelismis", False)
+
             def alarm_sonrasi(self, *args):
                 self.bildirilen.append(args)
 
