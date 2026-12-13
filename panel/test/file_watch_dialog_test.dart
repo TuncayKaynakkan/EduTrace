@@ -98,4 +98,47 @@ void main() {
     expect(socket.quarantined, isEmpty);
     expect(socket.fileWatchScanned, 0);
   });
+
+  testWidgets('The Pro section is a hint on the free edition and lists results on Pro', (tester) async {
+    final socket = await _open(tester);
+    socket.applyFileWatch({'acik': true, 'destekleniyor': true, 'gelismis': false});
+    await tester.pumpAndSettle();
+    expect(socket.fileWatchAdvanced, isFalse);
+    expect(find.textContaining('Pro'), findsOneWidget);
+    expect(find.text('Trojan:Test'), findsNothing);
+
+    socket.applyFileWatch({
+      'acik': true,
+      'destekleniyor': true,
+      'gelismis': true,
+      'defender': [
+        {'tehdit': 'Trojan:Test', 'yol': 'C:\\x\\a.exe', 'siddet': 'Severe', 'islem_yapildi': true, 'zaman': 'z'},
+      ],
+      'surecler': [
+        {'ad': 'a.exe', 'pid': 9, 'yol': 'C:\\x\\a.exe', 'neden': 'ayni_yol', 'uzak_adresler': ['203.0.113.9']},
+      ],
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('Trojan:Test'), findsOneWidget);
+    expect(find.textContaining('203.0.113.9'), findsOneWidget);
+    expect(socket.defenderDetections, hasLength(1));
+    expect(socket.processMatches, hasLength(1));
+  });
+
+  testWidgets('Malformed Pro data does not throw', (tester) async {
+    final socket = await _open(tester);
+    socket.applyFileWatch({
+      'acik': true,
+      'gelismis': true,
+      'defender': 'x',
+      'surecler': [
+        {'ad': 'a.exe', 'uzak_adresler': 'not a list'},
+      ],
+    });
+    await tester.pumpAndSettle();
+
+    expect(socket.defenderDetections, isEmpty);
+    expect(find.byType(Switch), findsOneWidget);
+  });
 }

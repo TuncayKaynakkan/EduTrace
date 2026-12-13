@@ -683,6 +683,15 @@ class SocketService extends ChangeNotifier {
   /// Files the user moved to quarantine: `kimlik`, `ad`, `yol`, `sha256`, `tespit`, `zaman`.
   List<Map<String, dynamic>> get quarantined => _maps(_fileWatch['karantina']);
 
+  /// Whether the Pro extras (Defender results, process matching) are active.
+  bool get fileWatchAdvanced => _fileWatch['gelismis'] == true;
+
+  /// Windows Defender detections read from the event log: `tehdit`, `yol`, `siddet`, `islem_yapildi`, `zaman`.
+  List<Map<String, dynamic>> get defenderDetections => _maps(_fileWatch['defender']);
+
+  /// Running programs that are a flagged file: `ad`, `pid`, `yol`, `neden`, `uzak_adresler`.
+  List<Map<String, dynamic>> get processMatches => _maps(_fileWatch['surecler']);
+
   /// Stores a `dosya_izleme` message from the engine. Also used by tests.
   void applyFileWatch(Map<dynamic, dynamic> data) {
     _fileWatch = Map<String, dynamic>.from(data);

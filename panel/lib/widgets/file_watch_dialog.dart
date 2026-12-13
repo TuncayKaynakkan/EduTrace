@@ -235,6 +235,80 @@ class _Active extends StatelessWidget {
                   },
                 ),
         ),
+        const Divider(height: 20),
+        Text(
+          en ? 'Defender and running programs' : 'Defender ve çalışan programlar',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 4),
+        Expanded(
+          flex: 2,
+          child: !socket.fileWatchAdvanced
+              ? Center(
+                  child: Text(
+                    en
+                        ? 'Defender results and matching running programs are part of EduTrace Pro.'
+                        : 'Defender sonuçları ve çalışan programlarla eşleştirme EduTrace Pro ile gelir.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  ),
+                )
+              : _Advanced(socket: socket, en: en),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pro: what Defender already found, and running programs that are a flagged file.
+class _Advanced extends StatelessWidget {
+  const _Advanced({required this.socket, required this.en});
+
+  final SocketService socket;
+  final bool en;
+
+  @override
+  Widget build(BuildContext context) {
+    const small = TextStyle(fontSize: 11, color: AppColors.textSecondary);
+    final detections = socket.defenderDetections;
+    final matches = socket.processMatches;
+    if (detections.isEmpty && matches.isEmpty) {
+      return Center(
+        child: Text(
+          en ? 'Nothing found.' : 'Bir şey bulunmadı.',
+          style: const TextStyle(color: AppColors.textSecondary),
+        ),
+      );
+    }
+    return ListView(
+      children: [
+        for (final m in matches)
+          ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.lan_outlined, color: AppColors.danger),
+            title: Text(
+              en
+                  ? '${m['ad']} is running and talking to the internet'
+                  : '${m['ad']} çalışıyor ve internetle konuşuyor',
+            ),
+            subtitle: Text(
+              '${(m['uzak_adresler'] is List ? (m['uzak_adresler'] as List).join(', ') : '')}\n${m['yol'] ?? ''}',
+              style: small,
+            ),
+            isThreeLine: true,
+          ),
+        for (final d in detections)
+          ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.shield_outlined, color: AppColors.warning),
+            title: Text(d['tehdit']?.toString() ?? ''),
+            subtitle: Text(
+              '${d['yol'] ?? ''}${d['islem_yapildi'] == true ? (en ? ' · Defender acted' : ' · Defender işlem yaptı') : ''}',
+              style: small,
+            ),
+          ),
       ],
     );
   }

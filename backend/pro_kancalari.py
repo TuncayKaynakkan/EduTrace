@@ -39,6 +39,10 @@ class ProKancalari:
         """Terminate the process behind an attack without asking."""
         return False
 
+    def dosya_gelismis(self) -> bool:
+        """Defender detections and process matching next to the file watcher."""
+        return False
+
     def alarm_sonrasi(self, ip: str, saldiri_turu: str, islem: str, aciklama: str) -> None:
         """Called after an alert was acted on (Pro sends notifications here)."""
 

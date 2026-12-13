@@ -160,3 +160,57 @@ def test_yetkisiz_istemci_karantinaya_alamaz(karantina_ortami):
     if c.is_connected():
         c.emit("dosya_karantina_al", {"yol": str(f), "sha256": h})
     assert f.exists()
+
+
+# --- Pro extras: Defender results and process matching ------------------------------------
+
+@pytest.fixture
+def gelismis_ortami(monkeypatch):
+    import defender_sonuclari as ds
+    import surec_eslestirme as se
+
+    olaylar = []
+    monkeypatch.setattr(et.socketio, "emit", lambda olay, veri=None, **_k: olaylar.append(olay))
+    monkeypatch.setattr(et, "surec_eslesmeleri", [])
+    et.defender_tespitleri.clear()
+    cagrilar = {"defender": 0}
+
+    def defender():
+        cagrilar["defender"] += 1
+        return [ds.DefenderTespiti(5, "2026-12-13T10:00:00Z", "Trojan:Test", "C:\\x\\a.exe", "Severe", "", False)]
+
+    monkeypatch.setattr(et, "defender_son_tespitler", defender)
+    eslesme = se.SurecEslesmesi(9, "a.exe", "C:\\x\\a.exe", "ab" * 32, "ayni_yol", ("203.0.113.9",))
+    monkeypatch.setattr(et.surec_eslestirici, "tara", lambda yollar, hashler: [eslesme])
+    et.dosya_izleyici._calisiyor.set()
+    yield olaylar, cagrilar
+    et.dosya_izleyici._calisiyor.clear()
+    et.defender_tespitleri.clear()
+
+
+def test_ucretsiz_surumde_gelismis_kontroller_calismaz(gelismis_ortami):
+    olaylar, cagrilar = gelismis_ortami
+    assert et.dosya_gelismis_tur() is False
+    assert cagrilar["defender"] == 0 and olaylar == []
+    d = et.dosya_izleme_durumu()
+    assert d["gelismis"] is False and d["defender"] == [] and d["surecler"] == []
+
+
+def test_pro_surumde_defender_ve_surec_eslesmesi_gelir(sahte_pro, gelismis_ortami):
+    sahte_pro(gelismis=True)
+    olaylar, cagrilar = gelismis_ortami
+    assert et.dosya_gelismis_tur() is True
+    d = et.dosya_izleme_durumu()
+    assert d["gelismis"] is True
+    assert d["defender"][0]["tehdit"] == "Trojan:Test"
+    assert d["surecler"][0]["pid"] == 9 and d["surecler"][0]["uzak_adresler"] == ["203.0.113.9"]
+    assert olaylar == ["dosya_izleme"]
+    # Nothing new on the second pass: no repeated event
+    assert et.dosya_gelismis_tur() is False and olaylar == ["dosya_izleme"]
+
+
+def test_izleme_kapaliyken_pro_bile_calismaz(sahte_pro, gelismis_ortami):
+    sahte_pro(gelismis=True)
+    et.dosya_izleyici._calisiyor.clear()
+    olaylar, cagrilar = gelismis_ortami
+    assert et.dosya_gelismis_tur() is False and cagrilar["defender"] == 0
