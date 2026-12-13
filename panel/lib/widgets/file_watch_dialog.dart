@@ -86,26 +86,32 @@ class _Intro extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          en ? 'Off until you turn it on' : 'Siz açana kadar kapalı',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 10),
-        for (final point in points)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 3, right: 8),
-                  child: Icon(Icons.check_circle_outline, size: 14, color: AppColors.accent),
+        // Scrolls on a small window instead of overflowing; the button below stays in view
+        Expanded(
+          child: ListView(
+            children: [
+              Text(
+                en ? 'Off until you turn it on' : 'Siz açana kadar kapalı',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              for (final point in points)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 3, right: 8),
+                        child: Icon(Icons.check_circle_outline, size: 14, color: AppColors.accent),
+                      ),
+                      Expanded(child: Text(point, style: small)),
+                    ],
+                  ),
                 ),
-                Expanded(child: Text(point, style: small)),
-              ],
-            ),
+            ],
           ),
-        const Spacer(),
+        ),
         if (!socket.fileWatchSupported)
           Text(
             en ? 'Only available on Windows.' : 'Yalnızca Windows\'ta kullanılabilir.',

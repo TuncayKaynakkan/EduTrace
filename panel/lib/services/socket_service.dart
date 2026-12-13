@@ -669,10 +669,13 @@ class SocketService extends ChangeNotifier {
   bool get fileWatchSupported => _fileWatch['destekleniyor'] != false;
 
   /// Files the watcher has looked at since it started.
-  int get fileWatchScanned => (_fileWatch['taranan'] as num?)?.toInt() ?? 0;
+  int get fileWatchScanned => _count(_fileWatch['taranan']);
 
   /// Known-bad hashes the watcher compares against.
-  int get fileWatchHashes => (_fileWatch['hash_sayisi'] as num?)?.toInt() ?? 0;
+  int get fileWatchHashes => _count(_fileWatch['hash_sayisi']);
+
+  /// A count from the engine; anything that is not a number counts as 0 instead of throwing.
+  static int _count(Object? raw) => raw is num ? raw.toInt() : 0;
 
   /// Files whose hash is on the known-bad list: `ad`, `yol`, `sha256`, `tespit`, `kaynak`, `zaman`.
   List<Map<String, dynamic>> get fileAlerts => _maps(_fileWatch['uyarilar']);
