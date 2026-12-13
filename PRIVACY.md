@@ -1,6 +1,6 @@
 # EduTrace Gizlilik ve Aydınlatma Metni
 
-Son güncelleme: 6 Aralık 2026 · Sürüm 1.4.0 · [English summary below](#english-summary)
+Son güncelleme: 13 Aralık 2026 · Sürüm 1.5.0 · [English summary below](#english-summary)
 
 Bu metin, EduTrace'in hangi verileri işlediğini, nerede sakladığını ve hangi durumlarda bilgisayarınızdan dışarı gönderdiğini anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında IP adresleri ve e-posta adresleri kişisel veri sayılabilir.
 
@@ -18,10 +18,17 @@ Bu metin, EduTrace'in hangi verileri işlediğini, nerede sakladığını ve han
 | EduTrace'in engellediği IP'ler | `%PROGRAMDATA%\EduTrace\engellenenler.json` | Engel kaldırılana kadar |
 | Beyaz liste (güvendiğiniz IP ve ağlar) ve Windows bildirimi ayarı | `%PROGRAMDATA%\EduTrace\ayarlar.json` | Siz kaldırana kadar |
 | Motor günlüğü (IP adresleri içerebilir) | `%PROGRAMDATA%\EduTrace\engine.log` | Siz silene kadar |
+| Dosya izleme ayarı (varsayılan kapalı) ve karantinaya aldığınız dosyaların kopyaları ile kayıt listesi | `%PROGRAMDATA%\EduTrace\ayarlar.json`, `%PROGRAMDATA%\EduTrace\karantina\` | Siz geri alana veya silene kadar |
 | Gemini API anahtarı, Telegram token'ı, SMTP şifresi | `%PROGRAMDATA%\EduTrace\gizli.json`, `pro_ayarlar.json` | Siz silene kadar |
 | Lisans bilgisi: anahtar, müşteri adı, e-posta | `%APPDATA%\EduTrace\license.json` | Lisansı kaldırana kadar |
 
 Gizli anahtarlar Windows DPAPI ile şifrelenir; bu dosyalar başka bir kullanıcıda veya bilgisayarda çözülemez. `%PROGRAMDATA%\EduTrace` klasörüne yalnızca yöneticiler yazabilir. Gizli dosyaları yalnızca Administrators ve SYSTEM okuyabilir.
+
+## Dosya izleme (isteğe bağlı, varsayılan kapalı)
+
+Dosya izlemeyi siz açarsanız EduTrace, bilgisayarınıza dışarıdan gelen çalıştırılabilir, belge ve arşiv dosyalarının (indirme, USB, kopyalama) SHA-256 özetini bilgisayarınızda hesaplar ve `intel\zararli_sha256.txt` listesindeki bilinen kötü amaçlı özetlerle karşılaştırır. Dosyanın içeriği, adı veya özeti hiçbir yere gönderilmez; bu özellik internete bağlanmaz. Eşleşme olursa yalnızca sizi uyarır. Dosyayı karantinaya almak sizin onayınıza bağlıdır; karantina dosyayı silmez, `%PROGRAMDATA%\EduTrace\karantina` klasörüne taşır ve panelden geri alabilirsiniz.
+
+Windows Defender'ın daha önce bulduğu tehditler, Windows olay günlüğünden yalnızca okunur ve panelde gösterilir; EduTrace Defender'ı çalıştırmaz veya ayarlarına dokunmaz. Çalışan programlar ile uyarı verilen dosyalar yerel olarak eşleştirilir; hiçbir program sonlandırılmaz veya engellenmez.
 
 ## Dışarı giden veriler
 
@@ -61,6 +68,7 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
 ## English summary
 
 - EduTrace analyses your network traffic **on your computer**. Packets, traffic records and alert history are never sent to the developer. There is no telemetry, analytics or advertising.
+- File watch is optional and off by default. When you turn it on, files arriving from outside (downloads, USB, copies) are hashed on your computer and compared with a local hash list; nothing is uploaded and a match only raises an alert. Quarantine moves a file only after you confirm and can be undone.
 - Stored locally: alert history (30 days), blocked IPs, your whitelist and notification setting, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
 - Leaves your computer only when:
   1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours, together with a small text-only file of attack descriptions from this repository's `data/` folder on GitHub. Your connections are never sent.
