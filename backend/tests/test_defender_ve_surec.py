@@ -30,6 +30,17 @@ def test_defender_olayi_ayristirilir():
     assert r[0].zaman.startswith("2026-12-13")
 
 
+def test_ayni_saniyedeki_tekrar_kayitlar_teke_iner():
+    xml = _olay(kayit=12) + _olay(kayit=11) + _olay(kimlik=1117, kayit=10)
+    r = ds.son_tespitler(lambda k: xml, windows_mu=True)
+    assert len(r) == 1 and r[0].kayit_no == 12 and r[0].islem_yapildi is True
+
+
+def test_farkli_tehdit_veya_yol_ayri_kalir():
+    xml = _olay(kayit=3) + _olay(kayit=2, tehdit="Trojan:Win32/X") + _olay(kayit=1, yol="file:_C:\\baska.exe")
+    assert [x.kayit_no for x in ds.son_tespitler(lambda k: xml, windows_mu=True)] == [3, 2, 1]
+
+
 def test_ilgisiz_olay_ve_bozuk_xml_bos_doner():
     assert ds.ayristir(_olay(kimlik=1000)) == []
     assert ds.ayristir(_olay(tehdit="")) == []
