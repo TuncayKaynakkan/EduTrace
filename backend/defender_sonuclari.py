@@ -14,7 +14,7 @@ from __future__ import annotations
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any, Callable
 
 KAYIT_ADI = "Microsoft-Windows-Windows Defender/Operational"
@@ -89,6 +89,21 @@ def ayristir(xml_metin: str) -> list[DefenderTespiti]:
     return sonuc
 
 
+def tekille(tespitler: list[DefenderTespiti]) -> list[DefenderTespiti]:
+    """Defender logs one detection as several events within the same second (a detection event
+    plus an action event, or the same one repeated). Keep one row per second, threat and path,
+    in the order given, and mark it acted-on if any of its events was an action."""
+    sirali: dict[tuple[str, str, str], DefenderTespiti] = {}
+    for t in tespitler:
+        anahtar = (t.zaman[:19], t.tehdit, t.yol)
+        onceki = sirali.get(anahtar)
+        if onceki is None:
+            sirali[anahtar] = t
+        elif t.islem_yapildi and not onceki.islem_yapildi:
+            sirali[anahtar] = replace(onceki, islem_yapildi=True)
+    return list(sirali.values())
+
+
 def _wevtutil(komut: list[str]) -> str:
     sonuc = subprocess.run(
         komut, capture_output=True, timeout=ZAMAN_ASIMI_SN, check=False, shell=False,
@@ -108,6 +123,6 @@ def son_tespitler(
     sorgu = "*[System[(" + " or ".join(f"EventID={k}" for k in OLAY_KIMLIKLERI) + ")]]"
     komut = ["wevtutil", "qe", KAYIT_ADI, f"/q:{sorgu}", f"/c:{MAKS_OLAY}", "/rd:true", "/f:xml"]
     try:
-        return ayristir(calistir(komut))
+        return tekille(ayristir(calistir(komut)))
     except (OSError, subprocess.SubprocessError):
         return []
