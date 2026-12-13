@@ -119,6 +119,14 @@ class BildirimGonderici:
             mesaj = f"{ip} adresinden {saldiri_turu}"
         return self._goster(baslik, mesaj)
 
+    def dosya(self, ad: str, tespit: str, dil: str = "tr") -> bool:
+        """Notify about a known-bad file; the same file name notifies once per 5 minutes."""
+        if not self._windows or not self.acik or not self._izin_ver("dosya:" + ad.lower()):
+            return False
+        if dil == "en":
+            return self._goster("EduTrace: suspicious file", f"{ad}: {tespit}")
+        return self._goster("EduTrace: şüpheli dosya", f"{ad}: {tespit}")
+
     def deneme(self, dil: str = "tr") -> bool:
         """Test toast for the settings screen; ignores the switch and the rate limit."""
         if not self._windows:
