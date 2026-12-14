@@ -302,6 +302,22 @@
         "https://securityaffairs.com/205069/hacking/iis2bleed-how-an-http-2-crash-in-windows-became-remote-code-execution-on-iis/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133164",
+      "tarih_eklendi": "2026-12-14",
+      "urun": "WatchGuard Fireware OS (Firebox güvenlik duvarları); 2025.1 - 2026.5 öncesi, 12.0 - 12.12.5 öncesi, 12.0 - 12.5.23 öncesi",
+      "ozet": "IKE servisindeki (iked) bellek taşması, kimlik doğrulaması olmadan ağdan gönderilen özel hazırlanmış bir IKEv2 mesajıyla bellek okumaya ve olası kod çalıştırmaya yol açabiliyor (CVSS 4.0: 9.3). Henüz doğrulanmış bir sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "IKEv2 VPN servisi (iked); port kaynakta belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Fireware OS'u 2026.5, 12.12.5 veya 12.5.23 sürümüne güncelleyin; yama gelene dek IKEv2 VPN'i internete gereksiz açmayın.",
+      "kaynaklar": [
+        "https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1244",
+        "https://securityonline.info/cve-watchtower/cve-2026-133164/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
