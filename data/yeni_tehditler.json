@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-13",
+  "guncelleme": "2026-12-14",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -284,6 +284,22 @@
         "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
         "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
         "https://www.sophos.com/en-us/vulnerability-advisories/cve-2026-140097"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-145705",
+      "tarih_eklendi": "2026-12-14",
+      "urun": "Windows http.sys / IIS (Windows 10, 11, Server 2019, 2022, 2025) - \"IIS2Bleed\"",
+      "ozet": "HTTP/2 ve HTTP/3 çok aralıklı (multipart range) istek işleme hatası bellek sızıntısına yol açıyor; araştırmacılara göre belirli koşullarda (açık machineKey, HTTP/2-3 etkin) kimliksiz uzaktan kod çalıştırmaya zincirlenebiliyor. Microsoft puanı 7.5, araştırmacı puanı 9.8; kamuya açık PoC var, sahada sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "HTTP/2 ve HTTP/3 (IIS/http.sys); port kaynaklarda belirtilmiyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Aralık 2026 Windows güncellemesini (8 Aralık) kurun; yama mümkün değilse http.sys'te HTTP/2 ve HTTP/3'ü kapatın; açık machineKey kullanan sitelerde anahtarı yamadan sonra yenileyin; IIS'i internete gereksiz açmayın.",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce",
+        "https://securityaffairs.com/205069/hacking/iis2bleed-how-an-http-2-crash-in-windows-became-remote-code-execution-on-iis/"
       ],
       "dogrulama": "dogrulandi"
     }
