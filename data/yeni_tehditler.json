@@ -334,6 +334,22 @@
         "https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-141110",
+      "tarih_eklendi": "2026-12-15",
+      "urun": "Citrix NetScaler SVM (yönetim arayüzü); NetScaler ADC/Gateway 14.1 (14.1-73.64 öncesi) ve 13.1 (13.1-64.43 öncesi)",
+      "ozet": "SVM yönetim arayüzünde kimlik doğrulama atlatma; kimliksiz saldırgan kısıtlı kaynaklara erişebilir (CVSS v4 9.4, saldırı yönetim ağından). Defused Cyber, açığın yapay zeka destekli bir aktörce sömürüldüğünü bildirdi; Citrix bülteni sömürüden söz etmiyor (tek kaynaklı rapor).",
+      "agdan_gorunen_iz": "NetScaler SVM yönetim arayüzü (HTTP/HTTPS, port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Citrix'in 10 Aralık bülteni CTX697390'daki sürümlere güncelleyin; SVM yönetim IP'sine güvenilmeyen ağlardan erişimi kapatın.",
+      "kaynaklar": [
+        "https://support.citrix.com/external/article/CTX697390",
+        "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
