@@ -416,6 +416,23 @@
         "https://radar.offseq.com/threat/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution-vulnerability-in-e28569e81da21c2b"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-126124",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Ivanti ITSM (şirket içi kurulum)",
+      "ozet": "Ivanti ITSM'de kimlik doğrulamasız güvensiz serileştirme açığıyla uzaktan kod çalıştırma (CVSS 10.0). Ivanti 8 Aralık'ta düzeltmeyi yayımladı; Previdian honeypot'ta kötü amaçlı HTTP POST denemesi gördü ancak hangi açığın hedeflendiği belli değil, yaygın kampanya kanıtı yok.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: ITSM web uygulamasına JSON gövdeli şüpheli POST istekleri; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "ITSM 2026.3.1.3 veya şirket içi sürümler için Kasım 2026 güvenlik güncellemesini kurun; ITSM'yi internete açmayın; ITSM süreçlerinden beklenmedik cmd/powershell çalışmasına ve dışarı giden HTTP isteklerine bakın.",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw",
+        "https://securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light",
+        "https://securityaffairs.com/205120/hacking/attackers-target-critical-ivanti-itsm-vulnerability-after-disclosure.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -434,22 +451,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
-    },
-    {
-      "id": "CVE-2026-126124",
-      "tarih_eklendi": "2026-12-12",
-      "urun": "Ivanti ITSM (şirket içi kurulum)",
-      "ozet": "Kimlik doğrulamasız serileştirme (deserialization) açığıyla uzaktan kod çalıştırma (CVSS 10.0 bildirildi); açıklamadan bir gün sonra tarama/deneme görüldüğü, Ivanti'nin sömürülen müşteri bilmediği belirtiliyor.",
-      "agdan_gorunen_iz": null,
-      "siddet": "KRITIK",
-      "aktif_somuru": false,
-      "sifirinci_gun": false,
-      "onlem": "Şirket içi ITSM'yi Ivanti bültenindeki düzeltmeyle güncelleyin; arayüzü internete açmayın.",
-      "kaynaklar": [
-        "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261211/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Yalnızca bir derleme bülteninde; Ivanti/NVD/CISA ile doğrulanamadı."
     },
     {
       "id": "CVE-2026-149136",
