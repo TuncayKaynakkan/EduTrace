@@ -366,6 +366,56 @@
         "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-123903",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Broadcom VMware vCenter Server (vmdir / SSO dizin servisi)",
+      "ozet": "vCenter dizin servisindeki (vmdir) kimlik doğrulama atlatma açığı; ağdan erişen kimliksiz saldırgan yönetici hesabı oluşturabilir. CISA 15 Aralık'ta KEV'e ekledi, halka açık PoC bildirildi.",
+      "agdan_gorunen_iz": "vCenter vmdir/SSO servisi (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Broadcom'un düzeltilmiş sürümlerine güncelleyin; vCenter yönetim ağını internete açmayın, yönetici hesap/grup değişikliklerini kontrol edin.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-142119",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "ONLYOFFICE Workspace Community Server (Linux/Mono, 12.8.0 ve öncesi; Docker imajı dahil)",
+      "ozet": "ONLYOFFICE Workspace giriş sayfasındaki ViewState doğrulama hatası kimliksiz uzaktan komut çalıştırmaya yol açıyor; CISA 15 Aralık'ta KEV'e ekledi, 12.9.0'da düzeltildi, halka açık PoC var.",
+      "agdan_gorunen_iz": "ONLYOFFICE Workspace web arayüzü, /Auth.aspx (HTTP/HTTPS)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "ONLYOFFICE Workspace 12.9.0 veya üstüne güncelleyin; portalı VPN/IP izin listesiyle sınırlayın, enableViewStateMac açın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-127507",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Oracle Database Server – XML DB bileşeni (19c 19.3-19.32, 21c 21.3-21.24, 23.4.0-23.26.3)",
+      "ozet": "Oracle'ın Aralık 2026 güvenlik yamasında düzelttiği, XML DB üzerinden kimliksiz uzaktan sömürülebilen kritik açık (CVSS 9.8). Sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "Oracle Net dinleyicisi (TCP 1521 varsayılan) ve XML DB HTTP/HTTPS arayüzü; port Oracle sayfasında belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Aralık 2026 Oracle yamasını (19.33+, 23.26.4+) uygulayın; dinleyici erişimini kısıtlayın, XDB HTTP kullanılmıyorsa kapatın; veritabanını internete açmayın.",
+      "kaynaklar": [
+        "https://www.oracle.com/security-alerts/cspudec2026.html",
+        "https://radar.offseq.com/threat/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution-vulnerability-in-e28569e81da21c2b"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -416,39 +466,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
-    },
-    {
-      "id": "CVE-2026-123903",
-      "tarih_eklendi": "2026-12-16",
-      "urun": "Broadcom VMware vCenter Server (vmdir / SSO dizin servisi)",
-      "ozet": "Dizin servisindeki kimlik doğrulama atlatma açığı (CVSS 9.8 bildirildi); bir haber sitesi CISA'nın 15 Aralık'ta KEV'e eklediğini ve bir olayda SSO imzalama anahtarının çalındığını yazıyor. Çalışan sürümler: 9.1.2, 9.0.2.0300, 8.0 U3m.",
-      "agdan_gorunen_iz": "vCenter vmdir/SSO servisi (port belirtilmiyor)",
-      "siddet": "KRITIK",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Broadcom'un düzeltilmiş sürümlerine güncelleyin; vCenter yönetim ağını internete açmayın, yönetici hesap/grup değişikliklerini kontrol edin.",
-      "kaynaklar": [
-        "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "KEV eklemesi yalnızca tek haber sitesine dayanıyor; CISA/Broadcom sayfası veya ikinci kaynakla doğrulanamadı. Kurumsal ürün."
-    },
-    {
-      "id": "CVE-2026-142119",
-      "tarih_eklendi": "2026-12-16",
-      "urun": "ONLYOFFICE Workspace Community Server (Linux/Mono, 12.8.0 ve öncesi; Docker imajı dahil)",
-      "ozet": "Giriş sayfasındaki ViewState bütünlük doğrulama hatası, kimliksiz saldırganın uzaktan komut çalıştırmasına yol açıyor (CVSS 9.8). Kaynaklar arasında KEV/sahada sömürü konusunda çelişki var; halka açık PoC mevcut.",
-      "agdan_gorunen_iz": "ONLYOFFICE Workspace web arayüzü, /Auth.aspx (HTTP/HTTPS)",
-      "siddet": "KRITIK",
-      "aktif_somuru": false,
-      "sifirinci_gun": false,
-      "onlem": "ONLYOFFICE Workspace 12.9.0 veya üstüne güncelleyin; portalı VPN/IP izin listesiyle sınırlayın, enableViewStateMac açın.",
-      "kaynaklar": [
-        "https://securityonline.info/cve-watchtower/cve-2026-142119/",
-        "https://www.it-connect.tech/cve-2026-142119-exploited-to-break-into-linux-servers-running-onlyoffice-workspace/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Bir kaynak KEV (15 Aralık) diyor, diğeri KEV/sömürü yok diyor; CISA/NVD ile doğrulanamadı."
     }
   ]
 }
