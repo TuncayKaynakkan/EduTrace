@@ -633,6 +633,22 @@
         "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-151754",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Barracuda Email Security Gateway (9.4.0.033 öncesi)",
+      "ozet": "Barracuda E-posta Güvenlik Ağ Geçidi'nin web arayüzündeki kimlik doğrulamasız bir uç noktası üzerinden işletim sistemi komutu çalıştırılabiliyor; sınırlı sayıda cihazda aktif sömürüldüğü bildiriliyor. Yama yayımlandı; 9.1.x ve eski sürümler için yama yok, 9.4.0.033'e yükseltme gerekiyor.",
+      "agdan_gorunen_iz": "ESG web arayüzü (HTTPS) üzerindeki kimlik doğrulamasız posta günlüğü uç noktası; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "BNSF-40690 yamasını/9.4.0.033 sürümünü uygulayın; 9.1.x ve eskisini yükseltin; ESG web arayüzünü genel ağdan kapatın.",
+      "kaynaklar": [
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/",
+        "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -669,22 +685,6 @@
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
     },
     {
-      "id": "CVE-2026-151754",
-      "tarih_eklendi": "2026-12-18",
-      "urun": "Barracuda Email Security Gateway (9.4.0.033 öncesi)",
-      "ozet": "İşletim sistemi komut enjeksiyonu; posta günlüğü web uç noktasından kimlik doğrulamasız tetiklenebildiği bildiriliyor.",
-      "agdan_gorunen_iz": null,
-      "siddet": "KRITIK",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Barracuda'nın 9.4.0.033 sürümüne güncelleyin; yönetim/web uç noktalarını genel ağdan kapatın.",
-      "kaynaklar": [
-        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
-    },
-    {
       "id": "CVE-2026-133146",
       "tarih_eklendi": "2026-12-18",
       "urun": "Ping Identity PingAM 7.0.0-8.1.1",
@@ -715,6 +715,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
+    },
+    {
+      "id": "CVE-2026-152654",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "SonicWall SMA 1000 serisi (6210, 7210, 8200v; 12.4.3-03670 ve öncesi 12.4.*)",
+      "ozet": "Yönetim konsolu REST API'sinde kimlik doğrulama atlatma; SonicWall şüpheli sömürü girişimleri bildiriyor ancak müşteri sistemlerinde sömürü doğrulanmadı.",
+      "agdan_gorunen_iz": "Yönetim arayüzü REST API ve SSH; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "12.4.3-04052 ve üstüne güncelleyin; yönetim arayüzü erişimini kısıtlayın ve gelen SSH'yi engelleyin.",
+      "kaynaklar": [
+        "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Tek haber kaynağı; makalede CVE numarasında yazım düzeltmesi var ve SonicWall bildirim sayfasında bu numara doğrulanamadı."
     }
   ]
 }
