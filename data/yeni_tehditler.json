@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-17",
+  "guncelleme": "2026-12-18",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -584,6 +584,55 @@
         "https://intel.threadlinqs.com/threat/TL-2026-8571"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-120017",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "SAP NetWeaver AS ABAP / ABAP Platform",
+      "ozet": "SAP'nin ABAP sunucusunda dijital imza doğrulaması yeterince yapılmıyor; CISA aktif sömürü nedeniyle KEV listesine ekledi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "SAP'nin Kasım 2026 güvenlik notlarındaki yamaları uygulayın; ABAP sunucusunu internete açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/",
+        "https://www.action1.com/vulnerabilities/cve-2026-120017/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-86934",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Claris FileMaker Server",
+      "ozet": "FileMaker Server'da kullanıcı kontrollü anahtar üzerinden yetki denetimi atlatılabiliyor; CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "FileMaker Server'ı en son sürüme (26.0.3 veya üstü) güncelleyin; WebDirect'i gerekmiyorsa internete açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2025-4123",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Grafana",
+      "ozet": "Grafana'da XSS ve açık yönlendirme zinciri; CISA KEV'e eklendi, yani aktif sömürü var.",
+      "agdan_gorunen_iz": "HTTP/HTTPS Grafana web arayüzü (kurulum varsayılanı genelde TCP 3000)",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Grafana'yı yamalı sürüme güncelleyin; arayüzü internete doğrudan açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -618,6 +667,54 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
+    },
+    {
+      "id": "CVE-2026-151754",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Barracuda Email Security Gateway (9.4.0.033 öncesi)",
+      "ozet": "İşletim sistemi komut enjeksiyonu; posta günlüğü web uç noktasından kimlik doğrulamasız tetiklenebildiği bildiriliyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Barracuda'nın 9.4.0.033 sürümüne güncelleyin; yönetim/web uç noktalarını genel ağdan kapatın.",
+      "kaynaklar": [
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
+    },
+    {
+      "id": "CVE-2026-133146",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Ping Identity PingAM 7.0.0-8.1.1",
+      "ozet": "Self-service kayıt üzerinden çakışan kullanıcı adıyla yetki yükseltme; CISA KEV'e eklendiği bildiriliyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Self-service kaydı geçici kapatın; Ping Identity yamasını izleyip uygulayın.",
+      "kaynaklar": [
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
+    },
+    {
+      "id": "CVE-2026-154269",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Drupal core (JSON:API etkinse)",
+      "ozet": "JSON:API sorguları üzerinden kısıtlı veri sızıntısı; CISA KEV'e eklendiği bildiriliyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Drupal 10.6.24 / 11.4.15 / 11.5.1 / 12.0.1 veya üstüne güncelleyin.",
+      "kaynaklar": [
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
     }
   ]
 }
