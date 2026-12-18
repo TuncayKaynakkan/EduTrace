@@ -649,6 +649,55 @@
         "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133146",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Ping Identity PingAM 7.0.0-8.1.1",
+      "ozet": "PingAM'de self-service kayıt sırasında ayrılmış kimlikle çakışan kullanıcı adı alınarak geçici yetki yükseltilebiliyor; CISA KEV'e eklendi ve sahada sömürülüyor. Yamalı sürüm kaynaklarda henüz net verilmiyor.",
+      "agdan_gorunen_iz": "PingAM web arayüzü (HTTPS) üzerinde üst düzey realm'de açık self-service kayıt uç noktası; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Self-service kaydı geçici kapatın; Ping Identity yamasını izleyip uygulayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+        "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-154269",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Drupal core (JSON:API etkinse)",
+      "ozet": "Drupal çekirdeğindeki JSON:API modülünde yetki kontrolü eksikliği; kimliksiz saldırgan kısıtlı bilgilere erişebiliyor. Drupal ekibi sahada sömürüldüğünü belirtiyor ve CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "Drupal sitesinin HTTP/HTTPS üzerindeki JSON:API uç noktaları (/jsonapi); port belirtilmiyor",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Drupal 10.6.24 / 11.4.15 / 11.5.1 / 12.0.1 veya üstüne güncelleyin.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-152654",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "SonicWall SMA 1000 serisi (6210, 7210, 8200v; 12.4.3-03670 ve öncesi 12.4.*)",
+      "ozet": "SonicWall SMA 1000 yönetim konsolu REST API'sinde kimlik doğrulamasız erişime izin veren kritik açık (CVSS 9.8). SonicWall şüpheli sömürü bildiriyor ancak müşteri sistemlerinde doğrulanmış ihlal yok; düzeltme hotfix'i yayımlandı.",
+      "agdan_gorunen_iz": "Yönetim konsolu REST API (TCP 8443) ve SSH (TCP 22)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "12.4.3-04052 ve üstüne güncelleyin; TCP 8443 yönetim erişimini yalnızca güvenilir yönetici ağlarına açın, gelen SSH'yi (TCP 22) engelleyin.",
+      "kaynaklar": [
+        "https://cybersecuritynews.com/sonicwall-authentication-bypass-vulnerability-exploited/",
+        "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -683,54 +732,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
-    },
-    {
-      "id": "CVE-2026-133146",
-      "tarih_eklendi": "2026-12-18",
-      "urun": "Ping Identity PingAM 7.0.0-8.1.1",
-      "ozet": "Self-service kayıt üzerinden çakışan kullanıcı adıyla yetki yükseltme; CISA KEV'e eklendiği bildiriliyor.",
-      "agdan_gorunen_iz": null,
-      "siddet": "KRITIK",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Self-service kaydı geçici kapatın; Ping Identity yamasını izleyip uygulayın.",
-      "kaynaklar": [
-        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
-    },
-    {
-      "id": "CVE-2026-154269",
-      "tarih_eklendi": "2026-12-18",
-      "urun": "Drupal core (JSON:API etkinse)",
-      "ozet": "JSON:API sorguları üzerinden kısıtlı veri sızıntısı; CISA KEV'e eklendiği bildiriliyor.",
-      "agdan_gorunen_iz": null,
-      "siddet": "ORTA",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Drupal 10.6.24 / 11.4.15 / 11.5.1 / 12.0.1 veya üstüne güncelleyin.",
-      "kaynaklar": [
-        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "CISA sayfası açılamadı; yalnızca securityonline.info'ya dayanıyor, ikinci bağımsız kaynak bulunamadı."
-    },
-    {
-      "id": "CVE-2026-152654",
-      "tarih_eklendi": "2026-12-18",
-      "urun": "SonicWall SMA 1000 serisi (6210, 7210, 8200v; 12.4.3-03670 ve öncesi 12.4.*)",
-      "ozet": "Yönetim konsolu REST API'sinde kimlik doğrulama atlatma; SonicWall şüpheli sömürü girişimleri bildiriyor ancak müşteri sistemlerinde sömürü doğrulanmadı.",
-      "agdan_gorunen_iz": "Yönetim arayüzü REST API ve SSH; port belirtilmiyor",
-      "siddet": "KRITIK",
-      "aktif_somuru": false,
-      "sifirinci_gun": false,
-      "onlem": "12.4.3-04052 ve üstüne güncelleyin; yönetim arayüzü erişimini kısıtlayın ve gelen SSH'yi engelleyin.",
-      "kaynaklar": [
-        "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Tek haber kaynağı; makalede CVE numarasında yazım düzeltmesi var ve SonicWall bildirim sayfasında bu numara doğrulanamadı."
     }
   ]
 }
