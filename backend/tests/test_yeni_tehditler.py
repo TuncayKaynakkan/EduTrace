@@ -77,3 +77,27 @@ def test_gercek_veri_dosyasi_okunur_ve_orta_ustu_uyari_yok():
     kayitlar = yt.yukle(str(REPO_DOSYASI))
     tum = yt.uyarilar(kayitlar, range(1, 65536))
     assert all(a.severity in ("DUSUK", "ORTA") for a in tum)
+
+
+def test_gecersiz_port_numaralari_yok_sayilir():
+    assert yt.izden_portlar("TCP 0, UDP 65536, port 99999") == frozenset()
+    assert yt.izden_portlar("TCP 65535 ve UDP/161") == frozenset({65535, 161})
+
+
+def test_uyari_aciklamasi_ve_metinler_sinirlanir():
+    uzun = "a" * (yt.MAKS_METIN * 3)
+    k = yt.kayit_ayristir(_kayit(ozet=uzun, onlem=uzun))
+    assert len(k.ozet) == yt.MAKS_METIN
+    [uyari] = yt.uyarilar([k], [23])
+    assert len(uyari.description) <= yt.MAKS_METIN
+    assert uyari.packet_count == 0 and uyari.target_ports == [23]
+
+
+def test_kayit_sayisi_sinirlanir(tmp_path):
+    kayitlar = [_kayit(id=f"CVE-{i}") for i in range(yt.MAKS_KAYIT + 50)]
+    assert len(yt.yukle(_yaz(tmp_path, {"kayitlar": kayitlar}))) == yt.MAKS_KAYIT
+
+
+def test_metin_olmayan_alanlar_coker_degil_bos_olur():
+    k = yt.kayit_ayristir(_kayit(urun=5, ozet=None, onlem=["x"]))
+    assert (k.urun, k.ozet, k.onlem) == ("", "", "")
