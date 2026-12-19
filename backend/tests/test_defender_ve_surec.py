@@ -127,3 +127,25 @@ def test_hash_onbellegi_ayni_dosyayi_tekrar_hashlemez(tmp_path):
     exe.write_bytes(b"degisti!")
     e.tara([], ["aa" * 32])
     assert len(hashlenen) == 2
+
+
+def test_wevtutil_basarisiz_cikis_kodunda_bos_metin_doner(monkeypatch):
+    monkeypatch.setattr(
+        ds.subprocess, "run",
+        lambda *a, **k: subprocess.CompletedProcess(a[0], 1, stdout=b"<Event/>", stderr=b""),
+    )
+    assert ds._wevtutil(["wevtutil"]) == ""
+
+
+def test_wevtutil_ciktiyi_boyut_sinirina_keser_ve_shell_kullanmaz(monkeypatch):
+    gorulen = {}
+
+    def sahte(komut, **kw):
+        gorulen.update(kw)
+        return subprocess.CompletedProcess(komut, 0, stdout=b"a" * (ds.MAKS_CIKTI_BAYT + 10), stderr=b"")
+
+    monkeypatch.setattr(ds.subprocess, "run", sahte)
+    metin = ds._wevtutil(["wevtutil"])
+    assert len(metin) == ds.MAKS_CIKTI_BAYT
+    assert gorulen["shell"] is False
+    assert gorulen["timeout"] == ds.ZAMAN_ASIMI_SN

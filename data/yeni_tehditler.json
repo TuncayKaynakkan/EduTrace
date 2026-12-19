@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-14",
+  "guncelleme": "2026-12-19",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -302,6 +302,420 @@
         "https://securityaffairs.com/205069/hacking/iis2bleed-how-an-http-2-crash-in-windows-became-remote-code-execution-on-iis/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133164",
+      "tarih_eklendi": "2026-12-14",
+      "urun": "WatchGuard Fireware OS (Firebox güvenlik duvarları); 2025.1 - 2026.5 öncesi, 12.0 - 12.12.5 öncesi, 12.0 - 12.5.23 öncesi",
+      "ozet": "IKE servisindeki (iked) bellek taşması, kimlik doğrulaması olmadan ağdan gönderilen özel hazırlanmış bir IKEv2 mesajıyla bellek okumaya ve olası kod çalıştırmaya yol açabiliyor (CVSS 4.0: 9.3). Henüz doğrulanmış bir sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "IKEv2 VPN servisi (iked); port kaynakta belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Fireware OS'u 2026.5, 12.12.5 veya 12.5.23 sürümüne güncelleyin; yama gelene dek IKEv2 VPN'i internete gereksiz açmayın.",
+      "kaynaklar": [
+        "https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1244",
+        "https://securityonline.info/cve-watchtower/cve-2026-133164/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-120705",
+      "tarih_eklendi": "2026-12-15",
+      "urun": "OSGeo GeoServer 2.27.6 ve öncesi, 2.28.0-2.28.5, 3.0.0-3.0.1 (CVE-2026-129243/129244/129245/129242 ile zincir)",
+      "ozet": "Çerez imza anahtarının varsayılan değerde olması ve yetki atlatma, kimlik doğrulamasız saldırganın yönetici oturumu üretmesine ve zincirle uzaktan kod çalıştırmasına yol açıyor. CISA bu iki açığı sömürülen açıklar listesine (KEV) ekledi; internette 3000'den fazla açık örnek bildirildi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web yönetimi ve WFS servisi (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "2.27.7, 2.28.6 veya 3.0.2 sürümüne güncelleyin; GeoServer'ı internete açmayın, yönetim arayüzünü kısıtlayın; varsayılan imza anahtarını değiştirin.",
+      "kaynaklar": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/43452df",
+        "https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-141110",
+      "tarih_eklendi": "2026-12-15",
+      "urun": "Citrix NetScaler SVM (yönetim arayüzü); NetScaler ADC/Gateway 14.1 (14.1-73.64 öncesi) ve 13.1 (13.1-64.43 öncesi)",
+      "ozet": "SVM yönetim arayüzünde kimlik doğrulama atlatma; kimliksiz saldırgan kısıtlı kaynaklara erişebilir (CVSS v4 9.4, saldırı yönetim ağından). Defused Cyber, açığın yapay zeka destekli bir aktörce sömürüldüğünü bildirdi; Citrix bülteni sömürüden söz etmiyor (tek kaynaklı rapor).",
+      "agdan_gorunen_iz": "NetScaler SVM yönetim arayüzü (HTTP/HTTPS, port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Citrix'in 10 Aralık bülteni CTX697390'daki sürümlere güncelleyin; SVM yönetim IP'sine güvenilmeyen ağlardan erişimi kapatın.",
+      "kaynaklar": [
+        "https://support.citrix.com/external/article/CTX697390",
+        "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-129243",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "OSGeo GeoServer (gs-ows; 2.27.7, 2.28.6 ve 3.0.2 öncesi)",
+      "ozet": "OWS servis kurallarındaki yetkilendirme hatası, kimliksiz saldırganın korumalı OWS işlemlerini çağırmasına izin veriyor; GeoServer RCE zincirinin halkalarından biri olarak sömürülüyor (CVSS 8.8). CISA 27 Kasım'da KEV'e ekledi; hangi CVE'nin sahada gözlendiğine dair kaynaklarda tutarsızlık var.",
+      "agdan_gorunen_iz": "GeoServer HTTP/HTTPS (OWS/WFS uç noktaları, port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "GeoServer'ı 2.27.7 / 2.28.6 / 3.0.2 veya üstüne güncelleyin; GeoServer'ı doğrudan internete açmayın.",
+      "kaynaklar": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/43452df",
+        "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-123903",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Broadcom VMware vCenter Server (vmdir / SSO dizin servisi)",
+      "ozet": "vCenter dizin servisindeki (vmdir) kimlik doğrulama atlatma açığı; ağdan erişen kimliksiz saldırgan yönetici hesabı oluşturabilir. CISA 15 Aralık'ta KEV'e ekledi, halka açık PoC bildirildi.",
+      "agdan_gorunen_iz": "vCenter vmdir/SSO servisi (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Broadcom'un düzeltilmiş sürümlerine güncelleyin; vCenter yönetim ağını internete açmayın, yönetici hesap/grup değişikliklerini kontrol edin.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-142119",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "ONLYOFFICE Workspace Community Server (Linux/Mono, 12.8.0 ve öncesi; Docker imajı dahil)",
+      "ozet": "ONLYOFFICE Workspace giriş sayfasındaki ViewState doğrulama hatası kimliksiz uzaktan komut çalıştırmaya yol açıyor; CISA 15 Aralık'ta KEV'e ekledi, 12.9.0'da düzeltildi, halka açık PoC var.",
+      "agdan_gorunen_iz": "ONLYOFFICE Workspace web arayüzü, /Auth.aspx (HTTP/HTTPS)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "ONLYOFFICE Workspace 12.9.0 veya üstüne güncelleyin; portalı VPN/IP izin listesiyle sınırlayın, enableViewStateMac açın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-127507",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Oracle Database Server – XML DB bileşeni (19c 19.3-19.32, 21c 21.3-21.24, 23.4.0-23.26.3)",
+      "ozet": "Oracle'ın Aralık 2026 güvenlik yamasında düzelttiği, XML DB üzerinden kimliksiz uzaktan sömürülebilen kritik açık (CVSS 9.8). Sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "Oracle Net dinleyicisi (TCP 1521 varsayılan) ve XML DB HTTP/HTTPS arayüzü; port Oracle sayfasında belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Aralık 2026 Oracle yamasını (19.33+, 23.26.4+) uygulayın; dinleyici erişimini kısıtlayın, XDB HTTP kullanılmıyorsa kapatın; veritabanını internete açmayın.",
+      "kaynaklar": [
+        "https://www.oracle.com/security-alerts/cspudec2026.html",
+        "https://radar.offseq.com/threat/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution-vulnerability-in-e28569e81da21c2b"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-126124",
+      "tarih_eklendi": "2026-12-16",
+      "urun": "Ivanti ITSM (şirket içi kurulum)",
+      "ozet": "Ivanti ITSM'de kimlik doğrulamasız güvensiz serileştirme açığıyla uzaktan kod çalıştırma (CVSS 10.0). Ivanti 8 Aralık'ta düzeltmeyi yayımladı; Previdian honeypot'ta kötü amaçlı HTTP POST denemesi gördü ancak hangi açığın hedeflendiği belli değil, yaygın kampanya kanıtı yok.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: ITSM web uygulamasına JSON gövdeli şüpheli POST istekleri; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "ITSM 2026.3.1.3 veya şirket içi sürümler için Kasım 2026 güvenlik güncellemesini kurun; ITSM'yi internete açmayın; ITSM süreçlerinden beklenmedik cmd/powershell çalışmasına ve dışarı giden HTTP isteklerine bakın.",
+      "kaynaklar": [
+        "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw",
+        "https://securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light",
+        "https://securityaffairs.com/205120/hacking/attackers-target-critical-ivanti-itsm-vulnerability-after-disclosure.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-131524",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Cisco ASA / FTD",
+      "ozet": "Cisco güvenlik duvarı yazılımında yığın taşması; kimlik doğrulamasız uzaktan kod çalıştırmaya yol açtığı bildiriliyor. CISA 16 Aralık'ta bilinen sömürülen açıklar kataloğuna (KEV) ekledi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Cisco güvenlik bülteninden düzeltilmiş sürümü kontrol edip güncelleyin; yönetim ve VPN arayüzlerini internete açık bırakmayın. CISA federal kurumlar için son tarih 19.12.2026.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
+        "https://intel.threadlinqs.com/threat/TL-2026-8571"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Ayrıntılar (zafiyet türü) toplayıcı sitelerden; Cisco bülteni bu çalıştırmada okunamadı."
+    },
+    {
+      "id": "CVE-2026-142383",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Fortinet FortiWeb (8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.13, 7.2.12)",
+      "ozet": "FortiWeb yönetim arayüzünde yol karışıklığıyla kimlik doğrulama atlatma; saldırgan yönetici olarak istek çalıştırabiliyor. CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS yönetim arayüzü (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Fortinet'in yayımladığı düzeltilmiş sürüme güncelleyin; yönetim arayüzünü internete kapatın; beklenmedik yönetici hesaplarına bakın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
+        "https://stack.watch/vuln/CVE-2026-142383/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Düzeltme sürümü ve CVSS sayısı kaynakta yok; Fortinet PSIRT'e bakın."
+    },
+    {
+      "id": "CVE-2026-41225",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "F5 BIG-IP (iControl REST)",
+      "ozet": "iControl REST'te en az Manager yetkisine sahip kimliği doğrulanmış saldırgan komut çalıştıran yapılandırma nesneleri oluşturabiliyor. CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "HTTPS: iControl REST yönetim API'si",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "F5 danışmanı K000160916'daki düzeltilmiş sürüme güncelleyin; yönetim arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
+        "https://stack.watch/vuln/CVE-2026-41225/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Yetki gerektirdiği için doğrudan internetten sömürü zor; yönetim ağı kapalıysa risk düşer."
+    },
+    {
+      "id": "CVE-2026-58072",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Veeam Service Provider Console (9.2.1.33875 ve öncesi)",
+      "ozet": "Düşük yetkili saldırgan sunucuya rastgele dosya yazıp uzaktan kod çalıştırabiliyor. Ağustos'ta yamalandı, Aralık'ta sömürüldüğü bildirildi; CISA KEV'e ekledi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "9.3.0.35057 sürümüne güncelleyin; konsolu internete açmayın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-58073",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Veeam Service Provider Console (9.2.1.33875 ve öncesi)",
+      "ozet": "Kimlik doğrulamasız saldırgan yönetilen bir ajanı taklit edip kimlik bilgilerini ele geçirebiliyor. Aktif sömürü bildirildi; CISA KEV'e ekledi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "9.3.0.35057 sürümüne güncelleyin; olası sızan kimlik bilgilerini yenileyin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2022-0342",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Zyxel güvenlik duvarları",
+      "ozet": "Zyxel güvenlik duvarı CGI bileşeninde kimlik doğrulama atlatma; eski bir açık ama CISA 16 Aralık'ta aktif sömürü nedeniyle KEV'e ekledi (küçük işletme cihazları risk altında).",
+      "agdan_gorunen_iz": "HTTP/HTTPS yönetim arayüzü",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Cihaz yazılımını güncelleyin; yönetim arayüzünü WAN'dan kapatın; desteği bitmiş cihazı değiştirin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://intel.threadlinqs.com/threat/TL-2026-8571"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2024-38474",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Apache HTTP Server (mod_rewrite)",
+      "ozet": "mod_rewrite'ta kaçış hatası; saldırgan URL eşlemesini kötüye kullanabiliyor. CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (80/443) web sunucusu istekleri",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Apache'yi 2.4.60 veya üstüne güncelleyin; RewriteRule'larda ters referans kullanımını gözden geçirin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://intel.threadlinqs.com/threat/TL-2026-8571"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Düzeltme sürümü bilgisi yazarın genel bilgisine dayanıyor, bu çalıştırmada kaynaktan doğrulanamadı."
+    },
+    {
+      "id": "CVE-2023-45648",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Apache Tomcat",
+      "ozet": "Trailer başlığı ayrıştırma hatasıyla HTTP istek kaçırma (request smuggling). CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: Tomcat'e anormal Transfer-Encoding/trailer başlıklı istekler",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Tomcat'in güncel yamalı sürümüne geçin; Tomcat'in önünde ters vekil kullanıyorsanız onu da güncelleyin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://intel.threadlinqs.com/threat/TL-2026-8571"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2025-29927",
+      "tarih_eklendi": "2026-12-17",
+      "urun": "Next.js",
+      "ozet": "Ara katman (middleware) yetkilendirmesi atlatılabiliyor. CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: Next.js uygulamasına özel başlıklı istekler",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Next.js'i yamalı sürüme güncelleyin; yetkilendirmeyi yalnızca middleware'e bırakmayın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://intel.threadlinqs.com/threat/TL-2026-8571"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-120017",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "SAP NetWeaver AS ABAP / ABAP Platform",
+      "ozet": "SAP'nin ABAP sunucusunda dijital imza doğrulaması yeterince yapılmıyor; CISA aktif sömürü nedeniyle KEV listesine ekledi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "SAP'nin Kasım 2026 güvenlik notlarındaki yamaları uygulayın; ABAP sunucusunu internete açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/",
+        "https://www.action1.com/vulnerabilities/cve-2026-120017/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-86934",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Claris FileMaker Server",
+      "ozet": "FileMaker Server'da kullanıcı kontrollü anahtar üzerinden yetki denetimi atlatılabiliyor; CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "FileMaker Server'ı en son sürüme (26.0.3 veya üstü) güncelleyin; WebDirect'i gerekmiyorsa internete açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2025-4123",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Grafana",
+      "ozet": "Grafana'da XSS ve açık yönlendirme zinciri; CISA KEV'e eklendi, yani aktif sömürü var.",
+      "agdan_gorunen_iz": "HTTP/HTTPS Grafana web arayüzü (kurulum varsayılanı genelde TCP 3000)",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Grafana'yı yamalı sürüme güncelleyin; arayüzü internete doğrudan açmayın.",
+      "kaynaklar": [
+        "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://itnerd.blog/2026/12/17/the-cisa-adds-record-breaking-22-vulnerabilities-to-kev-catalog/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-151754",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Barracuda Email Security Gateway (9.4.0.033 öncesi)",
+      "ozet": "Barracuda E-posta Güvenlik Ağ Geçidi'nin web arayüzündeki kimlik doğrulamasız bir uç noktası üzerinden işletim sistemi komutu çalıştırılabiliyor; sınırlı sayıda cihazda aktif sömürüldüğü bildiriliyor. Yama yayımlandı; 9.1.x ve eski sürümler için yama yok, 9.4.0.033'e yükseltme gerekiyor.",
+      "agdan_gorunen_iz": "ESG web arayüzü (HTTPS) üzerindeki kimlik doğrulamasız posta günlüğü uç noktası; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "BNSF-40690 yamasını/9.4.0.033 sürümünü uygulayın; 9.1.x ve eskisini yükseltin; ESG web arayüzünü genel ağdan kapatın.",
+      "kaynaklar": [
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/",
+        "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133146",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Ping Identity PingAM 7.0.0-8.1.1",
+      "ozet": "PingAM'de self-service kayıt sırasında ayrılmış kimlikle çakışan kullanıcı adı alınarak geçici yetki yükseltilebiliyor; CISA KEV'e eklendi ve sahada sömürülüyor. Yamalı sürüm kaynaklarda henüz net verilmiyor.",
+      "agdan_gorunen_iz": "PingAM web arayüzü (HTTPS) üzerinde üst düzey realm'de açık self-service kayıt uç noktası; port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Self-service kaydı geçici kapatın; Ping Identity yamasını izleyip uygulayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+        "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-154269",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "Drupal core (JSON:API etkinse)",
+      "ozet": "Drupal çekirdeğindeki JSON:API modülünde yetki kontrolü eksikliği; kimliksiz saldırgan kısıtlı bilgilere erişebiliyor. Drupal ekibi sahada sömürüldüğünü belirtiyor ve CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": "Drupal sitesinin HTTP/HTTPS üzerindeki JSON:API uç noktaları (/jsonapi); port belirtilmiyor",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Drupal 10.6.24 / 11.4.15 / 11.5.1 / 12.0.1 veya üstüne güncelleyin.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+        "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-152654",
+      "tarih_eklendi": "2026-12-18",
+      "urun": "SonicWall SMA 1000 serisi (6210, 7210, 8200v; 12.4.3-03670 ve öncesi 12.4.*)",
+      "ozet": "SonicWall SMA 1000 yönetim konsolu REST API'sinde kimlik doğrulamasız erişime izin veren kritik açık (CVSS 9.8). SonicWall şüpheli sömürü bildiriyor ancak müşteri sistemlerinde doğrulanmış ihlal yok; düzeltme hotfix'i yayımlandı.",
+      "agdan_gorunen_iz": "Yönetim konsolu REST API (TCP 8443) ve SSH (TCP 22)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "12.4.3-04052 ve üstüne güncelleyin; TCP 8443 yönetim erişimini yalnızca güvenilir yönetici ağlarına açın, gelen SSH'yi (TCP 22) engelleyin.",
+      "kaynaklar": [
+        "https://cybersecuritynews.com/sonicwall-authentication-bypass-vulnerability-exploited/",
+        "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133323",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Mitel MiCollab (AWV bileşeni) 10.3 ve öncesi; MiVoice Business SVI R2.1.0.9 ve öncesi",
+      "ozet": "MiCollab'ın ses/web/görüntülü konferans bileşeninde kimlik doğrulamasız uzaktan komut çalıştırma açığı (CVSS 10.0); aynı gruptaki CVE-2026-133303 (9.0) de komut çalıştırmaya yol açıyor. CISA KEV'de, aktif sömürülüyor; kalıcı yama henüz yok, yalnızca Mitel'in sertleştirme betiği var.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (TCP 80/443) üzerinden MiCollab AWV web arayüzü",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": true,
+      "onlem": "Mitel sertleştirme betiğini uygulayın; MiCollab AWV'yi internetten erişilemez yapın (80/443 kısıtla); kalıcı yama çıkınca hemen kurun; olası ele geçirilmeye karşı log/adli inceleme yapın.",
+      "kaynaklar": [
+        "https://www.esecurityplanet.com/vulnerabilities/news-cisa-mitel-micollab-vulnerabilities/",
+        "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+        "https://www.scworld.com/brief/mitel-releases-hardening-scripts-to-address-critical-vulnerabilities",
+        "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -322,20 +736,52 @@
       "not": "Yalnızca oss-security raportör e-postasına dayanıyor; dağıtım/vendor veya ikinci bağımsız kaynakla doğrulanamadı."
     },
     {
-      "id": "CVE-2026-126124",
-      "tarih_eklendi": "2026-12-12",
-      "urun": "Ivanti ITSM (şirket içi kurulum)",
-      "ozet": "Kimlik doğrulamasız serileştirme (deserialization) açığıyla uzaktan kod çalıştırma (CVSS 10.0 bildirildi); açıklamadan bir gün sonra tarama/deneme görüldüğü, Ivanti'nin sömürülen müşteri bilmediği belirtiliyor.",
-      "agdan_gorunen_iz": null,
+      "id": "CVE-2026-149136",
+      "tarih_eklendi": "2026-12-15",
+      "urun": "Fortinet FortiManager / FortiAnalyzer (7.2.13, 7.4.12, 7.6.8, 8.0.1 öncesi dallar)",
+      "ozet": "OFTP servisinde kimlik doğrulama hatası; kimlik doğrulamasız saldırgan hazırlanmış isteklerle giriş yapabilir (CVSS 9.1). Sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "OFTP servisi (port belirtilmiyor)",
       "siddet": "KRITIK",
       "aktif_somuru": false,
       "sifirinci_gun": false,
-      "onlem": "Şirket içi ITSM'yi Ivanti bültenindeki düzeltmeyle güncelleyin; arayüzü internete açmayın.",
+      "onlem": "Fortinet'in belirttiği sürümlere güncelleyin; yönetim ve OFTP erişimini güvenilir IP'lerle sınırlayın.",
       "kaynaklar": [
-        "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261211/"
+        "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-149136"
       ],
       "dogrulama": "dogrulanmadi",
-      "not": "Yalnızca bir derleme bülteninde; Ivanti/NVD/CISA ile doğrulanamadı."
+      "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
+    },
+    {
+      "id": "CVE-2026-146888",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Mitel MiCollab / MiVoice (haber başlığına göre)",
+      "ozet": "Haber özetinde sekiz Mitel açığından biri olarak, aktif sömürülen kritik RCE (CVSS 9.0) diye geçiyor; CVE numarası Mitel/CISA kaynağıyla teyit edilemedi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Mitel bülteni ve CISA KEV'i izleyin; MiCollab'ı internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; ayrıntı sayfası/vendor teyidi alınamadı."
+    },
+    {
+      "id": "CVE-2026-150577",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Apache Traffic Server",
+      "ozet": "Haber özetinde 39 açığın yamalandığı, ikisinin CVSS 10.0 olduğu belirtiliyor; sömürü bildirilmemiş. CVE ayrıntısı Apache bülteninden teyit edilemedi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS ters vekil (port kaynakta yok)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Apache Traffic Server'ı güncel sürüme yükseltin; Apache güvenlik bültenini kontrol edin.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor."
     }
   ]
 }
