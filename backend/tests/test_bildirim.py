@@ -118,3 +118,35 @@ def test_powershell_komutu_kodlanmis_ve_pencere_acmaz(monkeypatch):
     assert komut[0] == "powershell.exe" and "-EncodedCommand" in komut
     assert base64.b64decode(komut[-1]).decode("utf-16-le") == "Write-Output 'merhaba'"
     assert alinan["kw"]["shell"] is False and alinan["kw"]["timeout"] == bildirim.ZAMAN_ASIMI_SN
+
+
+def test_dosya_bildirimi_tr_en_ve_ayni_ad_icin_bekleme(kurulum):
+    g, gosterilen, saat = kurulum
+    assert g.dosya("Kotu.EXE", "bilinen zararlı") is True
+    assert "şüpheli dosya" in gosterilen[-1]
+    # ayni dosya adi (buyuk/kucuk harf farksiz) bekleme suresince tekrar bildirilmez
+    saat.t += 1000
+    assert g.dosya("kotu.exe", "bilinen zararlı") is True
+    saat.t += 0.1
+    assert g.dosya("kotu.exe", "x") is False
+    saat.t += 1000
+    assert g.dosya("baska.exe", "known bad", dil="en") is True
+    assert "suspicious file" in gosterilen[-1]
+
+
+def test_dosya_bildirimi_kapaliyken_veya_windows_disinda_yok(tmp_path):
+    cagri = []
+    g = BildirimGonderici(GizliAyarlar(str(tmp_path / "a.json")), calistir=cagri.append, windows_mu=True)
+    g.ayarla(False)
+    assert g.dosya("x.exe", "y") is False
+    g2 = BildirimGonderici(GizliAyarlar(str(tmp_path / "b.json")), calistir=cagri.append, windows_mu=False)
+    assert g2.dosya("x.exe", "y") is False
+    assert cagri == []
+
+
+def test_ingilizce_saldiri_ve_deneme_metinleri(kurulum):
+    g, gosterilen, _ = kurulum
+    assert g.saldiri("198.51.100.7", "Port Scan", False, dil="en") is True
+    assert "attack detected" in gosterilen[-1] and "Port Scan from 198.51.100.7" in gosterilen[-1]
+    assert g.deneme(dil="en") is True
+    assert "Notifications are working." in gosterilen[-1]

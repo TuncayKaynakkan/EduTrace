@@ -101,3 +101,24 @@ def test_gecersiz_ip_metni_eslesmez(liste):
     liste.ekle("198.51.100.7")
     assert not liste.icerir("")
     assert not liste.icerir("bu bir ip degil")
+
+
+def test_cikar_listede_olmayan_girdi_icin_false_doner(liste):
+    liste.ekle("198.51.100.7")
+    assert liste.cikar("198.51.100.8") is False
+    assert liste.icerir("198.51.100.7")
+
+
+def test_cikar_girdiyi_kaldirir_ve_son_girdide_anahtari_siler(liste):
+    liste.ekle("198.51.100.7")
+    assert liste.cikar("198.51.100.7") is True
+    assert not liste.icerir("198.51.100.7")
+
+
+def test_cikar_ayristirilamayan_eski_girdiyi_yazildigi_gibi_kaldirir(liste):
+    from beyaz_liste import ANAHTAR
+
+    liste._ayarlar.guncelle({ANAHTAR: [{"girdi": "eski-bozuk", "zaman": 1.0, "not": ""}]})
+    liste._yukle()
+    assert liste.cikar("eski-bozuk") is True
+    assert liste.cikar("eski-bozuk") is False
