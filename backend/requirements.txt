@@ -1,7 +1,7 @@
 psutil>=7.2.2,<8
 scapy>=2.8.0,<3
 pandas>=3.1.2,<4
-scikit-learn>=1.9.1,<2
+scikit-learn>=1.10.0,<2
 requests>=2.34.2,<3
 google-genai>=3.9.0,<4
 aiohttp>=3.14.5,<4
