@@ -117,3 +117,76 @@ def test_bilinmeyen_kimlik_ve_eski_klasor_yoksa(k):
     os.rmdir(tmp / "alt")
     with pytest.raises(KarantinaHatasi, match="klasör"):
         kar.geri_al(kimlik)
+
+
+def test_karantina_dosyasi_kaybolduysa_geri_alma_reddeder(k):
+    kar, tmp = k
+    kimlik = kar.al(_dosya(tmp), HASH)["kimlik"]
+    (tmp / "karantina" / (kimlik + ".karantina")).unlink()
+    with pytest.raises(KarantinaHatasi, match="bulunamadı"):
+        kar.geri_al(kimlik)
+    assert len(kar.listele()) == 1  # the record stays so the user sees what happened
+
+
+def test_kopya_dogrulanamazsa_orijinal_yerinde_kalir_kopya_silinir(k, monkeypatch):
+    kar, tmp = k
+    yol = _dosya(tmp)
+    # Right after the copy, simulate a corrupted write: the copy's hash is wrong
+    gercek_kopya = __import__("shutil").copy2
+
+    def bozuk_kopya(kaynak, hedef, *a, **kw):
+        gercek_kopya(kaynak, hedef, *a, **kw)
+        Path(hedef).write_bytes(b"bozuk")
+
+    monkeypatch.setattr("karantina.shutil.copy2", bozuk_kopya)
+    with pytest.raises(KarantinaHatasi, match="Kopya doğrulanamadı"):
+        kar.al(yol, HASH)
+    monkeypatch.undo()
+    assert Path(yol).read_bytes() == ICERIK
+    assert list((tmp / "karantina").glob("*")) == []
+    assert kar.listele() == []
+
+
+def test_geri_alma_kopyasi_bozulursa_karantinada_kalir(k, monkeypatch):
+    kar, tmp = k
+    yol = _dosya(tmp)
+    kimlik = kar.al(yol, HASH)["kimlik"]
+    gercek_kopya = __import__("shutil").copy2
+
+    def bozuk_kopya(kaynak, hedef, *a, **kw):
+        gercek_kopya(kaynak, hedef, *a, **kw)
+        Path(hedef).write_bytes(b"bozuk")
+
+    monkeypatch.setattr("karantina.shutil.copy2", bozuk_kopya)
+    with pytest.raises(KarantinaHatasi, match="Kopya doğrulanamadı"):
+        kar.geri_al(kimlik)
+    monkeypatch.undo()
+    assert not os.path.exists(yol)  # the bad copy is removed
+    assert (tmp / "karantina" / (kimlik + ".karantina")).read_bytes() == ICERIK
+    assert len(kar.listele()) == 1
+
+
+def test_geri_alma_izin_hatasinda_kayit_ve_karantina_dosyasi_korunur(k, monkeypatch):
+    kar, tmp = k
+    yol = _dosya(tmp)
+    kimlik = kar.al(yol, HASH)["kimlik"]
+
+    def patla(*a, **kw):
+        raise PermissionError(13, "erisim reddedildi")
+
+    monkeypatch.setattr("karantina.shutil.copy2", patla)
+    with pytest.raises(KarantinaHatasi, match="Geri alınamadı"):
+        kar.geri_al(kimlik)
+    monkeypatch.undo()
+    assert (tmp / "karantina" / (kimlik + ".karantina")).exists()
+    assert len(kar.listele()) == 1
+
+
+def test_liste_en_yeniden_eskiye_ve_bozuk_kayit_atlanir(k, monkeypatch):
+    kar, tmp = k
+    zamanlar = iter([100.0, 200.0])
+    monkeypatch.setattr("karantina.time.time", lambda: next(zamanlar))
+    a = kar.al(_dosya(tmp, "a.exe"), HASH)["kimlik"]
+    b = kar.al(_dosya(tmp, "b.exe"), HASH)["kimlik"]
+    kar._kayitlar.guncelle({"bozuk": "metin"})
+    assert [r["kimlik"] for r in kar.listele()] == [b, a]

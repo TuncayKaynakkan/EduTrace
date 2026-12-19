@@ -49,3 +49,41 @@ def test_gizli_dosya_yaz_gecici_dosya_birakmaz(tmp_path):
     gizli_dosya_yaz(yol, "{}")
     assert open(yol, encoding="utf-8").read() == "{}"
     assert not os.path.exists(yol + ".tmp")
+
+
+def test_gizli_dosya_yaz_windows_icacls_ile_kilitler(tmp_path, monkeypatch):
+    import ayarlar
+
+    cagrilar = []
+
+    class Sonuc:
+        returncode = 0
+        stdout = stderr = b""
+
+    monkeypatch.setattr(ayarlar.sys, "platform", "win32")
+    monkeypatch.setattr(ayarlar.subprocess, "run", lambda komut, **kw: cagrilar.append((komut, kw)) or Sonuc())
+    yol = str(tmp_path / "w.json")
+    gizli_dosya_yaz(yol, "{}")
+    komut, kw = cagrilar[0]
+    assert komut[0] == "icacls" and "/inheritance:r" in komut
+    # yalniz Administrators ve SYSTEM; kabuk yok
+    assert "*S-1-5-32-544:F" in komut and "*S-1-5-18:F" in komut and kw["shell"] is False
+    assert open(yol, encoding="utf-8").read() == "{}"
+
+
+def test_gizli_dosya_yaz_icacls_basarisizsa_hata_verir_ve_dosya_birakmaz(tmp_path, monkeypatch):
+    import ayarlar
+    import pytest
+
+    class Sonuc:
+        returncode = 5
+        stdout = b"erisim reddedildi"
+        stderr = b""
+
+    monkeypatch.setattr(ayarlar.sys, "platform", "win32")
+    monkeypatch.setattr(ayarlar.subprocess, "run", lambda komut, **kw: Sonuc())
+    yol = str(tmp_path / "w.json")
+    with pytest.raises(OSError):
+        gizli_dosya_yaz(yol, "{}")
+    # izinleri kilitlenemeyen dosyaya gizli veri yazilmaz
+    assert not os.path.exists(yol) and not os.path.exists(yol + ".tmp")
