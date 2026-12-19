@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-18",
+  "guncelleme": "2026-12-19",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -698,6 +698,24 @@
         "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-133323",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Mitel MiCollab (AWV bileşeni) 10.3 ve öncesi; MiVoice Business SVI R2.1.0.9 ve öncesi",
+      "ozet": "MiCollab'ın ses/web/görüntülü konferans bileşeninde kimlik doğrulamasız uzaktan komut çalıştırma açığı (CVSS 10.0); aynı gruptaki CVE-2026-133303 (9.0) de komut çalıştırmaya yol açıyor. CISA KEV'de, aktif sömürülüyor; kalıcı yama henüz yok, yalnızca Mitel'in sertleştirme betiği var.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (TCP 80/443) üzerinden MiCollab AWV web arayüzü",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": true,
+      "onlem": "Mitel sertleştirme betiğini uygulayın; MiCollab AWV'yi internetten erişilemez yapın (80/443 kısıtla); kalıcı yama çıkınca hemen kurun; olası ele geçirilmeye karşı log/adli inceleme yapın.",
+      "kaynaklar": [
+        "https://www.esecurityplanet.com/vulnerabilities/news-cisa-mitel-micollab-vulnerabilities/",
+        "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+        "https://www.scworld.com/brief/mitel-releases-hardening-scripts-to-address-critical-vulnerabilities",
+        "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -732,6 +750,38 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
+    },
+    {
+      "id": "CVE-2026-146888",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Mitel MiCollab / MiVoice (haber başlığına göre)",
+      "ozet": "Haber özetinde sekiz Mitel açığından biri olarak, aktif sömürülen kritik RCE (CVSS 9.0) diye geçiyor; CVE numarası Mitel/CISA kaynağıyla teyit edilemedi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Mitel bülteni ve CISA KEV'i izleyin; MiCollab'ı internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; ayrıntı sayfası/vendor teyidi alınamadı."
+    },
+    {
+      "id": "CVE-2026-150577",
+      "tarih_eklendi": "2026-12-19",
+      "urun": "Apache Traffic Server",
+      "ozet": "Haber özetinde 39 açığın yamalandığı, ikisinin CVSS 10.0 olduğu belirtiliyor; sömürü bildirilmemiş. CVE ayrıntısı Apache bülteninden teyit edilemedi.",
+      "agdan_gorunen_iz": "HTTP/HTTPS ters vekil (port kaynakta yok)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Apache Traffic Server'ı güncel sürüme yükseltin; Apache güvenlik bültenini kontrol edin.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor."
     }
   ]
 }
