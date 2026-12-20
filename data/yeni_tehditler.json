@@ -799,6 +799,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor."
+    },
+    {
+      "id": "CVE-2026-98432",
+      "tarih_eklendi": "2026-12-20",
+      "urun": "Linux çekirdeği TCP bağlantı işleme (4.4 sonrası çekirdekler; Ubuntu/RHEL düzeltmeleri raporlanan tarihte beklemedeydi)",
+      "ozet": "Ağdan kimlik doğrulamasız tetiklenebildiği bildirilen kritik bellek hatası; araştırma sonucu olarak anlatılıyor, internette sömürü raporu yok. Resmî (NVD/dağıtıcı) bülten teyit edilmedi, kaynaklarda CVSS ve ayrıntılar tutarsız.",
+      "agdan_gorunen_iz": "TCP (genel sunucu bağlantıları; araştırma MPTCP dinleyicisi üzerinde gösterilmiş), port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Dağıtıcınızın güncel çekirdeğini kurup yeniden başlatın; gerekmiyorsa MPTCP'yi kapatın; internete açık Linux sunucularına öncelik verin.",
+      "kaynaklar": [
+        "https://fieldeffect.com/blog/researchers-achieve-root-access-through-linux-tcp-flaw"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca tek güvenilir haber/blog kaynağı; resmî bülten teyidi bekleniyor."
     }
   ]
 }
