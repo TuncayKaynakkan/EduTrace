@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-19",
+  "guncelleme": "2026-12-20",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -714,6 +714,23 @@
         "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
         "https://www.scworld.com/brief/mitel-releases-hardening-scripts-to-address-critical-vulnerabilities",
         "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-123910",
+      "tarih_eklendi": "2026-12-20",
+      "urun": "VMware ESX/ESXi I/O filter servisi (9.1.x, 9.0.x, 8.0; Cloud Foundation 5.x)",
+      "ozet": "ESX'in I/O filtre servisinde kimlik doğrulamasız, ağdan tetiklenebilen bellek taşması kod çalıştırmaya yol açabiliyor (aynı serviste CVE-2026-123911 de var). Sahada sömürü doğrulanmadı; Broadcom yama yayımladı, ESX 9.0 düzeltmeleri bazı kaynaklara göre beklemede.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Broadcom VMSA-2026-0011'deki düzeltilmiş ESXi sürümüne (ör. 8.0 için ESXi80U3m) güncelleyin; ESXi yönetim ve servis ağlarını internete ve kullanıcı ağına kapatın.",
+      "kaynaklar": [
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+        "https://securityonline.info/vmware-update-vmsa-2026-0011/",
+        "https://securityonline.info/cve-watchtower/cve-2026-123910/"
       ],
       "dogrulama": "dogrulandi"
     }
