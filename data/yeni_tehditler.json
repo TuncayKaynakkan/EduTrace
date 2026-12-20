@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-19",
+  "guncelleme": "2026-12-20",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -716,6 +716,23 @@
         "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-123910",
+      "tarih_eklendi": "2026-12-20",
+      "urun": "VMware ESX/ESXi I/O filter servisi (9.1.x, 9.0.x, 8.0; Cloud Foundation 5.x)",
+      "ozet": "ESX'in I/O filtre servisinde kimlik doğrulamasız, ağdan tetiklenebilen bellek taşması kod çalıştırmaya yol açabiliyor (aynı serviste CVE-2026-123911 de var). Sahada sömürü doğrulanmadı; Broadcom yama yayımladı, ESX 9.0 düzeltmeleri bazı kaynaklara göre beklemede.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Broadcom VMSA-2026-0011'deki düzeltilmiş ESXi sürümüne (ör. 8.0 için ESXi80U3m) güncelleyin; ESXi yönetim ve servis ağlarını internete ve kullanıcı ağına kapatın.",
+      "kaynaklar": [
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+        "https://securityonline.info/vmware-update-vmsa-2026-0011/",
+        "https://securityonline.info/cve-watchtower/cve-2026-123910/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -782,6 +799,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor."
+    },
+    {
+      "id": "CVE-2026-98432",
+      "tarih_eklendi": "2026-12-20",
+      "urun": "Linux çekirdeği TCP bağlantı işleme (4.4 sonrası çekirdekler; Ubuntu/RHEL düzeltmeleri raporlanan tarihte beklemedeydi)",
+      "ozet": "Ağdan kimlik doğrulamasız tetiklenebildiği bildirilen kritik bellek hatası; araştırma sonucu olarak anlatılıyor, internette sömürü raporu yok. Resmî (NVD/dağıtıcı) bülten teyit edilmedi, kaynaklarda CVSS ve ayrıntılar tutarsız.",
+      "agdan_gorunen_iz": "TCP (genel sunucu bağlantıları; araştırma MPTCP dinleyicisi üzerinde gösterilmiş), port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Dağıtıcınızın güncel çekirdeğini kurup yeniden başlatın; gerekmiyorsa MPTCP'yi kapatın; internete açık Linux sunucularına öncelik verin.",
+      "kaynaklar": [
+        "https://fieldeffect.com/blog/researchers-achieve-root-access-through-linux-tcp-flaw"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca tek güvenilir haber/blog kaynağı; resmî bülten teyidi bekleniyor."
     }
   ]
 }
