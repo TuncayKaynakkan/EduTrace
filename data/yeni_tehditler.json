@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-20",
+  "guncelleme": "2026-12-21",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -733,6 +733,57 @@
         "https://securityonline.info/cve-watchtower/cve-2026-123910/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-146888",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "Mitel MiCollab'ın AWV bileşeninde kimlik doğrulamasız komut enjeksiyonu (CVSS 9.0); geçerli bir konferans kimliği gerekiyor. Mitel sömürüyü doğruladı, CISA KEV'e eklendi.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+        "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-20/",
+        "https://brandefense.io/security-news/mitel-micollab-misa-2026-0015-cisa-kev-alert/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-146879",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "MiCollab AWV'de sabit gömülü servis hesabı kimlik bilgisi var; kimlik doğrulamasız uzaktan konferans oluşturma/zamanlama yapılabiliyor (CVSS 6.5). Aktif sömürü doğrulandı, KEV'de.",
+      "agdan_gorunen_iz": null,
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+        "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-20/",
+        "https://brandefense.io/security-news/mitel-micollab-misa-2026-0015-cisa-kev-alert/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-146868",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "MiCollab İstemci Servisi'nde kimlik doğrulanmış kullanıcıyla rastgele dosya yükleyip kod çalıştırma (CVSS 9.9). Mitel, sekiz açığın hepsinde sömürüyü doğruladı.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+        "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-20/",
+        "https://brandefense.io/security-news/mitel-micollab-misa-2026-0015-cisa-kev-alert/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -767,22 +818,6 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca toplayıcı sayfaya dayanıyor; Fortinet PSIRT bülteni bulunamadı."
-    },
-    {
-      "id": "CVE-2026-146888",
-      "tarih_eklendi": "2026-12-19",
-      "urun": "Mitel MiCollab / MiVoice (haber başlığına göre)",
-      "ozet": "Haber özetinde sekiz Mitel açığından biri olarak, aktif sömürülen kritik RCE (CVSS 9.0) diye geçiyor; CVE numarası Mitel/CISA kaynağıyla teyit edilemedi.",
-      "agdan_gorunen_iz": null,
-      "siddet": "YUKSEK",
-      "aktif_somuru": true,
-      "sifirinci_gun": false,
-      "onlem": "Mitel bülteni ve CISA KEV'i izleyin; MiCollab'ı internete açmayın.",
-      "kaynaklar": [
-        "https://thehackernews.com/index.html?m=1"
-      ],
-      "dogrulama": "dogrulanmadi",
-      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; ayrıntı sayfası/vendor teyidi alınamadı."
     },
     {
       "id": "CVE-2026-150577",
