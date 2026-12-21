@@ -784,6 +784,70 @@
         "https://brandefense.io/security-news/mitel-micollab-misa-2026-0015-cisa-kev-alert/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-155111",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "AWV bileşeninde kimlik doğrulamasız komut enjeksiyonu (CVSS 8.1); önceden yerleştirilmiş içerik ve güvensiz web sunucusu ayarından kaynaklanıyor. Mitel sömürüyü doğruladı, CISA KEV'de.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-155112",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "AWV'de zayıf parametre temizliği nedeniyle kimliği doğrulanmış kullanıcıyla uzaktan komut çalıştırma (CVSS 8.8). Aktif sömürü doğrulandı, KEV'de.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-146859",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "AWV'de yönetici yetkisiyle girdi işleme hatasından uzaktan komut çalıştırma (CVSS 7.2). Aktif sömürü doğrulandı, KEV'de.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-146857",
+      "tarih_eklendi": "2026-12-21",
+      "urun": "Mitel MiCollab / MiVoice Border Gateway SVI (MiCollab 10.3.0.18 ve öncesi; MiVB SVI R2.1.0.9-5 ve öncesi)",
+      "ozet": "AWV'de yönetici yetkisiyle SQL enjeksiyonu üzerinden işletim sistemi komutu çalıştırma (CVSS 7.2). Aktif sömürü doğrulandı, KEV'de.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) / MiVB SVI R2.1.0.9-6 yamasını kurun (Mitel MISA-2026-0015); MiCollab web arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
