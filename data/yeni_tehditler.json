@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-21",
+  "guncelleme": "2026-12-26",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -846,6 +846,70 @@
       "kaynaklar": [
         "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
         "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-125615",
+      "tarih_eklendi": "2026-12-26",
+      "urun": "Six Apart Movable Type (9.3.1 ve öncesi; 9.0.11, 8.8.7 ve öncesi)",
+      "ozet": "Kurulum sihirbazı (mt-wizard.cgi) üzerinden kimlik doğrulamasız işletim sistemi komutu çalıştırma (CVSS 9.3). Aktif sömürü bildirildi, CISA KEV'de.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: /mt-wizard.cgi isteği",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Movable Type 9.3.2 / 9.0.12 / 8.8.8 veya üstüne geçin; mt-wizard.cgi dosyasını silin.",
+      "kaynaklar": [
+        "https://securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks",
+        "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-144980",
+      "tarih_eklendi": "2026-12-26",
+      "urun": "Six Apart Movable Type Data API (9.3.2 ve öncesi, 9.0.12, 8.8.8 ve öncesi)",
+      "ozet": "Data API liste uçlarından gizli bilgilerin sızdırılması (CVSS 8.7). Aktif sömürü bildirildi, CISA KEV'de.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: /mt-data-api.cgi",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "9.3.3 / 9.0.13 / 8.8.9 yamasını kurun; mt-data-api.cgi'yi kapatın veya güvenilir IP'lere kısıtlayın.",
+      "kaynaklar": [
+        "https://securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks",
+        "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-139968",
+      "tarih_eklendi": "2026-12-26",
+      "urun": "Six Apart Movable Type Listing Framework",
+      "ozet": "Kimlik doğrulamasız uzaktan keyfi Perl kodu çalıştırma (CVSS 9.3). Six Apart 24 Aralık'ta aktif sömürüyü doğruladı; henüz KEV'de değil.",
+      "agdan_gorunen_iz": "HTTP/HTTPS: mt.cgi",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "9.3.3 / 9.0.13 / 8.8.9 güvenlik güncellemesini kurun; yönetim arayüzünü internete açmayın. Desteği biten sürümler de etkili, yükseltin.",
+      "kaynaklar": [
+        "https://securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks",
+        "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-156441",
+      "tarih_eklendi": "2026-12-26",
+      "urun": "Quantum CatDV Server 10.8.0",
+      "ozet": "Kimlik doğrulaması olmadan yönetici dahil hesap oluşturulabiliyor (CVSS 9.1). Sıfırıncı gün olarak bir müşteride sömürüldü, CISA KEV'de; yama 10.8.1'de mevcut.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "CatDV 10.8.1'e yükseltin ve beklenmedik hesapları kontrol edin (yükseltme mevcut hesapları silmez); sunucuyu internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+        "https://securityaffairs.com/206312/hacking/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
       ],
       "dogrulama": "dogrulandi"
     }
