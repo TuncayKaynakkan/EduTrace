@@ -258,3 +258,57 @@ def test_takilan_surucu_taranir(tmp_path):
         iz.durdur()
         di.SURUCU_KONTROL_SN = eski
     assert [(u.ad, u.kaynak) for u in f_uyarilar] == [("eski.exe", "surucu")]
+
+
+def test_surucu_listesi_sabit_ve_cikarilabilir_ayirir(tmp_path, monkeypatch):
+    import types
+
+    sabit = tmp_path / "C"
+    usb = tmp_path / "E"
+    cd = tmp_path / "D"
+    for k in (sabit, usb, cd):
+        k.mkdir()
+
+    def parca(yol, opts):
+        return types.SimpleNamespace(mountpoint=str(yol), opts=opts)
+
+    parcalar = [
+        parca(sabit, "rw,fixed"),
+        parca(usb, "rw,removable"),
+        parca(cd, "ro,cdrom"),
+        parca(tmp_path / "yok", "rw,fixed"),  # klasor yok: atlanir
+        parca(sabit, None),  # opts bos olsa da cokmez
+    ]
+    sahte = types.SimpleNamespace(disk_partitions=lambda all=False: parcalar)
+    monkeypatch.setitem(sys.modules, "psutil", sahte)
+    s, c = di.surucu_listesi()
+    assert s == [str(sabit), str(sabit)]
+    assert c == [str(usb)]
+
+
+def test_isci_kontrol_hatasinda_olmez_sonraki_dosyayi_isler(tmp_path, monkeypatch):
+    kotu = tmp_path / "kotu.exe"
+    iyi = tmp_path / "iyi.exe"
+    kotu.write_bytes(b"a")
+    iyi.write_bytes(EICAR)
+    uyarilar = []
+    iz = di.DosyaIzleyici(di.ZararliHashler(), uyarilar.append, bekle=lambda s: None)
+    gercek = iz.kontrol_et
+
+    def kontrol(yol, kaynak="disk"):
+        if yol == str(kotu):
+            raise RuntimeError("beklenmeyen")
+        return gercek(yol, kaynak)
+
+    monkeypatch.setattr(iz, "kontrol_et", kontrol)
+    iz.baslat()
+    try:
+        assert iz.dosya_goruldu(str(kotu))
+        assert iz.dosya_goruldu(str(iyi))
+        for _ in range(100):
+            if uyarilar:
+                break
+            di.time.sleep(0.05)
+        assert len(uyarilar) == 1
+    finally:
+        iz.durdur()
