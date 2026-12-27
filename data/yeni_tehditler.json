@@ -946,6 +946,22 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Kurumsal ürün. Genel sömürü bilgisi VulnCheck/Exploit Bulletin kaynaklı, CISA KEV'de değil."
+    },
+    {
+      "id": "CVE-2026-156442",
+      "tarih_eklendi": "2026-12-27",
+      "urun": "Quantum CatDV Server (10.8.1 öncesi)",
+      "ozet": "SQL enjeksiyonu; yetkili bir kullanıcı veritabanı içeriğini okuyup değiştirebiliyor (CVSS 7.7). Diğer CatDV açığıyla birlikte sıfırıncı gün olarak sömürüldü, CISA KEV'de; yama 10.8.1'de mevcut.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "CatDV Server'ı 10.8.1'e yükseltin; sunucuyu internete açmayın, beklenmedik hesapları ve veri değişikliklerini kontrol edin.",
+      "kaynaklar": [
+        "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+        "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
