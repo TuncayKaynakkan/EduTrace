@@ -962,6 +962,22 @@
         "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "GHSA-ppcf-545x-q33p",
+      "tarih_eklendi": "2026-12-27",
+      "urun": "Adminer (6.3.3 ve öncesi)",
+      "ozet": "Web tabanlı veritabanı yönetim aracında giriş yapmadan uzaktan kod çalıştırmaya yol açabilen kritik açık (CVSS 9.8, CVE henüz atanmamış). Belirli PHP/PDO PostgreSQL koşullarında etkili; çalışan bir PoC var ama gerçek saldırı raporu yok.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (Adminer web arayüzü); sunucudan beklenmedik dış bağlantılar",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Adminer'i 6.3.4'e yükseltin; Docker kullanıyorsanız konteyner içindeki sürümü doğrulayıp yeniden oluşturun; arayüzü internete açmayın veya IP ile kısıtlayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+        "https://rescana.com/post/adminer-pre-auth-rce-pdo-postgresql-ghsa-ppcf-545x-q33p-upgrade-6-3-4-now"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
