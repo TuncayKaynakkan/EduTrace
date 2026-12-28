@@ -1030,6 +1030,22 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir. Önce sıfırıncı gün olarak raporlandı, şimdi yama mevcut."
+    },
+    {
+      "id": "CVE-2026-149118",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "Apache ActiveMQ Classic (5.14.0–5.19.12 ve 6.0.0–6.4.0 arası; WebSocket bağlayıcısı etkinse)",
+      "ozet": "WebSocket alt protokolü işlenirken kimlik doğrulaması olmadan uzaktan kod çalıştırılabiliyor; yalnızca WebSocket (WS/WSS) bağlayıcısı açık ve erişilebilirse etkili, bu taşıma varsayılan olarak kapalı. Sömürü bildirilmedi, düzeltme 5.19.13 ve 6.4.1 sürümlerinde.",
+      "agdan_gorunen_iz": "ActiveMQ WebSocket (WS/WSS) bağlayıcısı; port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "5.19.13 veya 6.4.1'e güncelleyin (6.3 hattı 6.4'e geçmeli); WebSocket bağlayıcısına ihtiyaç yoksa kapatın ve broker portlarını internete açmayın.",
+      "kaynaklar": [
+        "https://activemq.apache.org/components/classic/security",
+        "https://trendandticker.com/news/technology/2026-12-28/apache-activemq-websocket-flaw-pre-login-code-execution"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
