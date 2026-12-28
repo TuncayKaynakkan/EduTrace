@@ -995,6 +995,41 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir. Yama mevcut."
+    },
+    {
+      "id": "GHSA-788h-w5m4-j5xv",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "OpenWrt uhttpd (uhttpd-mod-ubus içeren tüm sürümler; 25.12.7 öncesi)",
+      "ozet": "Router web arayüzü sunucusunda kimlik doğrulamasız saldırganın root yetkisiyle kod çalıştırmasına izin veren, 2013'ten beri var olan açık (CVSS 9.8). Varsayılan güvenlik duvarı WAN'dan erişimi engelliyor; risk yerel ağdaki veya arayüzü dışarı açmış cihazlarda. Bilinen sömürü raporu yok; CVE henüz atanmadı.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (router yönetim arayüzü, uhttpd/LuCI); port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "OpenWrt 25.12.7 veya üstüne yükseltin (24.10 ve eskisi yama almıyor); yükseltemiyorsanız arayüzü yalnızca güvenilir cihazlara açın veya uhttpd'yi kapatıp SSH ile yönetin; arayüzü asla WAN'a açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+        "https://openwall.com/lists/oss-security/2026/12/21/1",
+        "https://www.scworld.com/brief/openwrt-releases-fix-for-critical-root-access-vulnerability"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Ev router'ları için ilgili. Yama mevcut; sömürü kanıtı yok."
+    },
+    {
+      "id": "CVE-2026-138442",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "ServiceNow AI Platform (yamasız kendi barındırılan ve iş ortağı kurulumları)",
+      "ozet": "Kimlik doğrulamasız saldırganın betik kum havuzundan çıkıp kod çalıştırmasına yol açan kritik açık; üretici sınırlı sömürü gördüğünü söylüyor ve CISA 22 Aralık'ta KEV listesine ekledi. Bulut kurulumlar üretici tarafından güncellendi.",
+      "agdan_gorunen_iz": "HTTPS (ServiceNow web arayüzü); port ve ayrıntı kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Üretici güncellemesini hemen uygulayın (kendi barındırılan/iş ortağı kurulumlar kendisi yamalamalı); örneği internete açık bırakmayın; şüpheli betik/entegrasyon etkinliğini inceleyin.",
+      "kaynaklar": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4376506",
+        "https://bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir. Önce sıfırıncı gün olarak raporlandı, şimdi yama mevcut."
     }
   ],
   "izleme_listesi": [
