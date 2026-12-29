@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-28",
+  "guncelleme": "2026-12-29",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -995,6 +995,162 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir. Yama mevcut."
+    },
+    {
+      "id": "GHSA-788h-w5m4-j5xv",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "OpenWrt uhttpd (uhttpd-mod-ubus içeren tüm sürümler; 25.12.7 öncesi)",
+      "ozet": "Router web arayüzü sunucusunda kimlik doğrulamasız saldırganın root yetkisiyle kod çalıştırmasına izin veren, 2013'ten beri var olan açık (CVSS 9.8). Varsayılan güvenlik duvarı WAN'dan erişimi engelliyor; risk yerel ağdaki veya arayüzü dışarı açmış cihazlarda. Bilinen sömürü raporu yok; CVE henüz atanmadı.",
+      "agdan_gorunen_iz": "HTTP/HTTPS (router yönetim arayüzü, uhttpd/LuCI); port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "OpenWrt 25.12.7 veya üstüne yükseltin (24.10 ve eskisi yama almıyor); yükseltemiyorsanız arayüzü yalnızca güvenilir cihazlara açın veya uhttpd'yi kapatıp SSH ile yönetin; arayüzü asla WAN'a açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+        "https://openwall.com/lists/oss-security/2026/12/21/1",
+        "https://www.scworld.com/brief/openwrt-releases-fix-for-critical-root-access-vulnerability"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Ev router'ları için ilgili. Yama mevcut; sömürü kanıtı yok."
+    },
+    {
+      "id": "CVE-2026-138442",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "ServiceNow AI Platform (yamasız kendi barındırılan ve iş ortağı kurulumları)",
+      "ozet": "Kimlik doğrulamasız saldırganın betik kum havuzundan çıkıp kod çalıştırmasına yol açan kritik açık; üretici sınırlı sömürü gördüğünü söylüyor ve CISA 22 Aralık'ta KEV listesine ekledi. Bulut kurulumlar üretici tarafından güncellendi.",
+      "agdan_gorunen_iz": "HTTPS (ServiceNow web arayüzü); port ve ayrıntı kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Üretici güncellemesini hemen uygulayın (kendi barındırılan/iş ortağı kurulumlar kendisi yamalamalı); örneği internete açık bırakmayın; şüpheli betik/entegrasyon etkinliğini inceleyin.",
+      "kaynaklar": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4376506",
+        "https://bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir. Önce sıfırıncı gün olarak raporlandı, şimdi yama mevcut."
+    },
+    {
+      "id": "CVE-2026-149118",
+      "tarih_eklendi": "2026-12-28",
+      "urun": "Apache ActiveMQ Classic (5.14.0–5.19.12 ve 6.0.0–6.4.0 arası; WebSocket bağlayıcısı etkinse)",
+      "ozet": "WebSocket alt protokolü işlenirken kimlik doğrulaması olmadan uzaktan kod çalıştırılabiliyor; yalnızca WebSocket (WS/WSS) bağlayıcısı açık ve erişilebilirse etkili, bu taşıma varsayılan olarak kapalı. Sömürü bildirilmedi, düzeltme 5.19.13 ve 6.4.1 sürümlerinde.",
+      "agdan_gorunen_iz": "ActiveMQ WebSocket (WS/WSS) bağlayıcısı; port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "5.19.13 veya 6.4.1'e güncelleyin (6.3 hattı 6.4'e geçmeli); WebSocket bağlayıcısına ihtiyaç yoksa kapatın ve broker portlarını internete açmayın.",
+      "kaynaklar": [
+        "https://activemq.apache.org/components/classic/security",
+        "https://trendandticker.com/news/technology/2026-12-28/apache-activemq-websocket-flaw-pre-login-code-execution"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-80428",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "ILIAS öğrenme yönetim sistemi (LMS) 9.x (<9.22), 10.x (<10.10), 11.x (<11.3)",
+      "ozet": "Kimlik doğrulaması gerektirmeyen PHP nesne enjeksiyonu: LTI giriş ve Shibboleth çıkış uç noktaları zincirlenerek web sunucusu kullanıcısı olarak uzaktan kod çalıştırılabiliyor. VulnCheck'e göre 26 Aralık'ta sömürü denemeleri görüldü ve açık istismar kodları dolaşımda.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web arayüzü (LTI auth ve Shibboleth back-channel logout uç noktaları); port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "ILIAS'ı 9.22 / 10.10 / 11.3 veya üstüne yükseltin; yükseltme gecikecekse web arayüzünü yalnızca güvenilir ağlara açın.",
+      "kaynaklar": [
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-80428",
+        "https://osv.dev/vulnerability/CVE-2026-80428",
+        "https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-saturday-december-26-2026-1/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-160619",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "PaperCut MF (26.x ≤ 26.0.7, 25.x ≤ 25.0.14; 24 ve eski sürümlere yama yok)",
+      "ozet": "Java seri durumdan çıkarma hatasıyla uzaktan kod çalıştırma (CVSS 9.2). PaperCut, internetten erişilebilen sunuculara yönelik hedefli saldırılar gördüğünü açıkladı; saldırganların birkaç açığı zincirlediği bildirildi. Yama çıkana kadar fiilen sıfırıncı gündü, düzeltme 29 Aralık'ta yayımlandı.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (kaynaklarda port belirtilmiyor; port değiştirmenin işe yaramadığı belirtiliyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; yama gelene kadar sunucuya internetten girişi güvenlik duvarında kesin (uzaktan erişim için VPN). server/lib-ext/ altında bilinmeyen dosya, değişmiş server.log ve bilinmeyen hesap arayın.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+        "https://securityonline.info/papercut-26-0-8-cve-2026-160619/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; sömürü açıklaması üretici ve BleepingComputer'da ortak. KEV'de henüz yok."
+    },
+    {
+      "id": "CVE-2026-160620",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "PaperCut NG/MF (26.x ≤ 26.0.7, 25.x ≤ 25.0.14; 24 ve eski sürümlere yama yok)",
+      "ozet": "Unicode kullanıcı adı işleme hatasıyla yetki yükseltme (CVSS 9.2); saldırı zincirinin parçası olabileceği düşünülüyor, ancak üretici hangi açıkların kullanıldığını netleştirmedi. Aynı güncellemede toplam yedi açık kapatıldı.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; internetten erişimi kesin, sunucuyu yalnızca VPN/güvenilir ağlara açın.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+        "https://mlq.ai/news/papercut-ships-v2608-patches-for-7-flaws-after-4-bug-rce-attacks/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Bu CVE'nin tek başına sömürüldüğü teyitli değil; üretici 'bazı açıkların zincirlendiğini' söylüyor. Bu yüzden aktif_somuru zincir bağlamında işaretli."
+    },
+    {
+      "id": "CVE-2026-155121",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Mitel MiCollab NuPoint Unified Messaging (10.3.0.18 ve öncesi)",
+      "ozet": "Kullanıcı ve posta kutusu yönetiminde komut enjeksiyonu; kimlik doğrulamasız saldırgan uzaktan komut çalıştırabilir (CVSS 10.0). Mitel'in sömürü listesinde yok; bir aracı bülten VulnCheck'in sömürü işaretlediğini söylüyor, teyit edilemedi.",
+      "agdan_gorunen_iz": "MiCollab web yönetim/kullanıcı işlevleri (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) veya üstüne güncelleyin; MiCollab'ı internete açmayın.",
+      "kaynaklar": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015?rev=3",
+        "https://securityonline.info/cve-watchtower/cve-2026-155121/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Exploit Bulletin VulnCheck KEV'e eklendiğini söylüyor; Mitel ve CVE izleyici 'teyitli sömürü yok' diyor — çelişki, aktif_somuru false bırakıldı."
+    },
+    {
+      "id": "CVE-2026-160777",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "HaloPSA / HaloITSM (kendi sunucuda barındırılan; 2.250.115 öncesi, beta 2.264.9 öncesi)",
+      "ozet": "Ticket API'sinde kimlik doğrulamasız erişim atlatma; internete açık kurulumlarda uzaktan kod çalıştırmaya götürüyor (CVSS 9.8). Herkese açık exploit 27 Aralık'ta yayımlandı, üretici yetkisiz sömürüyü doğruladı.",
+      "agdan_gorunen_iz": "HTTPS web arayüzü, /api/tickets uç noktası (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "2.250.115 (kararlı) veya 2.264.9 (beta) sürümüne güncelleyin; internete açık kurulumda sızıntı izi arayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+        "https://threatdefence.com/article/halo2shell-cve-2026-160777-halopsa-haloitsm-patching-hunting"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Yama yayımlandığı için sıfırıncı gün değil; CISA KEV'de henüz yok."
+    },
+    {
+      "id": "CVE-2026-125351",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "IBM Security Verify Access 10.0.9.4 ve öncesi / Verify Identity Access 11.0.3.2 ve öncesi",
+      "ozet": "Şablon motorunda komut enjeksiyonu; kimlik doğrulamasız uzak saldırgan sistem komutu çalıştırabilir (CVSS 9.8). Bilinen sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "Kimlik/erişim ağ geçidi web arayüzü (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "10.0.9.5 veya 11.0.4 sürümüne güncelleyin; yönetim arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.ibm.com/support/pages/node/7301976",
+        "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir, CVSS≥9 ağdan erişim nedeniyle kaydedildi."
     }
   ],
   "izleme_listesi": [
@@ -1078,6 +1234,39 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Resmî Grafana bülteni doğrudan okunamadı; yalnızca ikincil haber kaynakları."
+    },
+    {
+      "id": "CVE-2026-90436",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Citrix Endpoint Management / XenMobile Server (Apache Axis 1.x bileşeni)",
+      "ozet": "Sonu gelmiş Apache Axis 1.x bileşenindeki kritik açık (CVSS 9.8) sömürülüyor; Citrix 28 Aralık'ta bulut hizmetinde ihlal duyurdu. Resmî Citrix bülteni bu çalıştırmada okunamadı, tek ikincil kaynağa dayanıyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "XenMobile için Citrix bülteni CTX697472'deki düzeltme sürümlerini kontrol edin; bulut müşterileri saklanan kimlik bilgilerini yenilesin.",
+      "kaynaklar": [
+        "https://hol.org/blog/citrix-endpoint-management-cloud-breach"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Resmî Citrix bülteni (CTX697472) ve CISA KEV kaydı doğrudan doğrulanamadı."
+    },
+    {
+      "id": "CVE-2026-149407",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Apache Syncope (4.1.4 ve öncesi)",
+      "ozet": "ConnId CMD paketindeki yalıtım hatası uzaktan kod çalıştırmaya yol açıyor; Apache düzeltmeyi duyurdu (4.1.5/4.2.0). Sömürü iddiası yalnızca Check Point özetinde, Apache bunu belirtmiyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "4.1.5 veya 4.2.0'a yükseltin ve ConnId CMD paketi JAR dosyasını kaldırın.",
+      "kaynaklar": [
+        "https://openwall.com/lists/oss-security/2026/12/22/18",
+        "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Sömürü iddiası ikinci bağımsız kaynakla doğrulanmadı; kurumsal IAM ürünü."
     }
   ]
 }
