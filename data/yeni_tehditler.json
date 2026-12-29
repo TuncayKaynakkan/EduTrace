@@ -1116,6 +1116,41 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Exploit Bulletin VulnCheck KEV'e eklendiğini söylüyor; Mitel ve CVE izleyici 'teyitli sömürü yok' diyor — çelişki, aktif_somuru false bırakıldı."
+    },
+    {
+      "id": "CVE-2026-160777",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "HaloPSA / HaloITSM (kendi sunucuda barındırılan; 2.250.115 öncesi, beta 2.264.9 öncesi)",
+      "ozet": "Ticket API'sinde kimlik doğrulamasız erişim atlatma; internete açık kurulumlarda uzaktan kod çalıştırmaya götürüyor (CVSS 9.8). Herkese açık exploit 27 Aralık'ta yayımlandı, üretici yetkisiz sömürüyü doğruladı.",
+      "agdan_gorunen_iz": "HTTPS web arayüzü, /api/tickets uç noktası (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "2.250.115 (kararlı) veya 2.264.9 (beta) sürümüne güncelleyin; internete açık kurulumda sızıntı izi arayın.",
+      "kaynaklar": [
+        "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+        "https://threatdefence.com/article/halo2shell-cve-2026-160777-halopsa-haloitsm-patching-hunting"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Yama yayımlandığı için sıfırıncı gün değil; CISA KEV'de henüz yok."
+    },
+    {
+      "id": "CVE-2026-125351",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "IBM Security Verify Access 10.0.9.4 ve öncesi / Verify Identity Access 11.0.3.2 ve öncesi",
+      "ozet": "Şablon motorunda komut enjeksiyonu; kimlik doğrulamasız uzak saldırgan sistem komutu çalıştırabilir (CVSS 9.8). Bilinen sömürü bildirilmedi.",
+      "agdan_gorunen_iz": "Kimlik/erişim ağ geçidi web arayüzü (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "10.0.9.5 veya 11.0.4 sürümüne güncelleyin; yönetim arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://www.ibm.com/support/pages/node/7301976",
+        "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir, CVSS≥9 ağdan erişim nedeniyle kaydedildi."
     }
   ],
   "izleme_listesi": [
@@ -1199,6 +1234,39 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Resmî Grafana bülteni doğrudan okunamadı; yalnızca ikincil haber kaynakları."
+    },
+    {
+      "id": "CVE-2026-90436",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Citrix Endpoint Management / XenMobile Server (Apache Axis 1.x bileşeni)",
+      "ozet": "Sonu gelmiş Apache Axis 1.x bileşenindeki kritik açık (CVSS 9.8) sömürülüyor; Citrix 28 Aralık'ta bulut hizmetinde ihlal duyurdu. Resmî Citrix bülteni bu çalıştırmada okunamadı, tek ikincil kaynağa dayanıyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "XenMobile için Citrix bülteni CTX697472'deki düzeltme sürümlerini kontrol edin; bulut müşterileri saklanan kimlik bilgilerini yenilesin.",
+      "kaynaklar": [
+        "https://hol.org/blog/citrix-endpoint-management-cloud-breach"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Resmî Citrix bülteni (CTX697472) ve CISA KEV kaydı doğrudan doğrulanamadı."
+    },
+    {
+      "id": "CVE-2026-149407",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Apache Syncope (4.1.4 ve öncesi)",
+      "ozet": "ConnId CMD paketindeki yalıtım hatası uzaktan kod çalıştırmaya yol açıyor; Apache düzeltmeyi duyurdu (4.1.5/4.2.0). Sömürü iddiası yalnızca Check Point özetinde, Apache bunu belirtmiyor.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "4.1.5 veya 4.2.0'a yükseltin ve ConnId CMD paketi JAR dosyasını kaldırın.",
+      "kaynaklar": [
+        "https://openwall.com/lists/oss-security/2026/12/22/18",
+        "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Sömürü iddiası ikinci bağımsız kaynakla doğrulanmadı; kurumsal IAM ürünü."
     }
   ]
 }
