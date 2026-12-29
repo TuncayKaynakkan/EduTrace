@@ -43,13 +43,14 @@ from defender_sonuclari import son_tespitler as defender_son_tespitler
 from dosya_izleme import DosyaIzleyici, WatchdogKaynagi, ZararliHashler, watchdog_var_mi
 from gizli import GizliHata, coz, sifrele
 from gunluk import DonenGunluk
-from haftalik_ozet import ozet_olustur, ozet_metni
+from haftalik_ozet import BILGI, ozet_olustur, ozet_metni
 from karantina import Karantina, KarantinaHatasi
 from olay_gecmisi import SAKLAMA_GUN, OlayGecmisi
 from olay_gruplama import olaylari_grupla
 from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
 from pro_kancalari import ProKancalari
 from saldiri_bilgisi import SaldiriBilgisi
+from yeni_tehditler import YeniTehditIzleyici
 from surec_eslestirme import SurecEslestirici
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
@@ -473,6 +474,7 @@ def tehdit_listesi_guncelleyici() -> None:
     while True:
         tehdit_listeleri.guncelle()
         saldiri_bilgisi.guncelle()
+        yeni_tehdit_izleyici.guncelle()
         time.sleep(LISTE_KONTROL_ARALIGI)
 
 
@@ -566,6 +568,7 @@ def ai_durumu() -> dict[str, Any]:
 tehdit_listeleri = TehditListeleri(_istihbarat_klasoru())
 # Per-attack texts for the report without Gemini; the pack is refreshed with the lists
 saldiri_bilgisi = SaldiriBilgisi(_istihbarat_klasoru())
+yeni_tehdit_izleyici = YeniTehditIzleyici(_istihbarat_klasoru())
 
 
 @socketio.on("karar_ver")
@@ -1451,6 +1454,32 @@ def _ml_tahminleri(anlik: dict[str, dict[str, Any]]) -> dict[str, int]:
     return {ip: int(tahmin) for (ip, _), tahmin in zip(adaylar, sonuc)}
 
 
+def _yeni_tehdit_bildir(ip: str, portlar: set[int]) -> None:
+    """Heads-up when the internet reaches a port that newly published vulnerabilities use.
+
+    Information only: it cannot know whether the product is installed, so nothing is blocked.
+    """
+    try:
+        if not ipaddress.ip_address(ip).is_global:
+            return
+    except ValueError:
+        return
+    for port, adet, ornekler in yeni_tehdit_izleyici.kontrol(portlar):
+        liste = ", ".join(ornekler)
+        if CURRENT_LANG == "en":
+            mesaj = (
+                f"{ip} reached port {port}. {adet} recently published vulnerabilities use this port, "
+                f"e.g. {liste}. No action is needed if you do not run these products."
+            )
+        else:
+            mesaj = (
+                f"{ip} adresi {port} portuna ulaştı. Bu portu kullanan {adet} yeni güvenlik açığı kaydı var, "
+                f"örn: {liste}. Bu ürünleri kullanmıyorsanız bir şey yapmanız gerekmez."
+            )
+        olay_gecmisi.kaydet(ip, f"BILGI: port {port}", BILGI, mesaj, "Bilgi (engellenmedi)", False)
+        socketio.emit("islem_bildirimi", {"durum": "bilgi", "mesaj": mesaj})
+
+
 def _ip_isle(ip: str, veri: dict[str, Any], su_an: float, anomali: int) -> None:
     """Decide what to do with one source in this window."""
     if _atlanir_mi(ip):
@@ -1491,6 +1520,7 @@ def _ip_isle(ip: str, veri: dict[str, Any], su_an: float, anomali: int) -> None:
         if _egitime_uygun_mu(ip, port_sayisi):
             dinamik_egitim_havuzu.append({"p": veri["p"], "pt": port_sayisi})
         emit_temiz_trafik(ip, veri["p"])
+        _yeni_tehdit_bildir(ip, veri["pt"])
 
 
 def _pencereyi_isle(

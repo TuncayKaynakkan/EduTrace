@@ -1,7 +1,7 @@
 """Read-only reader for data/yeni_tehditler.json (newly published vulnerabilities).
 
-The file is filled by the threat intelligence scan. This module only reads it and
-turns a record whose network footprint matches into an informational alert.
+The file is filled by the threat intelligence scan and downloaded from this repository.
+A record whose network footprint matches turns into an informational alert.
 
 Safety rules:
 - A match never produces more than an ORTA alert: free-text records cannot prove
@@ -14,12 +14,22 @@ Safety rules:
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
 from dataclasses import dataclass
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
+
+import requests
 
 from threat_rules import ThreatAlert
 
+DOSYA = "yeni_tehditler.json"
+ADRES = "https://raw.githubusercontent.com/TuncayKaynakkan/EduTrace/main/data/yeni_tehditler.json"
+YENILEME_SN = 12 * 3600
+INDIRME_ZAMAN_ASIMI = 15
+BILDIRIM_ARALIGI_SN = 24 * 3600  # one notice per port and day; most records share 80/443
+ORNEK_SAYISI = 3
 MAKS_BAYT = 512 * 1024
 MAKS_KAYIT = 200
 MAKS_METIN = 1200
@@ -109,3 +119,60 @@ def uyarilar(kayitlar: Iterable[YeniTehdit], gorunen_portlar: Iterable[int], ip:
             target_ports=ortak,
         ))
     return sonuc
+
+
+class YeniTehditIzleyici:
+    """Keeps the downloaded records fresh and says which ones an incoming port concerns."""
+
+    def __init__(self, klasor: str, adres: str = ADRES, saat: Callable[[], float] = time.time) -> None:
+        self.klasor = klasor
+        self.adres = adres
+        self._saat = saat
+        self._kayitlar: list[YeniTehdit] = []
+        self._bildirilen: dict[int, float] = {}
+
+    def _yol(self) -> str:
+        return os.path.join(self.klasor, DOSYA)
+
+    def _eski_mi(self) -> bool:
+        try:
+            return time.time() - os.path.getmtime(self._yol()) > YENILEME_SN
+        except OSError:
+            return True
+
+    def guncelle(self) -> None:
+        """Download the file when it is older than 12 hours; a bad download changes nothing."""
+        if self._eski_mi():
+            try:
+                os.makedirs(self.klasor, exist_ok=True)
+                yanit = requests.get(self.adres, timeout=INDIRME_ZAMAN_ASIMI)
+                yanit.raise_for_status()
+                if len(yanit.content) > MAKS_BAYT:
+                    raise OSError(f"dosya cok buyuk ({len(yanit.content)} bayt)")
+                gecici = self._yol() + ".tmp"
+                with open(gecici, "wb") as f:
+                    f.write(yanit.content)
+                if not yukle(gecici):
+                    os.remove(gecici)
+                    raise ValueError("gecerli kayit yok")
+                os.replace(gecici, self._yol())
+            except (requests.RequestException, OSError, ValueError) as exc:
+                print(f"[!] Yeni tehdit verisi indirilemedi: {exc}")
+        self._kayitlar = yukle(self._yol())
+        print(f"[+] Yeni tehdit verisi: {len(self._kayitlar)} kayit ag uzerinden eslestirilebiliyor.")
+
+    def kontrol(self, portlar: Iterable[int]) -> list[tuple[int, int, list[str]]]:
+        """``(port, record count, a few examples)`` for ports not reported in the last day."""
+        simdi = self._saat()
+        sonuc = []
+        for port in sorted(set(portlar)):
+            if simdi - self._bildirilen.get(port, -BILDIRIM_ARALIGI_SN) < BILDIRIM_ARALIGI_SN:
+                continue
+            eslesen = [k for k in self._kayitlar if port in k.portlar]
+            if not eslesen:
+                continue
+            self._bildirilen[port] = simdi
+            eslesen.sort(key=lambda k: _SIDDET_SIRASI.index(k.siddet), reverse=True)
+            ornekler = [f"{k.kimlik} ({k.urun[:60]})" for k in eslesen[:ORNEK_SAYISI]]
+            sonuc.append((port, len(eslesen), ornekler))
+        return sonuc
