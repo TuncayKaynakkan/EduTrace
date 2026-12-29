@@ -77,7 +77,9 @@ def test_bozuk_gun_istegi_bir_gune_duser(istek):
     assert et.gecmis_gunu(istek) == 1
 
 
-def test_islenen_tehdit_gecmise_yazilir(monkeypatch):
+def test_islenen_tehdit_gecmise_yazilir(monkeypatch, sahte_pro):
+    sahte_pro(firewall=True)
+    monkeypatch.setattr(et.firewall, "ip_engelle", lambda ip: et.firewall.FirewallResult(True, "engellendi"))
     monkeypatch.setattr(et.tehdit_listeleri, "kontrol_et", lambda ip: [])
     monkeypatch.setattr(et.egitici_motor, "tavsiye_uret", lambda *a, **k: "rapor")
     monkeypatch.setattr(et.socketio, "emit", lambda *a, **k: None)
