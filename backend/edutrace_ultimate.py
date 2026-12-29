@@ -1337,7 +1337,7 @@ def _tehdit_isle(
                 "egitici_rapor": egitici_rapor,
             },
         )
-        olay_gecmisi.kaydet(ip, saldiri_turu, kaynak, aciklama, islem_durumu, True)
+        olay_gecmisi.kaydet(ip, saldiri_turu, kaynak, aciklama, islem_durumu, guvenlik_duvari_engelledi)
         _background_executor.submit(pro.alarm_sonrasi, ip, saldiri_turu, islem_durumu, aciklama)
         # "Blocked" only when the firewall rule really went in; otherwise the user still has to act
         _background_executor.submit(

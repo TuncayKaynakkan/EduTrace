@@ -91,6 +91,18 @@ def test_pro_firewall_engelleyince_bildirim_engellendi_der(saldiri_ortami, sahte
     assert toastlar[0][2] is True
 
 
+def test_ucretsiz_surumde_gecmis_engellendi_demez(saldiri_ortami):
+    _saldiri()
+    # Nothing was blocked, so the history (and the weekly summary built from it) must not say so
+    assert [o["engellendi"] for o in et.olay_gecmisi.listele(1)] == [False]
+
+
+def test_pro_firewall_engelleyince_gecmis_engellendi_der(saldiri_ortami, sahte_pro):
+    sahte_pro(firewall=True)
+    _saldiri()
+    assert [o["engellendi"] for o in et.olay_gecmisi.listele(1)] == [True]
+
+
 def test_bildirim_hatasi_saldiri_yanitini_bozmaz(saldiri_ortami, monkeypatch):
     olaylar, _, _ = saldiri_ortami
 
