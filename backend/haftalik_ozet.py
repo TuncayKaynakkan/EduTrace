@@ -17,11 +17,12 @@ from datetime import date, datetime, timedelta
 from typing import Any, Iterable
 
 SIMULASYON = "Simulasyon"
+BILGI = "Bilgi"  # a heads-up about a new vulnerability, not an attack
 EN_COK_SAYISI = 3
 
 
 def _gercek(uyarilar: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [u for u in uyarilar if u.get("kaynak") != SIMULASYON]
+    return [u for u in uyarilar if u.get("kaynak") not in (SIMULASYON, BILGI)]
 
 
 def _tarih(saniye: float) -> date:
