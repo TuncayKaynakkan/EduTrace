@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import edutrace_ultimate as et  # noqa: E402
@@ -60,3 +62,18 @@ def test_ai_hata_verse_de_simulasyon_gecmise_yazilir(monkeypatch):
 
     _simule_et(monkeypatch, patla)
     assert len(et.olay_gecmisi.listele(1)) == 1
+
+
+@pytest.mark.parametrize("dil", ["tr", "en"])
+@pytest.mark.parametrize("pro_mu", [False, True])
+def test_simulasyon_hicbir_seyi_engelledigini_soylemez(monkeypatch, sahte_pro, dil, pro_mu):
+    if pro_mu:
+        sahte_pro(firewall=True)
+    monkeypatch.setattr(et, "CURRENT_LANG", dil)
+    mesajlar = []
+    _simule_et(monkeypatch, lambda *a, **k: "rapor")
+    kayit = et.olay_gecmisi.listele(1)[0]
+    assert kayit["engellendi"] is False
+    mesajlar.append(kayit["islem"].lower())
+    for yanlis in ("saldırı engellendi", "intercepted", "isolated", "izole edildi"):
+        assert yanlis not in mesajlar[0]

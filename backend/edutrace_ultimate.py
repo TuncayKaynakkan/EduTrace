@@ -222,6 +222,10 @@ def yetkili(handler):
     return sarmalayici
 
 _background_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="edutrace-api")
+# A report waits up to GEMINI_TIMEOUT (longer on quota errors). Writing it and the API call
+# each have their own pool, so neither can stall blocking and recording of the next attack
+_rapor_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="edutrace-rapor")
+_gemini_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="edutrace-gemini")
 _state_lock = threading.Lock()
 _last_traffic_emit: dict[str, float] = {}
 _last_threat_time: dict[str, float] = {}
@@ -312,16 +316,29 @@ class EgiticiAsistanMotoru:
         return False
 
     def tavsiye_uret(
-        self, uygulama_adi: str, hedef_ip: str, istihbarat: str, saldiri_turu: str = "Supheli Ag Taramasi"
+        self, uygulama_adi: str, hedef_ip: str, istihbarat: str, saldiri_turu: str = "Supheli Ag Taramasi",
+        engellendi: bool = False,
     ) -> str:
-        """Create an educational report for a blocked threat in the active language."""
+        """Create an educational report for a threat in the active language.
+
+        ``engellendi`` is true only when a firewall rule really went in.
+        """
         if not self.client:
           return self._varsayilan_rapor(hedef_ip, saldiri_turu)
 
         if CURRENT_LANG == "en":
+          if engellendi:
+            durum = "Our system just blocked the following security threat with a firewall rule:"
+            hasar_sorusu = "If this attack had not been blocked, what vulnerability or system compromise could have occurred?"
+          else:
+            durum = (
+              "Our system just detected the following security threat. It was NOT blocked, so never "
+              "say or imply that it was stopped:"
+            )
+            hasar_sorusu = "If this attack continues, what vulnerability or system compromise could occur?"
           prompt = f"""
 You are EduTrace, an educational XDR assistant designed for university students and cybersecurity analysts.
-Our system just autonomously intercepted and neutralized the following security threat:
+{durum}
 
 Detected Threat / Attack Type: {saldiri_turu}
 Associated Application / Process: {uygulama_adi}
@@ -330,13 +347,22 @@ Threat Intelligence: {istihbarat}
 
 Please formulate an educational threat response report adhering strictly to this clear, technical format:
 1. [Attack Analysis]: What exactly is {saldiri_turu} and what is the threat actor trying to accomplish?
-2. [Potential Impact]: If this attack had not been blocked, what vulnerability or system compromise could have occurred?
+2. [Potential Impact]: {hasar_sorusu}
 3. [Prevention Strategy]: What specific network and endpoint hardening measures should be deployed to prevent future occurrences?
 """
         else:
+          if engellendi:
+            durum = "Sistemimiz az once su tehdidi guvenlik duvari kuraliyla engelledi:"
+            hasar_sorusu = "Eger engellenmeseydi sistemde ne gibi bir zafiyet veya hasar olusurdu?"
+          else:
+            durum = (
+              "Sistemimiz az once su tehdidi tespit etti. Tehdit ENGELLENMEDİ; durduruldugunu "
+              "soyleme ya da ima etme:"
+            )
+            hasar_sorusu = "Bu saldiri surerse sistemde ne gibi bir zafiyet veya hasar olusabilir?"
           prompt = f"""
 Sen EduTrace adinda, universite ogrencileri ve siber guvenlik analistleri icin tasarlanmis egitici bir XDR asistanisin.
-Sistemimiz az once su tehdidi otonom olarak engelledi:
+{durum}
 
 Tespit Edilen Saldiri Turu: {saldiri_turu}
 Iliskili Uygulama: {uygulama_adi}
@@ -345,7 +371,7 @@ Tehdit Istihbarati: {istihbarat}
 
 Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata uyarak yanit ver:
 1. [Saldirinin Analizi]: {saldiri_turu} tam olarak nedir ve saldirgan bu yontemle neyi hedefliyor?
-2. [Olasi Hasar]: Eger engellenmeseydi sistemde ne gibi bir zafiyet veya hasar olusurdu?
+2. [Olasi Hasar]: {hasar_sorusu}
 3. [Gelecek Onlemi]: Bu tur saldirilara karsi alinmasi gereken ag ve sistem guvenligi onlemleri nelerdir?
 """
         yanit = self._gemini_dene(prompt)
@@ -358,7 +384,7 @@ Lutfen kullaniciya siber guvenlik egitimi vermek icin su net ve teknik formata u
         for deneme in range(GEMINI_MAX_RETRIES):
           try:
             print(f"[*] Gemini API'ye istek gonderiliyor... (Deneme {deneme + 1}/{GEMINI_MAX_RETRIES})")
-            future = _background_executor.submit(
+            future = _gemini_executor.submit(
               self.client.models.generate_content,
               model=self.model_adi,
               contents=prompt,
@@ -1022,17 +1048,15 @@ def simulasyon_baslat(data: dict[str, Any] | None = None) -> None:
     if CURRENT_LANG == "en":
         saldiri_turu = "Nmap Stealth Scan (SYN/FIN Probe)"
         aciklama = f"Security Simulation: Detected covert port probe from {sim_ip} attempting to map open services."
+        islem_durumu = f"Simulated threat detected ({sim_ip}). Threat: {saldiri_turu}. Nothing was blocked."
         if pro.aktif:
-            islem_durumu = f"[PRO SHIELD] Autonomous active defense isolated {sim_ip} and intercepted suspicious reconnaissance."
-        else:
-            islem_durumu = f"Security threat intercepted ({sim_ip}). Threat: {saldiri_turu}."
+            islem_durumu = f"[PRO SHIELD] {islem_durumu}"
     else:
         saldiri_turu = "Gizli Ağ Taraması (Nmap Stealth Scan)"
         aciklama = f"Güvenlik Simülasyonu: {sim_ip} adresinden açık portları tespit etmeye çalışan gizli TCP bayrak kombinasyonları yakalandı."
+        islem_durumu = f"Simülasyon saldırısı tespit edildi ({sim_ip}). Tehdit: {saldiri_turu}. Gerçek bir engel uygulanmadı."
         if pro.aktif:
-            islem_durumu = f"[PRO KALKAN] Otonom savunma devreye girdi; {sim_ip} adresi izole edildi ve saldırı engellendi."
-        else:
-            islem_durumu = f"Dış kaynaklı saldırı engellendi ({sim_ip}). Tehdit: {saldiri_turu}."
+            islem_durumu = f"[PRO KALKAN] {islem_durumu}"
 
     def _calistir() -> None:
         try:
@@ -1071,7 +1095,7 @@ def simulasyon_baslat(data: dict[str, Any] | None = None) -> None:
         # Real alerts are stored; the simulation is too, so the history window shows it
         # (the description already says it is a simulation).
         try:
-            olay_gecmisi.kaydet(sim_ip, saldiri_turu, "Simulasyon", aciklama, islem_durumu, True)
+            olay_gecmisi.kaydet(sim_ip, saldiri_turu, "Simulasyon", aciklama, islem_durumu, False)
         except Exception as exc:
             print(f"[!] Simulasyon gecmise yazilamadi: {exc}")
         # Already on the simulation's own thread, so the toast may block here
@@ -1249,6 +1273,36 @@ def engelleme_karari(kaynak: str, istihbarat: dict[str, Any]) -> bool:
     return isinstance(skor, int) and not isinstance(skor, bool) and skor > 0
 
 
+def _raporu_gonder(
+    ip: str,
+    exe_adi: str,
+    istihbarat: str,
+    saldiri_turu: str,
+    aciklama: str,
+    islem_durumu: str,
+    engellendi: bool,
+) -> None:
+    """Write the educational report and send the alarm to the panel with it."""
+    print("[*] Egitici Asistan (Gemini) rapor hazirliyor...")
+    try:
+        rapor = egitici_motor.tavsiye_uret(
+            exe_adi, ip, istihbarat, saldiri_turu=saldiri_turu, engellendi=engellendi
+        )
+    except Exception as exc:  # the alarm itself must still reach the panel
+        print(f"[!] Rapor hazirlanamadi: {type(exc).__name__}: {exc}")
+        rapor = egitici_motor._varsayilan_rapor(ip, saldiri_turu)
+    socketio.emit(
+        "islem_sonucu",
+        {
+            "mesaj": islem_durumu,
+            "durum": "basarili",
+            "saldiri_turu": saldiri_turu,
+            "aciklama": aciklama,
+            "egitici_rapor": rapor,
+        },
+    )
+
+
 def _tehdit_isle(
     ip: str,
     exe_adi: str,
@@ -1323,25 +1377,15 @@ def _tehdit_isle(
                     ENGELLENEN_IPLER.add(ip)
                 engeli_kaydet(ip, saldiri_turu)
 
-        print("[*] Egitici Asistan (Gemini) rapor hazirliyor...")
-        egitici_rapor = egitici_motor.tavsiye_uret(
-            exe_adi, ip, istihbarat_ozeti(istihbarat_raporu), saldiri_turu=saldiri_turu
-        )
-        socketio.emit(
-            "islem_sonucu",
-            {
-                "mesaj": islem_durumu,
-                "durum": "basarili",
-                "saldiri_turu": saldiri_turu,
-                "aciklama": aciklama,
-                "egitici_rapor": egitici_rapor,
-            },
-        )
         olay_gecmisi.kaydet(ip, saldiri_turu, kaynak, aciklama, islem_durumu, guvenlik_duvari_engelledi)
         _background_executor.submit(pro.alarm_sonrasi, ip, saldiri_turu, islem_durumu, aciklama)
         # "Blocked" only when the firewall rule really went in; otherwise the user still has to act
         _background_executor.submit(
             bildirimci.saldiri, ip, saldiri_turu, guvenlik_duvari_engelledi, CURRENT_LANG
+        )
+        _rapor_executor.submit(
+            _raporu_gonder, ip, exe_adi, istihbarat_ozeti(istihbarat_raporu), saldiri_turu,
+            aciklama, islem_durumu, guvenlik_duvari_engelledi,
         )
     except Exception as exc:
         print(f"[!] Tehdit isleme hatasi ({ip}): {type(exc).__name__}: {exc}")

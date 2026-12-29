@@ -23,6 +23,9 @@ def _gecici_veri(monkeypatch, tmp_path):
     monkeypatch.setattr(et, "bildirimci", et.BildirimGonderici(uygulama_ayarlari, calistir=lambda betik: True, windows_mu=False))
     # Never read this machine's real connections: they would protect or expose test IPs
     monkeypatch.setattr(et, "_baglantilar", lambda: [])
+    # Reports are written on their own pool; run them inline so a test sees the result
+    if hasattr(et, "_rapor_executor"):
+        monkeypatch.setattr(et._rapor_executor, "submit", lambda f, *a: f(*a))
     monkeypatch.setenv("APPDATA", str(tmp_path / "appdata"))
     # Core tests run the free edition unless a test installs a fake Pro add-on
     monkeypatch.setattr(et, "pro", et.ProKancalari(et.socketio))
