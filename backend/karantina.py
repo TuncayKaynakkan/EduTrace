@@ -8,6 +8,8 @@ Rules:
 - The hash is checked again right before the move: if the file changed since the alert, it
   is left alone.
 - Restoring puts the file back at its original path and never overwrites anything.
+- The engine is elevated and the folder is often user-writable: if the folder now resolves
+  somewhere else (swapped for a junction or symlink), nothing is restored.
 """
 
 from __future__ import annotations
@@ -65,6 +67,7 @@ class Karantina:
         kayit = {
             "yol": yol, "ad": os.path.basename(yol), "sha256": beklenen_hash.lower(),
             "tespit": tespit, "zaman": time.time(),
+            "klasor_gercek": self._gercek_klasor(yol),
         }
         self._kayitlar.guncelle({kimlik: kayit})
         return {"kimlik": kimlik, **kayit}
@@ -84,6 +87,10 @@ class Karantina:
             raise KarantinaHatasi("Eski konumda aynı adlı bir dosya var; üzerine yazılmadı.")
         if not os.path.isdir(os.path.dirname(hedef)):
             raise KarantinaHatasi("Eski klasör artık yok; geri alınamadı.")
+        # Records from older versions have no resolved path: the folder must resolve to itself
+        beklenen = kayit.get("klasor_gercek") or os.path.normcase(os.path.abspath(os.path.dirname(hedef)))
+        if self._gercek_klasor(hedef) != beklenen:
+            raise KarantinaHatasi("Eski klasör artık başka bir yere yönlendiriliyor; geri alınmadı.")
         try:
             shutil.copy2(kaynak, hedef)
             if sha256_dosya(hedef) != kayit.get("sha256"):
@@ -95,6 +102,11 @@ class Karantina:
             raise KarantinaHatasi(f"Geri alınamadı: {exc.strerror or exc}") from exc
         self._kayitlar.guncelle({kimlik: None})
         return hedef
+
+    @staticmethod
+    def _gercek_klasor(yol: str) -> str:
+        """Where the file's folder really is, with junctions and symlinks followed."""
+        return os.path.normcase(os.path.realpath(os.path.dirname(yol)))
 
     @staticmethod
     def _sil(yol: str) -> None:
