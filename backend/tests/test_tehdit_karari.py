@@ -39,7 +39,7 @@ def ortam(monkeypatch, sahte_pro):
     )
     monkeypatch.setattr(
         et.egitici_motor, "tavsiye_uret",
-        lambda exe, ip, istihbarat, saldiri_turu="": (raporlar.append(istihbarat), "rapor")[1],
+        lambda exe, ip, istihbarat, saldiri_turu="", **_k: (raporlar.append(istihbarat), "rapor")[1],
     )
     monkeypatch.setattr(et.socketio, "emit", lambda olay, veri=None, **_k: olaylar.append((olay, veri)))
 
