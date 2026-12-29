@@ -133,3 +133,23 @@ def test_manuel_engel_kaydedilir_ve_ucretsiz_kaldirilir(ortam):
     assert engellenen == [IP] and et.engel_kayitlari.al(IP)["neden"] == "Manuel engelleme"
     et.engeli_kaldir.__wrapped__({"ip": IP})
     assert kaldirilan == [IP]
+
+
+def test_guvenlik_duvari_engellemediyse_ip_izlenmeye_devam_eder(ortam):
+    # Free edition: nothing was blocked, so the source must not disappear from detection
+    _saldiri()
+    assert IP not in et.ENGELLENEN_IPLER
+    assert not et._atlanir_mi(IP)
+
+
+def test_guvenlik_duvari_kurali_eklenemezse_ip_izlenmeye_devam_eder(ortam, sahte_pro, monkeypatch):
+    sahte_pro(firewall=True)
+    monkeypatch.setattr(et.firewall, "ip_engelle", lambda ip: et.firewall.FirewallResult(False, "netsh hatasi"))
+    _saldiri()
+    assert not et._atlanir_mi(IP)
+
+
+def test_guvenlik_duvari_engellediyse_ip_artik_analiz_edilmez(ortam, sahte_pro):
+    sahte_pro(firewall=True)
+    _saldiri()
+    assert et._atlanir_mi(IP)

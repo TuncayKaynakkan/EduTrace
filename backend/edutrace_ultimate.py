@@ -1294,9 +1294,6 @@ def _tehdit_isle(
             )
             return
 
-        with _state_lock:
-            ENGELLENEN_IPLER.add(ip)
-
         print(f"[X] OTONOM MUDAHALE: {ip} ({saldiri_turu}) engelleniyor...")
         if pid and exe_adi.lower() in KORUNAN_SURECLER:
             islem_durumu = f"Korunan sistem sureci ({exe_adi}) sonlandirilmadi; {ip} izleme listesine alindi."
@@ -1321,6 +1318,9 @@ def _tehdit_isle(
             islem_durumu += f" {fw.message}"
             if fw.ok:
                 guvenlik_duvari_engelledi = True
+                # Only a real block hides the IP from detection; otherwise keep watching it
+                with _state_lock:
+                    ENGELLENEN_IPLER.add(ip)
                 engeli_kaydet(ip, saldiri_turu)
 
         print("[*] Egitici Asistan (Gemini) rapor hazirliyor...")
