@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-28",
+  "guncelleme": "2026-12-29",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -1044,6 +1044,23 @@
       "kaynaklar": [
         "https://activemq.apache.org/components/classic/security",
         "https://trendandticker.com/news/technology/2026-12-28/apache-activemq-websocket-flaw-pre-login-code-execution"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-80428",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "ILIAS öğrenme yönetim sistemi (LMS) 9.x (<9.22), 10.x (<10.10), 11.x (<11.3)",
+      "ozet": "Kimlik doğrulaması gerektirmeyen PHP nesne enjeksiyonu: LTI giriş ve Shibboleth çıkış uç noktaları zincirlenerek web sunucusu kullanıcısı olarak uzaktan kod çalıştırılabiliyor. VulnCheck'e göre 26 Aralık'ta sömürü denemeleri görüldü ve açık istismar kodları dolaşımda.",
+      "agdan_gorunen_iz": "HTTP/HTTPS web arayüzü (LTI auth ve Shibboleth back-channel logout uç noktaları); port belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "ILIAS'ı 9.22 / 10.10 / 11.3 veya üstüne yükseltin; yükseltme gecikecekse web arayüzünü yalnızca güvenilir ağlara açın.",
+      "kaynaklar": [
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-80428",
+        "https://osv.dev/vulnerability/CVE-2026-80428",
+        "https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-saturday-december-26-2026-1/"
       ],
       "dogrulama": "dogrulandi"
     }
