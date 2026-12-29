@@ -1063,6 +1063,59 @@
         "https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-saturday-december-26-2026-1/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-160619",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "PaperCut MF (26.x ≤ 26.0.7, 25.x ≤ 25.0.14; 24 ve eski sürümlere yama yok)",
+      "ozet": "Java seri durumdan çıkarma hatasıyla uzaktan kod çalıştırma (CVSS 9.2). PaperCut, internetten erişilebilen sunuculara yönelik hedefli saldırılar gördüğünü açıkladı; saldırganların birkaç açığı zincirlediği bildirildi. Yama çıkana kadar fiilen sıfırıncı gündü, düzeltme 29 Aralık'ta yayımlandı.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (kaynaklarda port belirtilmiyor; port değiştirmenin işe yaramadığı belirtiliyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; yama gelene kadar sunucuya internetten girişi güvenlik duvarında kesin (uzaktan erişim için VPN). server/lib-ext/ altında bilinmeyen dosya, değişmiş server.log ve bilinmeyen hesap arayın.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+        "https://securityonline.info/papercut-26-0-8-cve-2026-160619/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; sömürü açıklaması üretici ve BleepingComputer'da ortak. KEV'de henüz yok."
+    },
+    {
+      "id": "CVE-2026-160620",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "PaperCut NG/MF (26.x ≤ 26.0.7, 25.x ≤ 25.0.14; 24 ve eski sürümlere yama yok)",
+      "ozet": "Unicode kullanıcı adı işleme hatasıyla yetki yükseltme (CVSS 9.2); saldırı zincirinin parçası olabileceği düşünülüyor, ancak üretici hangi açıkların kullanıldığını netleştirmedi. Aynı güncellemede toplam yedi açık kapatıldı.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; internetten erişimi kesin, sunucuyu yalnızca VPN/güvenilir ağlara açın.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+        "https://mlq.ai/news/papercut-ships-v2608-patches-for-7-flaws-after-4-bug-rce-attacks/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Bu CVE'nin tek başına sömürüldüğü teyitli değil; üretici 'bazı açıkların zincirlendiğini' söylüyor. Bu yüzden aktif_somuru zincir bağlamında işaretli."
+    },
+    {
+      "id": "CVE-2026-155121",
+      "tarih_eklendi": "2026-12-29",
+      "urun": "Mitel MiCollab NuPoint Unified Messaging (10.3.0.18 ve öncesi)",
+      "ozet": "Kullanıcı ve posta kutusu yönetiminde komut enjeksiyonu; kimlik doğrulamasız saldırgan uzaktan komut çalıştırabilir (CVSS 10.0). Mitel'in sömürü listesinde yok; bir aracı bülten VulnCheck'in sömürü işaretlediğini söylüyor, teyit edilemedi.",
+      "agdan_gorunen_iz": "MiCollab web yönetim/kullanıcı işlevleri (port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "MiCollab 10.3 HF1 (10.3.0.105) veya üstüne güncelleyin; MiCollab'ı internete açmayın.",
+      "kaynaklar": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015?rev=3",
+        "https://securityonline.info/cve-watchtower/cve-2026-155121/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Exploit Bulletin VulnCheck KEV'e eklendiğini söylüyor; Mitel ve CVE izleyici 'teyitli sömürü yok' diyor — çelişki, aktif_somuru false bırakıldı."
     }
   ],
   "izleme_listesi": [
