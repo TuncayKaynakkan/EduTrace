@@ -1,6 +1,7 @@
 """Tests for the quarantine: nothing moves without a matching hash, and it is always undoable."""
 
 import os
+import subprocess
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -190,3 +191,35 @@ def test_liste_en_yeniden_eskiye_ve_bozuk_kayit_atlanir(k, monkeypatch):
     b = kar.al(_dosya(tmp, "b.exe"), HASH)["kimlik"]
     kar._kayitlar.guncelle({"bozuk": "metin"})
     assert [r["kimlik"] for r in kar.listele()] == [b, a]
+
+
+def _klasor_baglantisi(baglanti, hedef):
+    """A directory junction on Windows (needs no privilege), a symlink elsewhere."""
+    if sys.platform == "win32":
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(baglanti), str(hedef)], check=True, capture_output=True)
+    else:
+        os.symlink(hedef, baglanti, target_is_directory=True)
+
+
+def test_klasor_sonradan_baglantiya_cevrilirse_geri_alinmaz(k):
+    # The elevated engine must not be steered into writing somewhere else
+    kar, tmp = k
+    (tmp / "indirilen").mkdir()
+    (tmp / "sistem").mkdir()
+    kimlik = kar.al(_dosya(tmp / "indirilen"), HASH)["kimlik"]
+    (tmp / "indirilen").rmdir()
+    _klasor_baglantisi(tmp / "indirilen", tmp / "sistem")
+    with pytest.raises(KarantinaHatasi, match="yönlendiriliyor"):
+        kar.geri_al(kimlik)
+    assert list((tmp / "sistem").iterdir()) == []
+    assert (tmp / "karantina" / (kimlik + ".karantina")).exists()
+
+
+def test_bastan_beri_baglanti_olan_klasore_geri_alinabilir(k):
+    kar, tmp = k
+    (tmp / "gercek").mkdir()
+    _klasor_baglantisi(tmp / "indirilen", tmp / "gercek")
+    yol = _dosya(tmp / "indirilen")
+    kimlik = kar.al(yol, HASH)["kimlik"]
+    assert kar.geri_al(kimlik) == yol
+    assert (tmp / "gercek" / "a.exe").read_bytes() == ICERIK
