@@ -26,7 +26,7 @@ Gizli anahtarlar Windows DPAPI ile şifrelenir; bu dosyalar başka bir kullanıc
 
 ## Dosya izleme (isteğe bağlı, varsayılan kapalı)
 
-Dosya izlemeyi siz açarsanız EduTrace, bilgisayarınıza dışarıdan gelen çalıştırılabilir, belge ve arşiv dosyalarının (indirme, USB, kopyalama) SHA-256 özetini bilgisayarınızda hesaplar ve `intel\zararli_sha256.txt` listesindeki bilinen kötü amaçlı özetlerle karşılaştırır. Dosyanın içeriği, adı veya özeti hiçbir yere gönderilmez; bu özellik internete bağlanmaz. Eşleşme olursa yalnızca sizi uyarır. Dosyayı karantinaya almak sizin onayınıza bağlıdır; karantina dosyayı silmez, `%PROGRAMDATA%\EduTrace\karantina` klasörüne taşır ve panelden geri alabilirsiniz.
+Dosya izlemeyi siz açarsanız EduTrace, bilgisayarınıza dışarıdan gelen çalıştırılabilir, belge ve arşiv dosyalarının (indirme, USB, kopyalama) SHA-256 özetini bilgisayarınızda hesaplar ve bilinen kötü amaçlı özet listeleriyle karşılaştırır. Dosyanın içeriği, adı veya özeti hiçbir yere gönderilmez. İzleme açıkken EduTrace, hazır özet listesini günde bir kez bu deponun GitHub sayfasından **indirir**; GitHub bu indirme sırasında genel IP adresinizi görür. Eşleşme olursa yalnızca sizi uyarır. Dosyayı karantinaya almak sizin onayınıza bağlıdır; karantina dosyayı silmez, `%PROGRAMDATA%\EduTrace\karantina` klasörüne taşır ve panelden geri alabilirsiniz.
 
 Windows Defender'ın daha önce bulduğu tehditler, Windows olay günlüğünden yalnızca okunur ve panelde gösterilir; EduTrace Defender'ı çalıştırmaz veya ayarlarına dokunmaz. Çalışan programlar ile uyarı verilen dosyalar yerel olarak eşleştirilir; hiçbir program sonlandırılmaz veya engellenmez.
 
@@ -68,7 +68,7 @@ Bu metin değişirse güncel hali bu sayfada yayınlanır.
 ## English summary
 
 - EduTrace analyses your network traffic **on your computer**. Packets, traffic records and alert history are never sent to the developer. There is no telemetry, analytics or advertising.
-- File watch is optional and off by default. When you turn it on, files arriving from outside (downloads, USB, copies) are hashed on your computer and compared with a local hash list; nothing is uploaded and a match only raises an alert. Quarantine moves a file only after you confirm and can be undone.
+- File watch is optional and off by default. When you turn it on, files arriving from outside (downloads, USB, copies) are hashed on your computer and compared with hash lists on your computer; nothing is uploaded and a match only raises an alert. While file watch is on, the ready-made list is **downloaded** once a day from this repository on GitHub. Quarantine moves a file only after you confirm and can be undone.
 - Stored locally: alert history (30 days), blocked IPs, your whitelist and notification setting, the engine log, DPAPI-encrypted secrets, and license details. Only administrators can write the `%PROGRAMDATA%\EduTrace` folder.
 - Leaves your computer only when:
   1. Threat lists are **downloaded** from Spamhaus and abuse.ch every 12 hours, together with a small text-only file of attack descriptions from this repository's `data/` folder on GitHub. Your connections are never sent.

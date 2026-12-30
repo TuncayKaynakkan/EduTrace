@@ -1,0 +1,50 @@
+# Weekly: rebuild the known-bad hash list from openly licensed sources and publish it
+# on its own branch. main is protected, and the list is data, not code.
+name: Zararli ozet listesi
+
+on:
+  schedule:
+    - cron: "23 4 * * 2" # Tuesdays 04:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backend/tools/zararli_ozet_topla.py"
+      - ".github/workflows/zararli-liste.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zararli-liste
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Kaynaklari indir
+        run: |
+          git clone --quiet --depth 1 https://github.com/eset/malware-ioc "$RUNNER_TEMP/kaynak/eset"
+          git clone --quiet --depth 1 https://github.com/Cisco-Talos/IOCs "$RUNNER_TEMP/kaynak/talos"
+          git clone --quiet --depth 1 https://github.com/Neo23x0/signature-base "$RUNNER_TEMP/kaynak/signature-base"
+          git clone --quiet --depth 1 https://github.com/magicsword-io/LOLDrivers "$RUNNER_TEMP/kaynak/loldrivers"
+
+      - name: Listeyi uret
+        run: python3 backend/tools/zararli_ozet_topla.py "$RUNNER_TEMP/kaynak" "$RUNNER_TEMP/cikti"
+
+      # One commit, replaced each time, so the repository does not grow every week
+      - name: Listeyi yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/cikti"
+          git init --quiet -b tehdit-listesi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit --quiet -m "Zararli ozet listesi $(date -u +%F)"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tehdit-listesi
