@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-29",
+  "guncelleme": "2026-12-30",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -1267,6 +1267,38 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Sömürü iddiası ikinci bağımsız kaynakla doğrulanmadı; kurumsal IAM ürünü."
+    },
+    {
+      "id": "IZLEME-mailcow-sogo-20261229",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "mailcow (SOGo bileşeni; 2026-12b öncesi sürümler)",
+      "ozet": "Haberlere göre mailcow'un SOGo bileşenindeki kimlik doğrulamasız dosya okuma açığı sömürülüyor ve sunucudaki posta kutularını açığa çıkarabiliyor; mailcow 2026-12b ile düzeltme yayımladı. CVE numarası ve ikinci bağımsız kaynak henüz yok.",
+      "agdan_gorunen_iz": null,
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "mailcow'u 2026-12b veya sonrasına güncelleyin; posta web arayüzünü internete açıksa VPN/IP kısıtı arkasına alın.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; vendor bülteni/CVE ve ikinci bağımsız kaynakla doğrulanamadı."
+    },
+    {
+      "id": "IZLEME-cacti-nginx-20261228",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "Cacti 1.2.0–1.2.31 (nginx kurulumları)",
+      "ozet": "Haberlere göre bazı nginx kurulumlarında kimlik doğrulamasız yönetici hesabı oluşturulabiliyor (CVSS 9.8) ve herkese açık kanıt kodu var; düzeltilmiş sürüm belirtilmemiş. CVE numarası ve ikinci bağımsız kaynak henüz yok.",
+      "agdan_gorunen_iz": "Cacti web arayüzü (HTTP/HTTPS); port kaynakta belirtilmiyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Cacti arayüzünü internete açmayın veya VPN/IP kısıtı arkasına alın; vendor düzeltmesini izleyin.",
+      "kaynaklar": [
+        "https://thehackernews.com/index.html?m=1"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; vendor bülteni/CVE ve ikinci bağımsız kaynakla doğrulanamadı."
     }
   ]
 }
