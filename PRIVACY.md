@@ -1,6 +1,6 @@
 # EduTrace Gizlilik ve Aydınlatma Metni
 
-Son güncelleme: 13 Aralık 2026 · Sürüm 1.5.0 · [English summary below](#english-summary)
+Son güncelleme: 30 Aralık 2026 · Sürüm 1.5.1 · [English summary below](#english-summary)
 
 Bu metin, EduTrace'in hangi verileri işlediğini, nerede sakladığını ve hangi durumlarda bilgisayarınızdan dışarı gönderdiğini anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında IP adresleri ve e-posta adresleri kişisel veri sayılabilir.
 
