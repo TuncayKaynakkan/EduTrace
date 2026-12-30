@@ -1151,6 +1151,70 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Kurumsal ürün; ev kullanıcısını az ilgilendirir, CVSS≥9 ağdan erişim nedeniyle kaydedildi."
+    },
+    {
+      "id": "CVE-2026-161211",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "Nu.Validator (Nu HTML Checker) web servisi; 26.12.22 öncesi",
+      "ozet": "Web servisine verilen kötü amaçlı şema ile kimlik doğrulamasız uzak komut çalıştırma (CVSS 9.8). W3C ihlalinde (19-20 Aralık) sömürüldü.",
+      "agdan_gorunen_iz": "Nu HTML Checker web servisi (HTTP/S; port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.12.22 sürümüne güncelleyin; servisi internete açmayın, yalıtılmış ortamda çalıştırın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-149358",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "CAREL boss supervisor (soğutma/HVAC gözetim) web yönetim arayüzü",
+      "ozet": "Yerleşik ayrıcalıklı hesapta tahmin edilebilir kimlik bilgisi; uzak saldırgan yönetici kontrolü alır (CVSS 9.3). Sömürü bildirildi, yama yayımlandı.",
+      "agdan_gorunen_iz": "Web yönetim arayüzü (HTTP/S; port belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Service Pack 1.15.0 veya hotfix 20260501 uygulayın; arayüzü internete açmayın, beklenmedik ayrıcalıklı girişleri kontrol edin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-52728",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "GLPI GenericObject eklentisi (GLPI 10; 2.12.0-2.14.14)",
+      "ozet": "Nesne türü adı PHP çeviri dosyasına doğrulanmadan yazılıyor, kod çalıştırma sağlıyor (CVSS 8.9); ayrı bir yetki zafiyetiyle zincirlenip kimlik doğrulamasız RCE olarak sömürülüyor.",
+      "agdan_gorunen_iz": "GLPI web arayüzü (HTTP/S; port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Eklentiyi 2.14.16 veya üstüne güncelleyin; GLPI yönetimini internete açmayın.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2020-15175",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "GLPI çekirdek (0.70 sonrası, 9.5.2 öncesi)",
+      "ozet": "pluginimage.send.php ile files dizinini koruyan .htaccess silinebiliyor; günlükler ve oturum bilgileri sızabilir (CVSS 7.4). Eski açık şimdi KEV'e girdi.",
+      "agdan_gorunen_iz": "GLPI web arayüzü (HTTP/S; port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "GLPI'yi 9.5.2 veya daha yeni sürüme güncelleyin; files dizinine web erişimini engelleyin.",
+      "kaynaklar": [
+        "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
