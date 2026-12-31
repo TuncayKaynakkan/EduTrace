@@ -13,7 +13,7 @@ minnettar olurum.
 
 ## Desteklenen sürümler
 
-Yalnızca en son sürüm (şu an 1.3.x) güvenlik düzeltmesi alır.
+Yalnızca en son sürüm (şu an 1.5.x) güvenlik düzeltmesi alır.
 
 ## Kapsam notları
 
@@ -25,5 +25,5 @@ Yalnızca en son sürüm (şu an 1.3.x) güvenlik düzeltmesi alır.
 ## Reporting a vulnerability (English)
 
 Please do not open a public issue. Use **Security → Report a vulnerability** on this repository.
-Include the affected version, steps to reproduce, and the impact. Only the latest release (1.3.x)
+Include the affected version, steps to reproduce, and the impact. Only the latest release (1.5.x)
 receives security fixes.

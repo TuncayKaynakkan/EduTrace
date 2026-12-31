@@ -51,6 +51,7 @@ from olay_ozeti import olay_ozeti_istemi, varsayilan_olay_ozeti
 from pro_kancalari import ProKancalari
 from saldiri_bilgisi import SaldiriBilgisi
 from yeni_tehditler import YeniTehditIzleyici
+from zararli_liste import ZararliListeIndirici
 from surec_eslestirme import SurecEslestirici
 from threat_intel import TehditListeleri
 from threat_rules import ThreatSignatureEngine, ThreatAlert
@@ -668,10 +669,36 @@ beyaz_liste = BeyazListe(uygulama_ayarlari)
 bildirimci = BildirimGonderici(uygulama_ayarlari)
 
 # File watcher (off until the user switches it on): checks new files against a local list of
-# known-bad SHA-256 hashes. Only hashes are used and nothing leaves the machine.
+# known-bad SHA-256 hashes. Only hashes are used and nothing leaves the machine; the list
+# itself is downloaded while watching is on.
 DOSYA_IZLEME_ANAHTARI = "dosya_izleme_acik"
 ZARARLI_HASH_DOSYASI = "zararli_sha256.txt"
 dosya_hashleri = ZararliHashler()
+zararli_indirici = ZararliListeIndirici(_istihbarat_klasoru())
+ZARARLI_KONTROL_SN = 3600
+_zararli_uyandir = threading.Event()
+
+
+def zararli_hashleri_yukle() -> None:
+    """The user's own list and the downloaded one."""
+    dosya_hashleri.yukle([os.path.join(_istihbarat_klasoru(), ZARARLI_HASH_DOSYASI), zararli_indirici.yol()])
+
+
+def zararli_listesi_tazele() -> None:
+    """Refresh the downloaded list, only while the user has file watching on."""
+    if dosya_izleyici.calisiyor and zararli_indirici.guncelle():
+        zararli_hashleri_yukle()
+        socketio.emit("dosya_izleme", dosya_izleme_durumu())
+
+
+def zararli_listesi_dongusu() -> None:
+    while True:
+        try:
+            zararli_listesi_tazele()
+        except Exception as exc:  # noqa: BLE001  a list refresh must never take the engine down
+            print(f"[!] Zararli ozet listesi yenilenemedi: {type(exc).__name__}: {exc}")
+        _zararli_uyandir.wait(ZARARLI_KONTROL_SN)
+        _zararli_uyandir.clear()
 
 
 def dosya_uyarisi_isle(uyari: Any) -> None:
@@ -710,8 +737,9 @@ def dosya_izleme_baslat() -> bool:
     """Load the hash list and start watching; False when this machine cannot do it."""
     if not dosya_izleme_destekleniyor():
         return False
-    dosya_hashleri.yukle([os.path.join(_istihbarat_klasoru(), ZARARLI_HASH_DOSYASI)])
+    zararli_hashleri_yukle()
     dosya_izleyici.baslat(WatchdogKaynagi())
+    _zararli_uyandir.set()  # fetch a missing or old list now rather than in an hour
     return True
 
 
@@ -1693,7 +1721,7 @@ if __name__ == "__main__":
     if not tek_ornek_kilidi_al():
         print("[*] EduTrace motoru zaten calisiyor; bu kopya kapaniyor.")
         sys.exit(0)
-    print("EduTrace v1.5.0 [XDR ve AI Egitmen] Baslatiliyor...")
+    print("EduTrace v1.5.1 [XDR ve AI Egitmen] Baslatiliyor...")
     print("-" * 75)
     print(f"[*] Sistem IP Adresi: {AKTIF_IP}")
     print("-" * 75)
@@ -1719,6 +1747,7 @@ if __name__ == "__main__":
     threading.Thread(target=tehdit_listesi_guncelleyici, daemon=True).start()
     threading.Thread(target=saglik_yayincisi, daemon=True).start()
     threading.Thread(target=dosya_gelismis_dongusu, daemon=True).start()
+    threading.Thread(target=zararli_listesi_dongusu, daemon=True).start()
     if uygulama_ayarlari.al(DOSYA_IZLEME_ANAHTARI, False):
         dosya_izleme_baslat()
     pro.baslat()
