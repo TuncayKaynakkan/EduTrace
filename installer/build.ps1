@@ -22,6 +22,8 @@ if (Test-Path (Join-Path $proDir 'edutrace_pro\__init__.py')) {
   python -m pip install -q -r (Join-Path $proDir 'requirements.txt')
   $proArgs = @('--paths', $proDir, '--hidden-import', 'edutrace_pro', '--collect-submodules', 'edutrace_pro',
                '--collect-all', 'reportlab')
+} elseif ($env:EDUTRACE_PRO_ZORUNLU -eq '1') {
+  throw "Pro eklentisi bulunamadi: $proDir"
 } else {
   Write-Host '   Pro eklentisi bulunamadi: ucretsiz surum derleniyor.' -ForegroundColor Yellow
 }
