@@ -1215,6 +1215,78 @@
         "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-149566",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "Broadcom VMware vCenter (8.0, 9.0.x, 9.1.x; VCF 5.x)",
+      "ozet": "vCenter'ın sendmail akışında yönetici yetkisiyle işletim sistemi komut enjeksiyonu yapılabiliyor (CVSS 7.2). CISA bu açığı 30 Aralık'ta aktif sömürülenler listesine ekledi; saldırı ayrıntısı paylaşılmadı.",
+      "agdan_gorunen_iz": "vCenter yönetim arayüzü/API (HTTPS); port kaynaklarda belirtilmiyor",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Broadcom VMSA-2026-0012'deki düzeltmeyi uygulayın (9.1.2.0100 / 8.0 U3n); vCenter yönetimini internete açmayın, yalnızca yönetim ağından erişin.",
+      "kaynaklar": [
+        "https://patchbriefing.com/critical/actively-exploited-flaw-in-broadcom-vmware-vcenter-what-we-know-so-far",
+        "https://www.ipcrime.com/2026/12/30/cisa-kev-2026-12-30-8-exploited-vulnerabilities/",
+        "https://pasqualepillitteri.it/en/news/50491/vmware-vcenter-cve-2026-149566-exploited-patch"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Broadcom bülteninin kendisi doğrudan açılamadı; KEV girişi birden çok bağımsız takipçide tutarlı. Sömürü için yönetici yetkisi gerekiyor. Esas olarak kurumsal ürün."
+    },
+    {
+      "id": "CVE-2026-94182",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "PaperCut NG/MF (Release Station XML-RPC)",
+      "ozet": "Release Station XML-RPC işlevinde zayıf kimlik doğrulama var; CISA 30 Aralık'ta sömürülenler listesine ekledi. CVSS puanı kaynaklarda verilmiyor.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (HTTP/S; kaynaklarda port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; 24 ve eski sürümler için desteklenen sürüme geçin. Yama gelene kadar sunucuya internetten girişi kesin.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "https://www.ipcrime.com/2026/12/30/cisa-kev-2026-12-30-8-exploited-vulnerabilities/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; KEV girişi 30 Aralık tarihli takipçi sayfalarına dayanıyor. Okullarda/ofislerde yaygın baskı sunucusu."
+    },
+    {
+      "id": "CVE-2026-160616",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "PaperCut NG/MF (harici API)",
+      "ozet": "Harici API'deki yetki ayrıntısı eksikliği, ayrıcalıksız bir kullanıcının kısıtlı ayarları değiştirmesine izin veriyor (CVSS 7.1). CISA sömürülenler listesine ekledi.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (HTTP/S; kaynaklarda port belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; 24 ve eski sürümler için desteklenen sürüme geçin. Yama gelene kadar sunucuya internetten girişi kesin.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "https://www.ipcrime.com/2026/12/30/cisa-kev-2026-12-30-8-exploited-vulnerabilities/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; KEV girişi 30 Aralık tarihli takipçi sayfalarına dayanıyor. Okullarda/ofislerde yaygın baskı sunucusu."
+    },
+    {
+      "id": "CVE-2026-160618",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "PaperCut MF (tarama hedefi doğrulaması)",
+      "ozet": "Tarama hedefi yeterince doğrulanmadığı için keyfi dosya yazılabiliyor (CVSS 5.9). Saldırganlar PaperCut'ta birkaç açığı zincirleyerek kod çalıştırdı; bu açık da CISA listesinde.",
+      "agdan_gorunen_iz": "PaperCut uygulama sunucusunun web arayüzü (HTTP/S; kaynaklarda port belirtilmiyor)",
+      "siddet": "ORTA",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "26.0.8 veya 25.0.15'e güncelleyin; 24 ve eski sürümler için desteklenen sürüme geçin. Yama gelene kadar sunucuya internetten girişi kesin.",
+      "kaynaklar": [
+        "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "https://www.ipcrime.com/2026/12/30/cisa-kev-2026-12-30-8-exploited-vulnerabilities/"
+      ],
+      "dogrulama": "dogrulandi",
+      "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; KEV girişi 30 Aralık tarihli takipçi sayfalarına dayanıyor. Okullarda/ofislerde yaygın baskı sunucusu."
     }
   ],
   "izleme_listesi": [
@@ -1363,6 +1435,22 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Yalnızca The Hacker News ana sayfa özetine dayanıyor; vendor bülteni/CVE ve ikinci bağımsız kaynakla doğrulanamadı."
+    },
+    {
+      "id": "IZLEME-postgresql-cve-2026-6460",
+      "tarih_eklendi": "2026-12-30",
+      "urun": "PostgreSQL (18.7, 17.12, 16.16, 15.20, 14.25 öncesi)",
+      "ozet": "Tür karışıklığı hatasıyla nesne oluşturabilen oturum açmış bir kullanıcı veritabanı işletim sistemi hesabıyla kod çalıştırabilir (CVSS 8.8). Yama 12 Kasım'da çıktı; deneme sömürü iddiası yalnızca VulnCheck'e dayanıyor, CISA KEV'de görülmedi.",
+      "agdan_gorunen_iz": "PostgreSQL veritabanı hizmeti (TCP; varsayılan port kaynakta belirtilmiyor)",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Desteklenen sürümlere güncelleyin ve yeniden başlatın; veritabanı portunu internete açmayın.",
+      "kaynaklar": [
+        "https://hol.org/blog/postgresql-cve-2026-6460-type-confusion"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Sömürü iddiası tek ikincil blog üzerinden (VulnCheck atfıyla); postgresql.org bülteni doğrudan açılamadı."
     }
   ]
 }
