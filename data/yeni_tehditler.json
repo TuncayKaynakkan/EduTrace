@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-30",
+  "guncelleme": "2026-12-31",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -1287,6 +1287,23 @@
       ],
       "dogrulama": "dogrulandi",
       "not": "Resmî PaperCut bülteni ikincil kaynaklarda atıfla görüldü, doğrudan açılamadı; KEV girişi 30 Aralık tarihli takipçi sayfalarına dayanıyor. Okullarda/ofislerde yaygın baskı sunucusu."
+    },
+    {
+      "id": "CVE-2026-19490",
+      "tarih_eklendi": "2026-12-31",
+      "urun": "Citrix NetScaler ADC / Gateway (SSL VPN, ICA Proxy, RDP Proxy, AAA sanal sunucusu)",
+      "ozet": "Alternatif yol üzerinden kimlik doğrulama atlatılabiliyor (CVSS 4.0: 9.3). 24 Aralık'ta toplu tarama ve sömürü görüldü; tek bir saldırgan kısa sürede onlarca internete açık cihazdan geçerli oturum çerezi aldı.",
+      "agdan_gorunen_iz": "NetScaler Gateway / AAA sanal sunucusunun internete açık HTTPS arayüzü (port kaynaklarda belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "14.1-73.32, 13.1-63.21 (FIPS: 13.1-37.277) veya sonrasına güncelleyin; Gateway/AAA arayüzünü gereksiz yere internete açmayın, oturumları sıfırlayıp erişim günlüklerini inceleyin.",
+      "kaynaklar": [
+        "https://support.citrix.com/external/article/CTX696939/",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/",
+        "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
