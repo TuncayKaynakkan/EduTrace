@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-31",
+  "guncelleme": "2027-01-01",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -1302,6 +1302,39 @@
         "https://support.citrix.com/external/article/CTX696939/",
         "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/",
         "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-156569",
+      "tarih_eklendi": "2027-01-01",
+      "urun": "Webmin (miniserv) 2.680 ve öncesi",
+      "ozet": "PAM konuşma girişi alanına enjeksiyonla kimlik doğrulama atlatılıp root yetkisine çıkılabiliyor (CVSS 4.0: 9.3). Yalnızca pam_conv=1 ve boş olmayan pamany ayarı olan, varsayılan olmayan yapılandırmalar etkileniyor; herkese açık istismar kodu var, kesin sahada sömürü raporu doğrulanmadı.",
+      "agdan_gorunen_iz": "TCP 10000 (Webmin miniserv web arayüzü)",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Webmin 2.681 veya düzeltme içeren sürüme geçin; o zamana dek pam_conv=0 yapıp pamany satırını kaldırın ve 10000 portunu internete açmayın.",
+      "kaynaklar": [
+        "https://securityboulevard.com/2026/12/webmin-authentication-bypass-vulnerability-cve-2026-156569-advisory/",
+        "https://securityonline.info/cve-watchtower/cve-2026-156569/",
+        "https://github.com/webmin/webmin/commit/c65f8296891ad2b2fa740810a78359edcff68d40"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2025-34073",
+      "tarih_eklendi": "2027-01-01",
+      "urun": "Maltrail 0.54 ve öncesi (raporlama arayüzü)",
+      "ozet": "Giriş sayfasındaki kullanıcı adı parametresi üzerinden kimlik doğrulamasız komut çalıştırma mümkün (CVSS: 10). VulnCheck KEV'e göre Aralık başından beri neredeyse her gün sömürü denemesi var; Metasploit modülü herkese açık.",
+      "agdan_gorunen_iz": "Maltrail web arayüzü /login yolu (varsayılan port kaynaklarda belirtilmiyor)",
+      "siddet": "KRITIK",
+      "aktif_somuru": true,
+      "sifirinci_gun": false,
+      "onlem": "Maltrail'i 0.54'ten sonraki sürüme yükseltin; arayüzü internete açmayın veya kimlik doğrulamalı ters vekil arkasına alın.",
+      "kaynaklar": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-34073",
+        "https://vulncheck.com/advisories/stamparm-maltrail-rce"
       ],
       "dogrulama": "dogrulandi"
     }
