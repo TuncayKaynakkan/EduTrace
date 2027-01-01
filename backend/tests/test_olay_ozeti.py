@@ -63,6 +63,35 @@ def test_varsayilan_ozet_anahtar_gerektirmez():
     assert "only monitored" in en
 
 
+def test_sure_metni_dakika_saniye_ve_ters_sure():
+    from olay_ozeti import _sure_metni
+
+    olay = {"baslangic": T0, "bitis": T0 + 135}
+    assert _sure_metni(olay, "tr") == "2 dk 15 sn"
+    assert _sure_metni(olay, "en") == "2 min 15 s"
+    kisa = {"baslangic": T0, "bitis": T0 + 7}
+    assert _sure_metni(kisa, "tr") == "7 sn"
+    assert _sure_metni(kisa, "en") == "7 s"
+    # bitis < baslangic (saat geri alindi) negatif sure gostermemeli
+    ters = {"baslangic": T0, "bitis": T0 - 50}
+    assert _sure_metni(ters, "tr") == "0 sn"
+
+
+def test_istem_engellenmemis_olayi_izlendi_olarak_yazar():
+    olay = _olay(engellendi=False)
+    assert "Durum: yalnizca izlendi" in olay_ozeti_istemi(olay, "tr")
+    assert "Status: monitored only" in olay_ozeti_istemi(olay, "en")
+
+
+def test_varsayilan_ozet_engellenen_olayi_belirtir_ve_tursuz_olayda_cokmez():
+    olay = _olay(engellendi=True)
+    assert "engellendi" in varsayilan_olay_ozeti(olay, "tr")
+    assert "was blocked" in varsayilan_olay_ozeti(olay, "en")
+    turssuz = dict(olay, turler=[])
+    assert "'?'" in varsayilan_olay_ozeti(turssuz, "tr")
+    assert "(0 attack type(s) in total)" in varsayilan_olay_ozeti(turssuz, "en")
+
+
 def test_motor_anahtarsiz_yerel_ozete_duser(monkeypatch):
     monkeypatch.setattr(et.egitici_motor, "client", None)
     monkeypatch.setattr(et, "CURRENT_LANG", "tr")
