@@ -1341,20 +1341,19 @@
     {
       "id": "CVE-2026-126983",
       "tarih_eklendi": "2027-01-02",
-      "urun": "Windows 11 (23H2–26H2), Windows Server 2022/2025 SMB 3.1.1 imzalama (AES-GMAC); Samba (4.23.14, 4.24.10, 4.25.3 öncesi)",
-      "ozet": "SMB imzalamada nonce tekrar kullanımı, ağ yolu üzerindeki (ortadaki) bir saldırganın imzalı SMB trafiğini taklit etmesine izin veriyor. Windows için henüz yama yok; Microsoft yalnızca geçici önlem yayımladı. CSIRT Italia (ACN) 26 Aralık'ta aktif sömürü bildirdi, Microsoft ise sömürü yok diyor.",
-      "agdan_gorunen_iz": "SMB, TCP 445 (SMB 3.1.1 çoklu kanal/AES-GMAC imzalama; saldırgan ağ yolunda olmalı)",
+      "urun": "Windows 11 23H2-26H2, Windows Server 2022/2025 ve Samba 4.15+ (SMB 3.1.1 AES-GMAC imzalama)",
+      "ozet": "SMB imzalamada AES-GMAC nonce tekrar kullanımı, aradaki saldırganın imzalı SMB trafiğini taklit etmesine yol açabiliyor (CVSS 7.4). Microsoft açığı kamuya açık ama sömürülmemiş olarak işaretliyor; Windows için yama henüz yok, Samba düzeltildi.",
+      "agdan_gorunen_iz": "SMB, TCP 445",
       "siddet": "YUKSEK",
-      "aktif_somuru": true,
-      "sifirinci_gun": true,
-      "onlem": "SMB şifrelemesini zorunlu kılın veya imza algoritmasından AES-GMAC'i çıkarın / SMB Multichannel'ı kapatın (RDMA kullanan sunucularda yalnızca şifreleme); TCP 445'i güvenilir segmentlerle sınırlayın; Samba'yı düzeltilmiş sürüme yükseltin; Microsoft güncellemesini bekleyin.",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Samba'yı 4.25.3/4.24.10/4.23.14 sürümüne yükseltin; Windows'ta SMB şifrelemeyi zorunlu kılın (Microsoft ADV260003), TCP 445'i güvenilir ağlarla sınırlayın ve Microsoft yamasını izleyin.",
       "kaynaklar": [
         "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
-        "https://www.rescana.com/post/microsoft-windows-smb-aes-gmac-signing-nonce-reuse-forge-signed-traffic-mitigate-now",
-        "https://thecybersecguru.com/exploits/smb-signing-vulnerability-cve-2026-126983/"
+        "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+        "https://securityonline.info/windows-smb-signing-flaw-cve-2026-126983/"
       ],
-      "dogrulama": "dogrulandi",
-      "not": "Açığın kendisi Microsoft danışma bülteniyle (ADV260003) doğrulandı. Aktif sömürü yalnızca CSIRT Italia (ACN) uyarısına dayanıyor (ikincil kaynaklarca aktarılıyor); Microsoft sömürüyü 'hayır' listeliyor ve CISA KEV'de henüz yok. Sömürü iddiası çelişkili."
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
