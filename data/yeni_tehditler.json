@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "guncelleme": "2027-01-01",
+  "guncelleme": "2027-01-02",
   "kayitlar": [
     {
       "id": "CVE-2026-145693",
@@ -1335,6 +1335,23 @@
       "kaynaklar": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-34073",
         "https://vulncheck.com/advisories/stamparm-maltrail-rce"
+      ],
+      "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-126983",
+      "tarih_eklendi": "2027-01-02",
+      "urun": "Windows 11 23H2-26H2, Windows Server 2022/2025 ve Samba 4.15+ (SMB 3.1.1 AES-GMAC imzalama)",
+      "ozet": "SMB imzalamada AES-GMAC nonce tekrar kullanımı, aradaki saldırganın imzalı SMB trafiğini taklit etmesine yol açabiliyor (CVSS 7.4). Microsoft açığı kamuya açık ama sömürülmemiş olarak işaretliyor; Windows için yama henüz yok, Samba düzeltildi.",
+      "agdan_gorunen_iz": "SMB, TCP 445",
+      "siddet": "YUKSEK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Samba'yı 4.25.3/4.24.10/4.23.14 sürümüne yükseltin; Windows'ta SMB şifrelemeyi zorunlu kılın (Microsoft ADV260003), TCP 445'i güvenilir ağlarla sınırlayın ve Microsoft yamasını izleyin.",
+      "kaynaklar": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+        "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+        "https://securityonline.info/windows-smb-signing-flaw-cve-2026-126983/"
       ],
       "dogrulama": "dogrulandi"
     }
