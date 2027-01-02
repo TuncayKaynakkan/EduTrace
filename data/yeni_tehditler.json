@@ -1354,6 +1354,23 @@
         "https://securityonline.info/windows-smb-signing-flaw-cve-2026-126983/"
       ],
       "dogrulama": "dogrulandi"
+    },
+    {
+      "id": "CVE-2026-162355",
+      "tarih_eklendi": "2027-01-02",
+      "urun": "Ubiquiti UniFi OS (Dream Machine/Router/Wall, Cloud Gateway, Cloud Key, UNVR/UNAS, Express 7, UniFi OS Server)",
+      "ozet": "UniFi OS'ta üç kritik açık (CVE-2026-162355/162356: CVSS 9.6, CVE-2026-162357: CVSS 9.0) ağdan erişen saldırganın yetki kontrolünü aşıp cihaz veya bağlı dizin hesaplarına ulaşmasına yol açabiliyor; ilk ikisi düşük yetkili hesap gerektiriyor. Ubiquiti 30 Aralık'ta düzeltme yayımladı, sahada sömürü kanıtı yok.",
+      "agdan_gorunen_iz": "UniFi OS yönetim arayüzü (HTTPS); port kaynaklarda belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "UniFi OS'u 6.1.13 (Express 7: 5.2.18, UniFi OS Server: 6.0.27) veya üstüne güncelleyin; yönetim arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+        "https://www.csoonline.com/article/4265761/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways.html",
+        "https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws"
+      ],
+      "dogrulama": "dogrulandi"
     }
   ],
   "izleme_listesi": [
@@ -1518,6 +1535,23 @@
       ],
       "dogrulama": "dogrulanmadi",
       "not": "Sömürü iddiası tek ikincil blog üzerinden (VulnCheck atfıyla); postgresql.org bülteni doğrudan açılamadı."
+    },
+    {
+      "id": "IZLEME-trendnet-tew673gru-cve-2026-161531",
+      "tarih_eklendi": "2027-01-02",
+      "urun": "TRENDnet TEW-673GRU yönlendirici (ürün yazılımı 1.00B40, 2012'den beri desteksiz)",
+      "ozet": "HNAP işleyicisinde yetki kontrolü eksikliği, kimlik doğrulamasız uzaktan erişime izin veriyor (CVSS 10 bildiriliyor). Üretici yama planlamıyor; aktif sömürü kanıtı yok.",
+      "agdan_gorunen_iz": "Yönlendirici HTTP yönetim servisi (HNAP/httpd); port kaynakta belirtilmiyor",
+      "siddet": "KRITIK",
+      "aktif_somuru": false,
+      "sifirinci_gun": false,
+      "onlem": "Cihazı desteklenen bir modelle değiştirin; yönetim arayüzünü internete açmayın.",
+      "kaynaklar": [
+        "https://cvefeed.io/vuln/detail/CVE-2026-161531",
+        "https://patchbriefing.com/critical/trendnet-tew-673gru-hnap-authorization-cve-2026-161531"
+      ],
+      "dogrulama": "dogrulanmadi",
+      "not": "Yalnızca VulDB kaynaklı toplayıcı siteler var; NVD/üretici duyurusu doğrulanamadı."
     }
   ]
 }
